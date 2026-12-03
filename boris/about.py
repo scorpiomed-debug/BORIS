@@ -102,7 +102,7 @@ def actionAbout_activated(self):
             "<hr>"
             "How to cite BORIS:<br>"
             "Friard, O. and Gamba, M. (2016), BORIS: a free, versatile open-source event-logging software for video/audio "
-            "coding and live observations. Methods Ecol Evol, 7: 1325–1330.<br>"
+            "coding and live matches. Methods Ecol Evol, 7: 1325–1330.<br>"
             '<a href="https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.12584">DOI:10.1111/2041-210X.12584</a>'
         )
     )

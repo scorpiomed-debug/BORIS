@@ -45,7 +45,7 @@ def synthetic_time_budget(self) -> None:
     logging.debug("synthetic time budget function")
 
     _, selected_observations = select_observations.select_observations2(
-        self, mode=cfg.MULTIPLE, windows_title="Select observations for synthetic time budget"
+        self, mode=cfg.MULTIPLE, windows_title="Select matches for synthetic time budget"
     )
 
     if not selected_observations:
@@ -86,14 +86,14 @@ def synthetic_time_budget(self) -> None:
         return
 
     if not synth_tb_param[cfg.SELECTED_SUBJECTS] or not synth_tb_param[cfg.SELECTED_BEHAVIORS]:
-        QMessageBox.warning(None, cfg.programName, "Select subject(s) and behavior(s) to analyze")
+        QMessageBox.warning(None, cfg.programName, "Select player(s) and event(s) to analyze")
         return
 
     # ask for excluding behaviors durations from total time
     if not start_coding.is_nan():
         cancel_pressed, synth_tb_param[cfg.EXCLUDED_BEHAVIORS] = self.filter_behaviors(
-            title="Select behaviors to exclude from the total time",
-            text="The duration of the selected behaviors will be subtracted from the total time",
+            title="Select events to exclude from the total time",
+            text="The duration of the selected events will be subtracted from the total time",
             table="",
             behavior_type=cfg.STATE_EVENT_TYPES,
         )
@@ -169,7 +169,7 @@ def synthetic_binned_time_budget(self) -> None:
     """
 
     _, selected_observations = select_observations.select_observations2(
-        self, mode=cfg.MULTIPLE, windows_title="Select observations for synthetic binned time budget"
+        self, mode=cfg.MULTIPLE, windows_title="Select matches for synthetic binned time budget"
     )
 
     if not selected_observations:
@@ -197,7 +197,7 @@ def synthetic_binned_time_budget(self) -> None:
         QMessageBox.critical(
             None,
             cfg.programName,
-            ("This function is not available for observations with events that do not have timestamp"),
+            ("This function is not available for matches with actions that do not have timestamp"),
             QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
             QMessageBox.StandardButton.NoButton,
         )
@@ -224,13 +224,13 @@ def synthetic_binned_time_budget(self) -> None:
         return
 
     if not synth_tb_param[cfg.SELECTED_SUBJECTS] or not synth_tb_param[cfg.SELECTED_BEHAVIORS]:
-        QMessageBox.warning(None, cfg.programName, "Select subject(s) and behavior(s) to analyze")
+        QMessageBox.warning(None, cfg.programName, "Select player(s) and event(s) to analyze")
         return
 
     # ask for excluding behaviors durations from total time
     cancel_pressed, synth_tb_param[cfg.EXCLUDED_BEHAVIORS] = self.filter_behaviors(
-        title="Select behaviors to exclude",
-        text=("The duration of the selected behaviors will be subtracted from the total time"),
+        title="Select events to exclude",
+        text=("The duration of the selected events will be subtracted from the total time"),
         table="",
         behavior_type=cfg.STATE_EVENT_TYPES,
     )

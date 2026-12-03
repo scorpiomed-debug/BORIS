@@ -11,13 +11,13 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Set modifiers</string>
+   <string>Set qualifiers</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout_4">
    <item>
     <widget class="QCheckBox" name="cb_ask_at_stop">
      <property name="text">
-      <string>Ask for modifier(s) when behavior stops</string>
+      <string>Ask for qualifier(s) when event stops</string>
      </property>
     </widget>
    </item>
@@ -28,7 +28,7 @@
        <item>
         <widget class="QLabel" name="lbModifier">
          <property name="text">
-          <string>Modifier</string>
+          <string>Qualifier</string>
          </property>
         </widget>
        </item>
@@ -161,7 +161,7 @@
          <item>
           <widget class="QLabel" name="lbType">
            <property name="text">
-            <string>Modifier type</string>
+            <string>Qualifier type</string>
            </property>
           </widget>
          </item>
@@ -219,28 +219,28 @@
          <item>
           <widget class="QPushButton" name="pbMoveUp">
            <property name="text">
-            <string>Move modifier up</string>
+            <string>Move qualifier up</string>
            </property>
           </widget>
          </item>
          <item>
           <widget class="QPushButton" name="pbMoveDown">
            <property name="text">
-            <string>Move modifier down</string>
+            <string>Move qualifier down</string>
            </property>
           </widget>
          </item>
          <item>
           <widget class="QPushButton" name="pb_sort_modifiers">
            <property name="text">
-            <string>Sort modifiers</string>
+            <string>Sort qualifiers</string>
            </property>
           </widget>
          </item>
          <item>
           <widget class="QPushButton" name="pbRemoveModifier">
            <property name="text">
-            <string>Remove modifier</string>
+            <string>Remove qualifier</string>
            </property>
           </widget>
          </item>
@@ -251,7 +251,7 @@
          <item>
           <widget class="QPushButton" name="pbAddSet">
            <property name="text">
-            <string>Add set of modifiers</string>
+            <string>Add set of qualifiers</string>
            </property>
           </widget>
          </item>
@@ -272,7 +272,7 @@
          <item>
           <widget class="QPushButton" name="pbRemoveSet">
            <property name="text">
-            <string>Remove set of modifiers</string>
+            <string>Remove set of qualifiers</string>
            </property>
           </widget>
          </item>
@@ -283,14 +283,14 @@
          <item>
           <widget class="QPushButton" name="pb_add_subjects">
            <property name="text">
-            <string>Add subjects as modifiers</string>
+            <string>Add players as qualifiers</string>
            </property>
           </widget>
          </item>
          <item>
           <widget class="QPushButton" name="pb_load_file">
            <property name="text">
-            <string>Load modifiers from file</string>
+            <string>Load qualifiers from file</string>
            </property>
           </widget>
          </item>

@@ -157,16 +157,16 @@ class EditSelectedEvents(QDialog):
     def __init__(self):
         super(EditSelectedEvents, self).__init__()
 
-        self.setWindowTitle("Edit selected events")
+        self.setWindowTitle("Edit selected actions")
 
         hbox = QVBoxLayout(self)
 
-        self.rbSubject = QRadioButton("Subject")
+        self.rbSubject = QRadioButton("Player")
         self.rbSubject.setChecked(False)
         self.rbSubject.toggled.connect(self.rb_changed)
         hbox.addWidget(self.rbSubject)
 
-        self.rbBehavior = QRadioButton("Behavior")
+        self.rbBehavior = QRadioButton("Event")
         self.rbBehavior.setChecked(False)
         self.rbBehavior.toggled.connect(self.rb_changed)
         hbox.addWidget(self.rbBehavior)

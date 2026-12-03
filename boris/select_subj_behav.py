@@ -46,7 +46,7 @@ def choose_obs_subj_behav_category(
     by_category: bool = False,
     n_observations: int = 1,
     show_time_bin_size: bool = False,
-    window_title: str = "Select subjects and behaviors",
+    window_title: str = "Select players and events",
     show_exclude_non_coded_modifiers: bool = False,
 ) -> dict:
     """
@@ -157,7 +157,7 @@ def choose_obs_subj_behav_category(
 
         paramPanelWindow.lwSubjects.setItemWidget(paramPanelWindow.item, paramPanelWindow.ch)
 
-    logging.debug(f"selected subjects: {selectedSubjects}")
+    logging.debug(f"selected players: {selectedSubjects}")
 
     if selected_observations:
         observedBehaviors = self.extract_observed_behaviors(selected_observations, selectedSubjects)  # not sorted
@@ -234,7 +234,7 @@ def choose_obs_subj_behav_category(
     selectedSubjects = paramPanelWindow.selectedSubjects
     selectedBehaviors = paramPanelWindow.selectedBehaviors
 
-    logging.debug(f"selected subjects: {selectedSubjects}")
+    logging.debug(f"selected players: {selectedSubjects}")
     logging.debug(f"selected behaviors: {selectedBehaviors}")
 
     if paramPanelWindow.rb_user_defined.isChecked():

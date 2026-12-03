@@ -426,7 +426,7 @@ def time_budget(self, mode: str, mode2: str = "list"):
     flagGroup: bool = False
     if len(selected_observations) > 1:
         flagGroup = (
-            dialog.MessageDialog(cfg.programName, "Group the selected observations in a single time budget analysis?", (cfg.YES, cfg.NO))
+            dialog.MessageDialog(cfg.programName, "Group the selected matches in a single time budget analysis?", (cfg.YES, cfg.NO))
             == cfg.YES
         )
 
@@ -458,7 +458,7 @@ def time_budget(self, mode: str, mode2: str = "list"):
         return
 
     if not parameters[cfg.SELECTED_SUBJECTS] or not parameters[cfg.SELECTED_BEHAVIORS]:
-        QMessageBox.warning(None, cfg.programName, "Select subject(s) and behavior(s) to analyze")
+        QMessageBox.warning(None, cfg.programName, "Select player(s) and event(s) to analyze")
         return
 
     logging.debug(f"{parameters=}")
@@ -466,8 +466,8 @@ def time_budget(self, mode: str, mode2: str = "list"):
     # ask for excluding behaviors durations from total time
     if start_coding is not None and not start_coding.is_nan():
         cancel_pressed, parameters[cfg.EXCLUDED_BEHAVIORS] = self.filter_behaviors(
-            title="Select behaviors to exclude from the total time",
-            text=("The duration of the selected behaviors will be subtracted from the total time"),
+            title="Select events to exclude from the total time",
+            text=("The duration of the selected events will be subtracted from the total time"),
             table="",
             behavior_type=cfg.STATE_EVENT_TYPES,
         )
@@ -476,7 +476,7 @@ def time_budget(self, mode: str, mode2: str = "list"):
     else:
         parameters[cfg.EXCLUDED_BEHAVIORS] = []
 
-    self.statusbar.showMessage(f"Generating time budget for {len(selected_observations)} observation(s)")
+    self.statusbar.showMessage(f"Generating time budget for {len(selected_observations)} match(s)")
     QApplication.processEvents()
 
     # check if time_budget window must be used
@@ -578,7 +578,7 @@ def time_budget(self, mode: str, mode2: str = "list"):
                                     cursor.execute(
                                         (
                                             "SELECT * FROM events WHERE observation = ? AND subject = ? AND code = ? "
-                                            "AND modifiers = ? AND occurence > ?"
+                                            "AND qualifiers = ? AND occurence > ?"
                                         ),
                                         (obsId, subj, behav, modifier[0], max_time),
                                     ).fetchall()
@@ -627,7 +627,7 @@ def time_budget(self, mode: str, mode2: str = "list"):
         self.results_objects[-1].max_time = max_time
 
         # observations list
-        self.results_objects[-1].label.setText("Selected observations")
+        self.results_objects[-1].label.setText("Selected matches")
         for obs_id in selected_observations:
             self.results_objects[-1].lw.addItem(obs_id)
 
@@ -636,12 +636,12 @@ def time_budget(self, mode: str, mode2: str = "list"):
             if total_observation_time:
                 if self.timeFormat == cfg.HHMMSS:
                     self.results_objects[-1].lbTotalObservedTime.setText(
-                        f"Total observation length: {util.seconds2time(total_observation_time)}"
+                        f"Total match length: {util.seconds2time(total_observation_time)}"
                     )
                 if self.timeFormat == cfg.S:
-                    self.results_objects[-1].lbTotalObservedTime.setText(f"Total observation length: {float(total_observation_time):0.3f}")
+                    self.results_objects[-1].lbTotalObservedTime.setText(f"Total match length: {float(total_observation_time):0.3f}")
             else:
-                self.results_objects[-1].lbTotalObservedTime.setText("Total observation length: not available")
+                self.results_objects[-1].lbTotalObservedTime.setText("Total match length: not available")
         else:
             if self.timeFormat == cfg.HHMMSS:
                 self.results_objects[-1].lbTotalObservedTime.setText(
@@ -653,7 +653,7 @@ def time_budget(self, mode: str, mode2: str = "list"):
         # behaviors excluded from total time
         if parameters[cfg.EXCLUDED_BEHAVIORS]:
             self.results_objects[-1].excluded_behaviors_list.setText(
-                "Behaviors excluded from total time: " + (", ".join(parameters[cfg.EXCLUDED_BEHAVIORS]))
+                "Events excluded from total time: " + (", ".join(parameters[cfg.EXCLUDED_BEHAVIORS]))
             )
         else:
             self.results_objects[-1].excluded_behaviors_list.setVisible(False)
@@ -894,7 +894,7 @@ def time_budget(self, mode: str, mode2: str = "list"):
                                         (
                                             "SELECT * FROM events "
                                             "WHERE observation = ? AND subject = ? "
-                                            "AND code = ? AND modifiers = ? AND occurence < ?"
+                                            "AND code = ? AND qualifiers = ? AND occurence < ?"
                                         ),
                                         (obsId, subj, behav, modifier[0], min_time),
                                     ).fetchall()
@@ -910,7 +910,7 @@ def time_budget(self, mode: str, mode2: str = "list"):
                                     cursor.execute(
                                         (
                                             "SELECT * FROM events WHERE observation = ? AND subject = ? AND code = ?"
-                                            " AND modifiers = ? AND occurence > ?"
+                                            " AND qualifiers = ? AND occurence > ?"
                                         ),
                                         (obsId, subj, behav, modifier[0], max_time),
                                     ).fetchall()

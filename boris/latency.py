@@ -50,7 +50,7 @@ def get_latency(self):
     SUBJECT, BEHAVIOR, MODIFIERS = 0, 1, 2
 
     _, selected_observations = select_observations.select_observations2(
-        self, cfg.SELECT1, windows_title="Select one observation for latency analysis"
+        self, cfg.SELECT1, windows_title="Select one match for latency analysis"
     )
 
     if not selected_observations:
@@ -71,7 +71,7 @@ def get_latency(self):
         QMessageBox.critical(
             None,
             cfg.programName,
-            ("This function is not available for observations with events that do not have timestamp"),
+            ("This function is not available for matches with actions that do not have timestamp"),
             QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
             QMessageBox.StandardButton.NoButton,
         )
@@ -81,7 +81,7 @@ def get_latency(self):
         self,
         selected_observations,
         show_exclude_non_coded_behaviors=False,
-        window_title="Select the marker behaviors (stimulus)",
+        window_title="Select the marker events (stimulus)",
         n_observations=len(selected_observations),
     )
 
@@ -89,7 +89,7 @@ def get_latency(self):
         return
 
     if not parameters[cfg.SELECTED_SUBJECTS] or not parameters[cfg.SELECTED_BEHAVIORS]:
-        QMessageBox.warning(None, cfg.programName, "Select subject(s) and behavior(s) to analyze")
+        QMessageBox.warning(None, cfg.programName, "Select player(s) and event(s) to analyze")
         return
 
     marker_behaviors = parameters[cfg.SELECTED_BEHAVIORS]
@@ -99,7 +99,7 @@ def get_latency(self):
     print(f"{marker_behaviors=} {marker_subjects=} {include_marker_modifiers=}")
 
     parameters: dict = select_subj_behav.choose_obs_subj_behav_category(
-        self, selected_observations, show_exclude_non_coded_behaviors=False, window_title="Select the latency behaviors"
+        self, selected_observations, show_exclude_non_coded_behaviors=False, window_title="Select the latency events"
     )
     if not parameters[cfg.SELECTED_SUBJECTS] or not parameters[cfg.SELECTED_BEHAVIORS]:
         return
@@ -215,15 +215,15 @@ def get_latency(self):
     for marker in sorted(results.keys()):
         subject = cfg.NO_FOCAL_SUBJECT if marker[cfg.EVENT_SUBJECT_FIELD_IDX] == "" else marker[1]
         if include_marker_modifiers:
-            out += f"Marker: <b>{marker[cfg.EVENT_BEHAVIOR_FIELD_IDX]}</b> at {marker[cfg.EVENT_TIME_FIELD_IDX]} s (subject: {subject} - modifiers: {marker[cfg.EVENT_MODIFIER_FIELD_IDX]})<br><br>"
+            out += f"Marker: <b>{marker[cfg.EVENT_BEHAVIOR_FIELD_IDX]}</b> at {marker[cfg.EVENT_TIME_FIELD_IDX]} s (player: {subject} - qualifiers: {marker[cfg.EVENT_MODIFIER_FIELD_IDX]})<br><br>"
         else:
-            out += f"Marker: <b>{marker[cfg.EVENT_BEHAVIOR_FIELD_IDX]}</b> at {marker[cfg.EVENT_TIME_FIELD_IDX]} s (subject: {subject})<br><br>"
+            out += f"Marker: <b>{marker[cfg.EVENT_BEHAVIOR_FIELD_IDX]}</b> at {marker[cfg.EVENT_TIME_FIELD_IDX]} s (player: {subject})<br><br>"
         for behav in results[marker]:
             subject = cfg.NO_FOCAL_SUBJECT if behav[SUBJECT] == "" else behav[SUBJECT]
             if include_latency_modifiers:
-                out += f"\nLatency for behavior: <b>{behav[BEHAVIOR]}</b> (subject: {subject} - modifiers: {behav[MODIFIERS]})<br>"
+                out += f"\nLatency for event: <b>{behav[BEHAVIOR]}</b> (player: {subject} - qualifiers: {behav[MODIFIERS]})<br>"
             else:
-                out += f"\nLatency for behavior:  <b>{behav[BEHAVIOR]}</b> (subject: {subject})<br>"
+                out += f"\nLatency for event:  <b>{behav[BEHAVIOR]}</b> (player: {subject})<br>"
 
             out += "first occurrence: "
             out += f"{sorted(results[marker][behav])[0]} s<br>"

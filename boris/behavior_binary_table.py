@@ -51,7 +51,7 @@ def create_behavior_binary_table(pj: dict, selected_observations: list, paramete
     state_behavior_codes = [x for x in util.state_behavior_codes(pj[cfg.ETHOGRAM]) if x in parameters_obs[cfg.SELECTED_BEHAVIORS]]
     point_behavior_codes = [x for x in util.point_behavior_codes(pj[cfg.ETHOGRAM]) if x in parameters_obs[cfg.SELECTED_BEHAVIORS]]
     if not state_behavior_codes and not point_behavior_codes:
-        return {"error": True, "msg": "No events selected"}
+        return {"error": True, "msg": "No actions selected"}
 
     for obs_id in selected_observations:
         start_time = parameters_obs[cfg.START_TIME]
@@ -161,14 +161,14 @@ def behavior_binary_table(self):
         None,
         cfg.programName,
         (
-            "Depending on the length of yours observations "
+            "Depending on the length of yours matches "
             "the execution of this function may take a long time.<br>"
             "The program interface may freeze, be patient. <br>"
         ),
     )
 
     _, selected_observations = select_observations.select_observations2(
-        self, cfg.MULTIPLE, "Select observations for the behavior binary table"
+        self, cfg.MULTIPLE, "Select matches for the event binary table"
     )
 
     if not selected_observations:
@@ -222,11 +222,11 @@ def behavior_binary_table(self):
     if not parameters:
         return
     if not parameters[cfg.SELECTED_SUBJECTS] or not parameters[cfg.SELECTED_BEHAVIORS]:
-        QMessageBox.warning(None, cfg.programName, "Select subject(s) and behavior(s) to analyze")
+        QMessageBox.warning(None, cfg.programName, "Select player(s) and event(s) to analyze")
         return
 
     # ask for time interval
-    i, ok = QInputDialog.getDouble(None, "Behavior binary table", "Time interval (in seconds):", 1.0, 0.001, 86400, 3)
+    i, ok = QInputDialog.getDouble(None, "Event binary table", "Time interval (in seconds):", 1.0, 0.001, 86400, 3)
     if not ok:
         return
     time_interval = util.float2decimal(i)

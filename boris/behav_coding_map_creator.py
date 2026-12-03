@@ -103,32 +103,32 @@ class BehaviorsMapCreatorWindow(QMainWindow):
         self.closedPolygon = None
         self.selectedPolygon = None
 
-        self.setWindowTitle("BORIS - Behaviors coding map creator")
+        self.setWindowTitle("BORIS - Events coding map creator")
 
-        self.newMapAction = QAction(QIcon(), "&New behaviors coding map", self)
+        self.newMapAction = QAction(QIcon(), "&New events coding map", self)
         self.newMapAction.setShortcut("Ctrl+N")
-        self.newMapAction.setStatusTip("Create a new behaviors coding map")
+        self.newMapAction.setStatusTip("Create a new events coding map")
         self.newMapAction.triggered.connect(self.newMap)
 
-        self.openMapAction = QAction(QIcon(), "&Open a behaviors coding map", self)
+        self.openMapAction = QAction(QIcon(), "&Open an events coding map", self)
         self.openMapAction.setShortcut("Ctrl+O")
-        self.openMapAction.setStatusTip("Open a behaviors coding map")
+        self.openMapAction.setStatusTip("Open an events coding map")
         self.openMapAction.triggered.connect(self.openMap)
 
-        self.saveMapAction = QAction(QIcon(), "&Save the behavior coding map", self)
+        self.saveMapAction = QAction(QIcon(), "&Save the event coding map", self)
         self.saveMapAction.setShortcut("Ctrl+S")
-        self.saveMapAction.setStatusTip("Save the behavior coding map")
+        self.saveMapAction.setStatusTip("Save the event coding map")
         self.saveMapAction.setEnabled(False)
         self.saveMapAction.triggered.connect(self.save_map_clicked)
 
-        self.saveAsMapAction = QAction(QIcon(), "Save the behavior coding map as ...", self)
-        self.saveAsMapAction.setStatusTip("Save the behavior coding map as ...")
+        self.saveAsMapAction = QAction(QIcon(), "Save the event coding map as ...", self)
+        self.saveAsMapAction.setStatusTip("Save the event coding map as ...")
         self.saveAsMapAction.setEnabled(False)
         self.saveAsMapAction.triggered.connect(self.save_as_map_clicked)
 
-        self.mapNameAction = QAction(QIcon(), "&Edit name of behaviors coding map", self)
+        self.mapNameAction = QAction(QIcon(), "&Edit name of events coding map", self)
         self.mapNameAction.setShortcut("Ctrl+M")
-        self.mapNameAction.setStatusTip("Edit name of behaviors coding map")
+        self.mapNameAction.setStatusTip("Edit name of events coding map")
         self.mapNameAction.setEnabled(False)
         self.mapNameAction.triggered.connect(self.mapName_clicked)
 
@@ -181,12 +181,12 @@ class BehaviorsMapCreatorWindow(QMainWindow):
 
         hlayout_cmd = QHBoxLayout()
 
-        self.btNewArea = QPushButton("New behavior area", self)
+        self.btNewArea = QPushButton("New event area", self)
         self.btNewArea.clicked.connect(self.newArea)
         self.btNewArea.setVisible(False)
         hlayout_cmd.addWidget(self.btNewArea)
 
-        self.btSaveArea = QPushButton("Save the behavior area", self)
+        self.btSaveArea = QPushButton("Save the event area", self)
         self.btSaveArea.clicked.connect(self.saveArea)
         self.btSaveArea.setVisible(False)
         hlayout_cmd.addWidget(self.btSaveArea)
@@ -198,7 +198,7 @@ class BehaviorsMapCreatorWindow(QMainWindow):
 
         hlayout_cmd.addItem(QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum))
 
-        self.btDeleteArea = QPushButton("Delete selected behavior area", self)
+        self.btDeleteArea = QPushButton("Delete selected event area", self)
         self.btDeleteArea.clicked.connect(self.deleteArea)
         self.btDeleteArea.setVisible(False)
         hlayout_cmd.addWidget(self.btDeleteArea)
@@ -215,7 +215,7 @@ class BehaviorsMapCreatorWindow(QMainWindow):
         self.leAreaCode.setEnabled(False)
         hlayout_area.addWidget(self.leAreaCode)
 
-        self.btEditAreaCode = QPushButton("Select behavior")
+        self.btEditAreaCode = QPushButton("Select event")
         self.btEditAreaCode.clicked.connect(self.edit_area_code)
         self.btEditAreaCode.setVisible(False)
         hlayout_area.addWidget(self.btEditAreaCode)
@@ -268,8 +268,8 @@ class BehaviorsMapCreatorWindow(QMainWindow):
                 self,
                 cfg.programName,
                 (
-                    "The behaviors coding map does not contain any behavior area.<br>"
-                    "Add some behavior areas before adding the coding map to the project"
+                    "The events coding map does not contain any event area.<br>"
+                    "Add some event areas before adding the coding map to the project"
                 ),
             )
 
@@ -322,7 +322,7 @@ class BehaviorsMapCreatorWindow(QMainWindow):
         else:
             code_index = 0
 
-        item, ok = QInputDialog.getItem(self, "Select a behavior", "Available behaviors", self.codes_list, code_index, False)
+        item, ok = QInputDialog.getItem(self, "Select an event", "Available events", self.codes_list, code_index, False)
         self.leAreaCode.setText(item)
 
         if self.selectedPolygon:
@@ -383,8 +383,8 @@ class BehaviorsMapCreatorWindow(QMainWindow):
     def closeEvent(self, event):
         if self.flag_map_changed:
             response = dialog.MessageDialog(
-                "BORIS - Behaviors map creator",
-                "What to do about the current unsaved behaviors coding map?",
+                "BORIS - Events map creator",
+                "What to do about the current unsaved events coding map?",
                 [cfg.SAVE, cfg.DISCARD, cfg.CANCEL],
             )
 
@@ -583,7 +583,7 @@ class BehaviorsMapCreatorWindow(QMainWindow):
 
         while True:
             map_name, ok = QInputDialog.getText(
-                self, "Behaviors coding map name", "Enter a name for the coding map", QLineEdit.Normal, self.mapName
+                self, "Events coding map name", "Enter a name for the coding map", QLineEdit.Normal, self.mapName
             )
             if map_name.upper() in self.bcm_list:
                 QMessageBox.critical(
@@ -597,7 +597,7 @@ class BehaviorsMapCreatorWindow(QMainWindow):
                 )
             if ok and map_name and map_name.upper() not in self.bcm_list:
                 self.mapName = map_name
-                self.setWindowTitle(f"{cfg.programName} - Behaviors coding map creator - {self.mapName}")
+                self.setWindowTitle(f"{cfg.programName} - Events coding map creator - {self.mapName}")
                 break
             if not ok:
                 return
@@ -609,7 +609,7 @@ class BehaviorsMapCreatorWindow(QMainWindow):
 
         if self.flag_map_changed:
             response = dialog.MessageDialog(
-                cfg.programName + " - Behaviors coding map creator",
+                cfg.programName + " - Events coding map creator",
                 "What to do about the current unsaved coding map?",
                 [cfg.SAVE, cfg.DISCARD, cfg.CANCEL],
             )
@@ -624,7 +624,7 @@ class BehaviorsMapCreatorWindow(QMainWindow):
         self.cancelMap()
 
         while True:
-            map_name, ok = QInputDialog.getText(self, "Behaviors coding map name", "Enter a name for the new coding map")
+            map_name, ok = QInputDialog.getText(self, "Events coding map name", "Enter a name for the new coding map")
             if not ok:
                 return
             if map_name.upper() in self.bcm_list:
@@ -641,7 +641,7 @@ class BehaviorsMapCreatorWindow(QMainWindow):
                 self.mapName = map_name
                 break
 
-        self.setWindowTitle(f"{cfg.programName} - Behaviors coding map creator tool - {self.mapName}")
+        self.setWindowTitle(f"{cfg.programName} - Events coding map creator tool - {self.mapName}")
 
         self.loadBitmap()
 
@@ -654,7 +654,7 @@ class BehaviorsMapCreatorWindow(QMainWindow):
         """
         if self.flag_map_changed:
             response = dialog.MessageDialog(
-                cfg.programName + " - Behaviors coding map creator",
+                cfg.programName + " - Events coding map creator",
                 "What to do about the current unsaved coding map?",
                 ["Save", "Discard", "Cancel"],
             )
@@ -663,7 +663,7 @@ class BehaviorsMapCreatorWindow(QMainWindow):
                 return
 
         fileName, _ = QFileDialog(self).getOpenFileName(
-            self, "Open a behaviors coding map", "", "Behaviors coding map (*.behav_coding_map);;All files (*)"
+            self, "Open an events coding map", "", "Events coding map (*.behav_coding_map);;All files (*)"
         )
 
         if not fileName:
@@ -671,18 +671,18 @@ class BehaviorsMapCreatorWindow(QMainWindow):
         try:
             self.codingMap = json.loads(open(fileName, "r").read())
         except Exception:
-            QMessageBox.critical(self, cfg.programName, f"The file {fileName} is not a behaviors coding map.")
+            QMessageBox.critical(self, cfg.programName, f"The file {fileName} is not an events coding map.")
             return
 
         if "coding_map_type" not in self.codingMap or self.codingMap["coding_map_type"] != "BORIS behaviors coding map":
-            QMessageBox.critical(self, cfg.programName, f"The file {fileName} is not a BORIS behaviors coding map.")
+            QMessageBox.critical(self, cfg.programName, f"The file {fileName} is not a BORIS events coding map.")
             return
 
         self.cancelMap()
 
         self.mapName = self.codingMap["name"]
 
-        self.setWindowTitle(f"{cfg.programName} - Behaviors coding map creator - {self.mapName}")
+        self.setWindowTitle(f"{cfg.programName} - Events coding map creator - {self.mapName}")
 
         self.bitmapFileName = True
 
@@ -784,9 +784,9 @@ class BehaviorsMapCreatorWindow(QMainWindow):
             return False
 
     def save_as_map_clicked(self):
-        filters = "Behaviors coding map (*.behav_coding_map);;All files (*)"
+        filters = "Events coding map (*.behav_coding_map);;All files (*)"
 
-        self.fileName, _ = QFileDialog.getSaveFileName(self, "Save behaviors coding map as", "", filters)
+        self.fileName, _ = QFileDialog.getSaveFileName(self, "Save events coding map as", "", filters)
 
         if not self.fileName:
             return
@@ -798,9 +798,9 @@ class BehaviorsMapCreatorWindow(QMainWindow):
         if not self.fileName:
             self.fileName, _ = QFileDialog().getSaveFileName(
                 self,
-                "Save modifiers map",
+                "Save qualifiers map",
                 self.mapName + ".behav_coding_map",
-                "Behaviors coding map (*.behav_coding_map);;All files (*)",
+                "Events coding map (*.behav_coding_map);;All files (*)",
             )
 
             if self.fileName and Path(self.fileName).suffix != ".behav_coding_map":
@@ -851,7 +851,7 @@ class BehaviorsMapCreatorWindow(QMainWindow):
 
         # check if no area code
         if not self.leAreaCode.text():
-            QMessageBox.critical(self, cfg.programName, "You must define a code for the new behavior area")
+            QMessageBox.critical(self, cfg.programName, "You must define a code for the new event area")
             return
 
         # remove all lines
@@ -1041,8 +1041,8 @@ class BehaviorsMapCreatorWindow(QMainWindow):
         if self.polygonsList2:
             if (
                 dialog.MessageDialog(
-                    "BORIS - Behaviors map creator",
-                    "The map contains modifiers. Erase all modifiers",
+                    "BORIS - Events map creator",
+                    "The map contains qualifiers. Erase all qualifiers",
                     (cfg.NO, cfg.YES),
                 )
                 == cfg.NO

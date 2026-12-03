@@ -118,41 +118,41 @@ class ModifiersMapCreatorWindow(QMainWindow):
         self.closedPolygon = None
         self.selectedPolygon = None
 
-        self.setWindowTitle("BORIS - Modifiers map creator")
+        self.setWindowTitle("BORIS - Qualifiers map creator")
 
-        self.newMapAction = QAction(QIcon(), "&New modifiers map", self)
+        self.newMapAction = QAction(QIcon(), "&New qualifiers map", self)
         self.newMapAction.setShortcut("Ctrl+N")
-        self.newMapAction.setStatusTip("Create a new modifiers map")
+        self.newMapAction.setStatusTip("Create a new qualifiers map")
         self.newMapAction.triggered.connect(self.newMap)
 
-        self.openMapAction = QAction(QIcon(), "&Open modifiers map", self)
+        self.openMapAction = QAction(QIcon(), "&Open qualifiers map", self)
         self.openMapAction.setShortcut("Ctrl+O")
-        self.openMapAction.setStatusTip("Open a modifiers map")
+        self.openMapAction.setStatusTip("Open a qualifiers map")
         self.openMapAction.triggered.connect(self.openMap)
 
-        self.saveMapAction = QAction(QIcon(), "&Save modifiers map", self)
+        self.saveMapAction = QAction(QIcon(), "&Save qualifiers map", self)
         self.saveMapAction.setShortcut("Ctrl+S")
-        self.saveMapAction.setStatusTip("Save modifiers map")
+        self.saveMapAction.setStatusTip("Save qualifiers map")
         self.saveMapAction.setEnabled(False)
         self.saveMapAction.triggered.connect(self.save_map_clicked)
 
-        self.saveAsMapAction = QAction(QIcon(), "Save modifiers map as", self)
-        self.saveAsMapAction.setStatusTip("Save modifiers map as")
+        self.saveAsMapAction = QAction(QIcon(), "Save qualifiers map as", self)
+        self.saveAsMapAction.setStatusTip("Save qualifiers map as")
         self.saveAsMapAction.setEnabled(False)
         self.saveAsMapAction.triggered.connect(self.saveAsMap_clicked)
 
-        self.mapNameAction = QAction(QIcon(), "&Modifiers map name", self)
+        self.mapNameAction = QAction(QIcon(), "&Qualifiers map name", self)
         self.mapNameAction.setShortcut("Ctrl+M")
-        self.mapNameAction.setStatusTip("Change modifiers map name")
+        self.mapNameAction.setStatusTip("Change qualifiers map name")
         self.mapNameAction.setEnabled(False)
         self.mapNameAction.triggered.connect(self.mapName_clicked)
 
         self.exitAction = QAction(QIcon(), "&Close", self)
-        self.exitAction.setStatusTip("Close modifiers map creator")
+        self.exitAction.setStatusTip("Close qualifiers map creator")
         self.exitAction.triggered.connect(self.close)
 
         menubar = self.menuBar()
-        fileMenu = menubar.addMenu("&Modifiers Map creator")
+        fileMenu = menubar.addMenu("&Qualifiers Map creator")
         fileMenu.addAction(self.newMapAction)
         fileMenu.addAction(self.openMapAction)
         fileMenu.addAction(self.saveMapAction)
@@ -169,7 +169,7 @@ class ModifiersMapCreatorWindow(QMainWindow):
         splitter1.addWidget(self.view)
 
         vlayout_list = QVBoxLayout()
-        vlayout_list.addWidget(QLabel("List of modifiers"))
+        vlayout_list.addWidget(QLabel("List of qualifiers"))
 
         self.area_list = QListWidget(self)
         self.area_list.itemClicked.connect(self.area_list_item_click)
@@ -182,24 +182,24 @@ class ModifiersMapCreatorWindow(QMainWindow):
 
         hlayout_cmd = QHBoxLayout()
 
-        self.btNewArea = QPushButton("New modifier", self)
+        self.btNewArea = QPushButton("New qualifier", self)
         self.btNewArea.clicked.connect(self.newArea)
         self.btNewArea.setVisible(False)
         hlayout_cmd.addWidget(self.btNewArea)
 
-        self.btSaveArea = QPushButton("Save modifier", self)
+        self.btSaveArea = QPushButton("Save qualifier", self)
         self.btSaveArea.clicked.connect(self.saveArea)
         self.btSaveArea.setVisible(False)
         hlayout_cmd.addWidget(self.btSaveArea)
 
-        self.btCancelAreaCreation = QPushButton("Cancel new modifier", self)
+        self.btCancelAreaCreation = QPushButton("Cancel new qualifier", self)
         self.btCancelAreaCreation.clicked.connect(self.cancelAreaCreation)
         self.btCancelAreaCreation.setVisible(False)
         hlayout_cmd.addWidget(self.btCancelAreaCreation)
 
         hlayout_cmd.addItem(QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum))
 
-        self.btDeleteArea = QPushButton("Delete selected modifier", self)
+        self.btDeleteArea = QPushButton("Delete selected qualifier", self)
         self.btDeleteArea.clicked.connect(self.deleteArea)
         self.btDeleteArea.setVisible(False)
         self.btDeleteArea.setEnabled(False)
@@ -207,7 +207,7 @@ class ModifiersMapCreatorWindow(QMainWindow):
 
         hlayout_area = QHBoxLayout()
 
-        self.lb = QLabel("Modifier")
+        self.lb = QLabel("Qualifier")
         self.lb.setVisible(False)
         hlayout_area.addWidget(self.lb)
 
@@ -277,7 +277,7 @@ class ModifiersMapCreatorWindow(QMainWindow):
         for widget in (self.lb, self.leAreaCode, self.btSaveArea, self.btDeleteArea, self.btColor, self.slAlpha):
             widget.setVisible(True)
 
-        self.btSaveArea.setText("Update modifier")
+        self.btSaveArea.setText("Update qualifier")
         self.btDeleteArea.setEnabled(True)
 
         self.areaColor = self.selectedPolygon.brush().color()
@@ -337,8 +337,8 @@ class ModifiersMapCreatorWindow(QMainWindow):
     def closeEvent(self, event):
         if self.flag_map_changed:
             response = dialog.MessageDialog(
-                "BORIS - Modifiers map creator",
-                "What to do about the current unsaved modifiers coding map?",
+                "BORIS - Qualifiers map creator",
+                "What to do about the current unsaved qualifiers coding map?",
                 (cfg.SAVE, cfg.DISCARD, cfg.CANCEL),
             )
 
@@ -545,14 +545,14 @@ class ModifiersMapCreatorWindow(QMainWindow):
         """
         text, ok = QInputDialog.getText(
             self,
-            "Modifiers map name",
-            "Enter a name for the modifiers map",
+            "Qualifiers map name",
+            "Enter a name for the qualifiers map",
             QLineEdit.Normal,
             self.mapName,
         )
         if ok:
             self.mapName = text
-            self.setWindowTitle(f"{cfg.programName} - Modifiers map creator tool - {self.mapName}")
+            self.setWindowTitle(f"{cfg.programName} - Qualifiers map creator tool - {self.mapName}")
 
     def newMap(self):
         """
@@ -561,7 +561,7 @@ class ModifiersMapCreatorWindow(QMainWindow):
 
         if self.flag_map_changed:
             response = dialog.MessageDialog(
-                cfg.programName + " - Modifiers map creator",
+                cfg.programName + " - Qualifiers map creator",
                 "What to do about the current unsaved coding map?",
                 ["Save", "Discard", "Cancel"],
             )
@@ -627,7 +627,7 @@ class ModifiersMapCreatorWindow(QMainWindow):
             QMessageBox.critical(
                 self,
                 cfg.programName,
-                f"The file {fileName} seems not a behaviors coding map...",
+                f"The file {fileName} seems not an events coding map...",
             )
             return
 
@@ -684,7 +684,7 @@ class ModifiersMapCreatorWindow(QMainWindow):
 
         self.update_area_list()
 
-        self.statusBar().showMessage('Click the "New modifier" button to create a new modifier')
+        self.statusBar().showMessage('Click the "New qualifier" button to create a new qualifier')
 
     def saveMap(self) -> bool:
         """
@@ -719,9 +719,9 @@ class ModifiersMapCreatorWindow(QMainWindow):
         return True
 
     def saveAsMap_clicked(self):
-        filters = "Modifiers map (*.boris_map);;All files (*)"
+        filters = "Qualifiers map (*.boris_map);;All files (*)"
 
-        fn = QFileDialog(self).getSaveFileName(self, "Save modifiers map as", "", filters)
+        fn = QFileDialog(self).getSaveFileName(self, "Save qualifiers map as", "", filters)
         if type(fn) is tuple:
             self.fileName, _ = fn
         else:
@@ -737,7 +737,7 @@ class ModifiersMapCreatorWindow(QMainWindow):
         if not self.fileName:
             fn = QFileDialog(self).getSaveFileName(
                 self,
-                "Save modifiers map",
+                "Save qualifiers map",
                 self.mapName + ".boris_map",
                 "BORIS MAP (*.boris_map);;All files (*)",
             )
@@ -779,7 +779,7 @@ class ModifiersMapCreatorWindow(QMainWindow):
         ):
             widget.setVisible(True)
 
-        self.btSaveArea.setText("Save modifier")
+        self.btSaveArea.setText("Save qualifier")
 
         self.btNewArea.setVisible(False)
         self.btDeleteArea.setVisible(False)
@@ -799,7 +799,7 @@ class ModifiersMapCreatorWindow(QMainWindow):
                 QMessageBox.critical(
                     self,
                     cfg.programName,
-                    f"The modifier contains a character that is not allowed <b>{cfg.CHAR_FORBIDDEN_IN_MODIFIERS}</b>.",
+                    f"The qualifier contains a character that is not allowed <b>{cfg.CHAR_FORBIDDEN_IN_MODIFIERS}</b>.",
                 )
                 return
 
@@ -818,12 +818,12 @@ class ModifiersMapCreatorWindow(QMainWindow):
 
             # check if no modifier name
             if not self.leAreaCode.text():
-                QMessageBox.critical(self, cfg.programName, "You must define a code for the new modifier")
+                QMessageBox.critical(self, cfg.programName, "You must define a code for the new qualifier")
                 return
 
             # check if modifier name already used
             if self.leAreaCode.text() in self.areasList:
-                QMessageBox.critical(self, cfg.programName, "The modifier name is already in use")
+                QMessageBox.critical(self, cfg.programName, "The qualifier name is already in use")
                 return
 
             # create polygon
@@ -849,14 +849,14 @@ class ModifiersMapCreatorWindow(QMainWindow):
             self.view.elList = []
             self.flagNewArea = False
 
-            self.statusBar().showMessage("New modifier saved", 5000)
+            self.statusBar().showMessage("New qualifier saved", 5000)
 
         else:  # modification
             if self.leAreaCode.text() not in self.polygonsList2:
                 self.polygonsList2[self.leAreaCode.text()] = self.polygonsList2.pop(self.area_list.currentItem().text())
                 self.polygonsList2[self.leAreaCode.text()].setBrush(self.areaColor)
 
-            self.statusBar().showMessage("Modifier modified", 5000)
+            self.statusBar().showMessage("Qualifier modified", 5000)
 
         for widget in (
             self.btSaveArea,

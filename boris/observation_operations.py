@@ -73,7 +73,7 @@ def close_observation(self):
     close current observation
     """
 
-    logging.info(f"Close observation (player type: {self.playerType})")
+    logging.info(f"Close match (player type: {self.playerType})")
 
     # check observation state events
 
@@ -85,14 +85,14 @@ def close_observation(self):
     )
 
     if not flag_ok:
-        out = f"The current observation has state event(s) that are not PAIRED:<br><br>{msg}"
+        out = f"The current match has state event(s) that are not PAIRED:<br><br>{msg}"
         results = dialog.Results_dialog_exit_code()
-        results.setWindowTitle(f"{cfg.programName} - Check selected observations")
+        results.setWindowTitle(f"{cfg.programName} - Check selected matches")
         results.ptText.setReadOnly(True)
         results.ptText.appendHtml(out)
 
-        results.pb1.setText("Close observation")
-        results.pb2.setText("Return to observation")
+        results.pb1.setText("Close match")
+        results.pb2.setText("Return to match")
         if self.playerType == cfg.IMAGES:
             results.pb3.setVisible(False)
         else:
@@ -196,7 +196,7 @@ def close_observation(self):
 
     menu_options.update_menu(self)
 
-    logging.info(f"Observation {self.playerType} closed")
+    logging.info(f"Match {self.playerType} closed")
 
 
 def export_observations_list_clicked(self):
@@ -217,7 +217,7 @@ def export_observations_list_clicked(self):
         cfg.HTML,
     )
 
-    file_name, filter_ = QFileDialog().getSaveFileName(self, "Export list of selected observations", "", ";;".join(file_formats))
+    file_name, filter_ = QFileDialog().getSaveFileName(self, "Export list of selected matches", "", ";;".join(file_formats))
 
     if not file_name:
         return
@@ -240,7 +240,7 @@ def observations_list(self):
     show list of all observations of current project
     """
 
-    logging.debug("observations list")
+    logging.debug("matches list")
 
     if self.playerType in cfg.VIEWERS:
         close_observation(self)
@@ -255,7 +255,7 @@ def observations_list(self):
     if self.observationId:
         self.hide_data_files()
         response = dialog.MessageDialog(
-            cfg.programName, "The current observation will be closed. Do you want to continue?", (cfg.YES, cfg.NO)
+            cfg.programName, "The current match will be closed. Do you want to continue?", (cfg.YES, cfg.NO)
         )
         if response == cfg.NO:
             self.show_data_files()
@@ -281,10 +281,10 @@ def observations_list(self):
             QMessageBox.warning(
                 self,
                 cfg.programName,
-                (f"The observation <b>{self.observationId}</b> is running!<br>Close it before editing."),
+                (f"The match <b>{self.observationId}</b> is running!<br>Close it before editing."),
             )
 
-    logging.debug("end observations list")
+    logging.debug("end matches list")
     # activate main window
     self.activateWindow()
 
@@ -298,13 +298,13 @@ def open_observation(self, mode: str) -> str:
                     "view" to view observation
     """
 
-    logging.debug("open observation")
+    logging.debug("open match")
 
     # check if current observation must be closed to open a new one
     if self.observationId:
         self.hide_data_files()
         response = dialog.MessageDialog(
-            cfg.programName, "The current observation will be closed. Do you want to continue?", (cfg.YES, cfg.NO)
+            cfg.programName, "The current match will be closed. Do you want to continue?", (cfg.YES, cfg.NO)
         )
         if response == cfg.NO:
             self.show_data_files()
@@ -333,13 +333,13 @@ def load_observation(self, obs_id: str, mode: str = cfg.OBS_START) -> str:
                     "view"  to view observation
     """
 
-    logging.debug("load observation")
+    logging.debug("load match")
 
     if obs_id not in self.pj[cfg.OBSERVATIONS]:
-        return "Error: Observation not found"
+        return "Error: Match not found"
 
     if self.pj[cfg.OBSERVATIONS][obs_id][cfg.TYPE] not in (cfg.IMAGES, cfg.LIVE, cfg.MEDIA):
-        return f"Error: Observation type {self.pj[cfg.OBSERVATIONS][obs_id][cfg.TYPE]} not found"
+        return f"Error: Match type {self.pj[cfg.OBSERVATIONS][obs_id][cfg.TYPE]} not found"
 
     self.observationId = obs_id
 
@@ -372,7 +372,7 @@ def load_observation(self, obs_id: str, mode: str = cfg.OBS_START) -> str:
                 # self.observationId = ""
                 # self.twEvents.setRowCount(0)
                 # menu_options.update_menu(self)
-                return "Error: loading observation problem"
+                return "Error: loading match problem"
 
         if mode == cfg.VIEW:
             self.playerType = cfg.VIEWER_MEDIA
@@ -383,10 +383,10 @@ def load_observation(self, obs_id: str, mode: str = cfg.OBS_START) -> str:
 
     menu_options.update_menu(self)
     # title of dock widget  “  ”
-    self.dwEvents.setWindowTitle(f"Events for “{self.observationId}” observation")
+    self.dwEvents.setWindowTitle(f"Actions for “{self.observationId}” match")
     self.dw_info.setWindowTitle("Information")
 
-    logging.debug("end load observation")
+    logging.debug("end load match")
     return ""
 
 
@@ -404,7 +404,7 @@ def edit_observation(self, edit_current_observation: bool = False) -> None:
         # hide data plot
         self.hide_data_files()
         if (
-            dialog.MessageDialog(cfg.programName, "The current observation will be closed. Do you want to continue?", (cfg.YES, cfg.NO))
+            dialog.MessageDialog(cfg.programName, "The current match will be closed. Do you want to continue?", (cfg.YES, cfg.NO))
             == cfg.NO
         ):
             # restore plots
@@ -416,7 +416,7 @@ def edit_observation(self, edit_current_observation: bool = False) -> None:
     if edit_current_observation and mem_observationId is not None:
         selected_observations = [mem_observationId]
     else:
-        _, selected_observations = select_observations.select_observations2(self, cfg.EDIT, windows_title="Edit observation")
+        _, selected_observations = select_observations.select_observations2(self, cfg.EDIT, windows_title="Edit match")
 
     if selected_observations:
         new_observation(self, mode=cfg.EDIT, obsId=selected_observations[0])
@@ -427,18 +427,18 @@ def remove_observations(self):
     remove observations from project file
     """
 
-    _, selected_observations = select_observations.select_observations2(self, cfg.MULTIPLE, windows_title="Remove observations")
+    _, selected_observations = select_observations.select_observations2(self, cfg.MULTIPLE, windows_title="Remove matches")
     if not selected_observations:
         return
 
     if len(selected_observations) > 1:
-        msg = "all the selected observations"
+        msg = "all the selected matches"
     else:
-        msg = "the selected observation"
+        msg = "the selected match"
     response = dialog.MessageDialog(
         cfg.programName,
         (
-            "<b>The removal of observations is irreversible (better make a backup of your project before?)</b>."
+            "<b>The removal of matches is irreversible (better make a backup of your project before?)</b>."
             f"<br>Are you sure to remove {msg}?<br><br>"
             f"{'<br>'.join(selected_observations)}"
         ),
@@ -573,7 +573,7 @@ def observation_total_length(observation: dict) -> dec:
                 last_event = obs_length = max(observation[cfg.EVENTS])[cfg.TW_OBS_FIELD[cfg.IMAGES]["time"]]
                 obs_length = last_event - first_event
             except Exception:
-                logging.critical("Length of observation from images not available")
+                logging.critical("Length of match from images not available")
                 obs_length = dec(-2)
         else:
             obs_length = dec(0)
@@ -620,7 +620,7 @@ def observation_total_length(observation: dict) -> dec:
 
         return media_max_total_length
 
-    logging.critical("observation not LIVE nor MEDIA")
+    logging.critical("match not LIVE nor MEDIA")
 
     return dec(0)
 
@@ -689,7 +689,7 @@ def observation_length(pj: dict, selected_observations: list) -> tuple:
         if (
             dialog.MessageDialog(
                 cfg.programName,
-                (f"The observation length is not available (<b>{obs_id}</b>).<br>Use last event time as observation length?"),
+                (f"The match length is not available (<b>{obs_id}</b>).<br>Use last action time as match length?"),
                 (cfg.YES, cfg.NO),
             )
             == cfg.YES
@@ -702,7 +702,7 @@ def observation_length(pj: dict, selected_observations: list) -> tuple:
                         maxTime += max(pj[cfg.OBSERVATIONS][obs_id][cfg.EVENTS])[0]
                         max_length = max(max_length, max(pj[cfg.OBSERVATIONS][obs_id][cfg.EVENTS])[0])
 
-                logging.debug(f"max time all events all subjects: {maxTime}")
+                logging.debug(f"max time all events all players: {maxTime}")
 
                 max_obs_length = max_length
                 selectedObsTotalMediaLength = maxTime
@@ -739,7 +739,7 @@ def new_observation(self, mode: str = cfg.NEW, obsId: str = "") -> None:
     if mode == cfg.NEW and self.observationId:
         self.hide_data_files()
         if (
-            dialog.MessageDialog(cfg.programName, "The current observation will be closed. Do you want to continue?", (cfg.YES, cfg.NO))
+            dialog.MessageDialog(cfg.programName, "The current match will be closed. Do you want to continue?", (cfg.YES, cfg.NO))
             == cfg.NO
         ):
             self.show_data_files()
@@ -831,14 +831,14 @@ def new_observation(self, mode: str = cfg.NEW, obsId: str = "") -> None:
     observationWindow.obs_time_offset.set_time(dec(0))
 
     if mode == cfg.EDIT:
-        observationWindow.setWindowTitle(f'Edit observation "{obsId}"')
+        observationWindow.setWindowTitle(f'Edit match "{obsId}"')
         observationWindow.leObservationId.setText(obsId)
 
         # check date format for old versions of BORIS app
         try:
             time.strptime(self.pj[cfg.OBSERVATIONS][obsId]["date"], "%Y-%m-%d %H:%M")
             self.pj[cfg.OBSERVATIONS][obsId]["date"] = self.pj[cfg.OBSERVATIONS][obsId]["date"].replace(" ", "T") + ":00.000"
-            logging.info("Old observation date/time format was converted")
+            logging.info("Old match date/time format was converted")
         except ValueError:
             pass
 
@@ -1045,7 +1045,7 @@ def new_observation(self, mode: str = cfg.NEW, obsId: str = "") -> None:
             observationWindow.observation_time_interval = self.pj[cfg.OBSERVATIONS][obsId].get(cfg.OBSERVATION_TIME_INTERVAL, [0, 0])
             observationWindow.cb_observation_time_interval.setText(
                 (
-                    "Limit observation to a time interval: "
+                    "Limit match to a time interval: "
                     f"{self.pj[cfg.OBSERVATIONS][obsId].get(cfg.OBSERVATION_TIME_INTERVAL, [0, 0])[0]} - "
                     f"{self.pj[cfg.OBSERVATIONS][obsId].get(cfg.OBSERVATION_TIME_INTERVAL, [0, 0])[1]}"
                 )
@@ -1079,7 +1079,7 @@ def new_observation(self, mode: str = cfg.NEW, obsId: str = "") -> None:
 
         # check if id changed
         if mode == cfg.EDIT and new_obs_id != obsId:
-            logging.info(f"observation id {obsId} changed in {new_obs_id}")
+            logging.info(f"match id {obsId} changed in {new_obs_id}")
 
             self.pj[cfg.OBSERVATIONS][new_obs_id] = dict(self.pj[cfg.OBSERVATIONS][obsId])
             del self.pj[cfg.OBSERVATIONS][obsId]
@@ -1265,7 +1265,7 @@ def new_observation(self, mode: str = cfg.NEW, obsId: str = "") -> None:
             self.observationId = new_obs_id
 
             # title of dock widget
-            self.dwEvents.setWindowTitle(f"Events for “{self.observationId}“ observation")
+            self.dwEvents.setWindowTitle(f"Actions for “{self.observationId}“ match")
             self.dw_info.setWindowTitle("Information")
 
             if self.pj[cfg.OBSERVATIONS][self.observationId][cfg.TYPE] == cfg.LIVE:
@@ -1276,7 +1276,7 @@ def new_observation(self, mode: str = cfg.NEW, obsId: str = "") -> None:
                 self.playerType = cfg.MEDIA
                 if not initialize_new_media_observation(self):
                     close_observation(self)
-                    return "Observation not launched"
+                    return "Match not launched"
 
             if self.pj[cfg.OBSERVATIONS][self.observationId][cfg.TYPE] == cfg.IMAGES:
                 initialize_new_images_observation(self)
@@ -1354,7 +1354,7 @@ def initialize_new_media_observation(self) -> bool:
     initialize new observation from media file(s)
     """
 
-    logging.debug("function: initialize new observation for media file(s)")
+    logging.debug("function: initialize new match for media file(s)")
 
     for dw in (self.dwEthogram, self.dwSubjects, self.dwEvents, self.dw_info):
         dw.setVisible(True)
@@ -1366,10 +1366,10 @@ def initialize_new_media_observation(self) -> bool:
             self,
             cfg.programName,
             (
-                f"{msg}<br><br>The observation will be opened in VIEW mode.<br>"
-                "It will not be possible to log events.<br>"
+                f"{msg}<br><br>The match will be opened in VIEW mode.<br>"
+                "It will not be possible to log actions.<br>"
                 "Modify the media path to point an existing media file "
-                "to log events or copy media file in the BORIS project directory."
+                "to log actions or copy media file in the BORIS project directory."
             ),
             QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
             QMessageBox.StandardButton.NoButton,
@@ -2288,7 +2288,7 @@ def initialize_new_live_observation(self):
     menu_options.update_menu(self)
 
     self.liveObservationStarted = False
-    self.pb_live_obs.setText("Start live observation")
+    self.pb_live_obs.setText("Start live match")
 
     if self.pj[cfg.OBSERVATIONS][self.observationId].get(cfg.START_FROM_CURRENT_TIME, False):
         current_time = util.seconds_of_day(dt.datetime.now())
@@ -2336,8 +2336,8 @@ def initialize_new_images_observation(self):
             self,
             cfg.programName,
             (
-                f"{msg}<br><br>The observation will be opened in VIEW mode.<br>"
-                "It will not be possible to log events.<br>"
+                f"{msg}<br><br>The match will be opened in VIEW mode.<br>"
+                "It will not be possible to log actions.<br>"
                 "Modify the directoriy path(s) to point existing directory "
             ),
             QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
@@ -2358,8 +2358,8 @@ def initialize_new_images_observation(self):
             self,
             cfg.programName,
             (
-                "No images were found in directory(ies).<br><br>The observation will be opened in VIEW mode.<br>"
-                "It will not be possible to log events.<br>"
+                "No images were found in directory(ies).<br><br>The match will be opened in VIEW mode.<br>"
+                "It will not be possible to log actions.<br>"
                 "Modify the directoriy path(s) to point existing directory "
             ),
             QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
@@ -2522,16 +2522,16 @@ def create_observations(self):
             (cfg.CHECKBOX, "Visualize spectrogram", False),
             (cfg.CHECKBOX, "Visualize waveform", False),
             (cfg.CHECKBOX, "Media creation date as offset", False),
-            (cfg.CHECKBOX, "Close behaviors between videos", False),
+            (cfg.CHECKBOX, "Close events between videos", False),
             (cfg.DOUBLE_SPINBOX, "Time offset (in seconds)", 0.0, 86400, 1, 0, 3),
             (cfg.DOUBLE_SPINBOX, "Media scan sampling duration (in seconds)", 0.0, 86400, 1, 0, 3),
         ]
     )
 
     dlg = dialog.Input_dialog(
-        label_caption="Set the following observation parameters",
+        label_caption="Set the following match parameters",
         elements_list=elements_list,
-        title="Observation parameters",
+        title="Match parameters",
     )
     if not dlg.exec_():
         return
@@ -2560,7 +2560,7 @@ def create_observations(self):
                 QMessageBox.critical(
                     self,
                     cfg.programName,
-                    (f"The observation <b>{media_file}</b> already exists.<br><br>Aborting the creation of observations"),
+                    (f"The match <b>{media_file}</b> already exists.<br><br>Aborting the creation of matches"),
                 )
                 return
 
@@ -2587,7 +2587,7 @@ def create_observations(self):
                 cfg.MEDIA_CREATION_DATE_AS_OFFSET: dlg.elements["Media creation date as offset"].isChecked(),
                 cfg.MEDIA_SCAN_SAMPLING_DURATION: round(dlg.elements["Media scan sampling duration (in seconds)"].value(), 3),
                 cfg.IMAGE_DISPLAY_DURATION: 1,
-                cfg.CLOSE_BEHAVIORS_BETWEEN_VIDEOS: dlg.elements["Close behaviors between videos"].isChecked(),
+                cfg.CLOSE_BEHAVIORS_BETWEEN_VIDEOS: dlg.elements["Close events between videos"].isChecked(),
                 cfg.MEDIA_INFO: {
                     cfg.LENGTH: {media_file: r["duration"]},
                     cfg.FPS: {media_file: r["fps"]},
@@ -2602,7 +2602,7 @@ def create_observations(self):
             self.project_changed()
 
     if file_count:
-        message: str = f"{file_count} observation(s) were created" if file_count > 1 else "One observation was created"
+        message: str = f"{file_count} match(s) were created" if file_count > 1 else "One match was created"
     else:
         message: str = f"No media file were found in {dir_path}"
 

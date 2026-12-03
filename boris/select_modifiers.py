@@ -57,7 +57,7 @@ class ModifiersList(QDialog):
 
         V1layout = QVBoxLayout()
         label = QLabel()
-        label.setText(f"Choose the modifier{'s' * (len(self.modifiers_dict) > 1)} for <b>{code}</b> behavior")
+        label.setText(f"Choose the qualifier{'s' * (len(self.modifiers_dict) > 1)} for <b>{code}</b> event")
         V1layout.addWidget(label)
 
         Hlayout = QHBoxLayout()
@@ -76,7 +76,7 @@ class ModifiersList(QDialog):
             self.modifiersSetNumber += 1
 
             if self.modifiers_dict[idx].get("name", ""):
-                lb1 = QLabel(f"Modifier <b>{self.modifiers_dict[idx].get('name', '')}</b>")
+                lb1 = QLabel(f"Qualifier <b>{self.modifiers_dict[idx].get('name', '')}</b>")
                 V2layout.addWidget(lb1)
 
             if self.modifiers_dict[idx].get("description", ""):

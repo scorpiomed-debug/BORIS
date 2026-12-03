@@ -461,8 +461,8 @@ class Observation(QDialog, Ui_Form):
             if self.time_format == cfg.HHMMSS:
                 time_interval_dialog.time_widget.rb_time.setChecked(True)
             time_interval_dialog.time_widget.set_time(0)
-            time_interval_dialog.setWindowTitle("Start observation at")
-            time_interval_dialog.label.setText("<b>Start</b> observation at")
+            time_interval_dialog.setWindowTitle("Start match at")
+            time_interval_dialog.label.setText("<b>Start</b> match at")
             start_time, stop_time = 0, 0
             if time_interval_dialog.exec_():
                 start_time = time_interval_dialog.time_widget.get_time()
@@ -470,8 +470,8 @@ class Observation(QDialog, Ui_Form):
                 self.cb_observation_time_interval.setChecked(False)
                 return
             time_interval_dialog.time_widget.set_time(0)
-            time_interval_dialog.setWindowTitle("Stop observation at")
-            time_interval_dialog.label.setText("<b>Stop</b> observation at")
+            time_interval_dialog.setWindowTitle("Stop match at")
+            time_interval_dialog.label.setText("<b>Stop</b> match at")
             if time_interval_dialog.exec_():
                 stop_time = time_interval_dialog.time_widget.get_time()
             else:
@@ -486,13 +486,13 @@ class Observation(QDialog, Ui_Form):
                 self.observation_time_interval = [start_time, stop_time]
                 self.cb_observation_time_interval.setText(
                     (
-                        "Limit observation to a time interval: "
+                        "Limit match to a time interval: "
                         f"{util.smart_time_format(start_time, self.time_format)} - {util.smart_time_format(stop_time, self.time_format)}"
                     )
                 )
         else:
             self.observation_time_interval = [0, 0]
-            self.cb_observation_time_interval.setText("Limit observation to a time interval")
+            self.cb_observation_time_interval.setText("Limit match to a time interval")
 
     def tw_data_files_cellDoubleClicked(self, row, column):
         """
@@ -1018,7 +1018,7 @@ class Observation(QDialog, Ui_Form):
             QMessageBox.critical(
                 self,
                 cfg.programName,
-                "The <b>observation id</b> is mandatory and must be unique.",
+                "The <b>match id</b> is mandatory and must be unique.",
             )
             return False
 
@@ -1027,7 +1027,7 @@ class Observation(QDialog, Ui_Form):
             QMessageBox.critical(
                 self,
                 cfg.programName,
-                "Choose an observation type.",
+                "Choose a match type.",
             )
             return False
 
@@ -1192,7 +1192,7 @@ class Observation(QDialog, Ui_Form):
                     self,
                     cfg.programName,
                     (
-                        f"The observation id <b>{self.leObservationId.text()}</b> is already used!<br>"
+                        f"The match id <b>{self.leObservationId.text()}</b> is already used!<br>"
                         f"{self.pj[cfg.OBSERVATIONS][self.leObservationId.text()]['description']}<br>"
                         f"{self.pj[cfg.OBSERVATIONS][self.leObservationId.text()]['date']}"
                     ),
@@ -1380,7 +1380,7 @@ class Observation(QDialog, Ui_Form):
                 if response != cfg.CANCEL:
                     selected_obs_id = dialog.MessageDialog(
                         cfg.programName,
-                        "Select the observation id",
+                        "Select the match id",
                         (dir_name, str(pl.Path(dir_name).name), cfg.CANCEL),
                     )
                     if selected_obs_id != cfg.CANCEL:

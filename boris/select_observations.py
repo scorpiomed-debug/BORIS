@@ -62,7 +62,7 @@ def select_observations2(self, mode: str, windows_title: str = "") -> tuple[str,
 
     # check if observations changed
     if hash(str(self.pj[cfg.OBSERVATIONS])) != self.mem_hash_obs:
-        logging.debug("observations changed")
+        logging.debug("matches changed")
 
         for obs in sorted(list(pj[cfg.OBSERVATIONS].keys())):
             date = pj[cfg.OBSERVATIONS][obs]["date"].replace("T", " ")

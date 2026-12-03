@@ -140,7 +140,7 @@ def export_events_jwatcher(
             with open(file_name_subject, "w") as f_out:
                 f_out.write("\n".join(rows))
         except Exception:
-            return False, f"File DAT not created for subject {subject}: {sys.exc_info()[1]}"
+            return False, f"File DAT not created for player {subject}: {sys.exc_info()[1]}"
 
         # create fmf file
         fmf_file_path = pathlib.Path(file_name_subject).with_suffix(".fmf")

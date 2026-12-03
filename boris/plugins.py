@@ -747,7 +747,7 @@ def run_plugin(self, plugin_name):
         QMessageBox.warning(
             self,
             cfg.programName,
-            "No observations found. Open a project first",
+            "No matches found. Open a project first",
             QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
             QMessageBox.StandardButton.NoButton,
         )

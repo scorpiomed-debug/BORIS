@@ -783,19 +783,19 @@ class FindInEvents(QWidget):
     def __init__(self):
         super().__init__()
 
-        self.setWindowTitle("Find in events")
+        self.setWindowTitle("Find in actions")
 
         hbox = QVBoxLayout()
 
-        self.cbSubject = QCheckBox("Subject")
+        self.cbSubject = QCheckBox("Player")
         self.cbSubject.setChecked(True)
         hbox.addWidget(self.cbSubject)
 
-        self.cbBehavior = QCheckBox("Behavior")
+        self.cbBehavior = QCheckBox("Event")
         self.cbBehavior.setChecked(True)
         hbox.addWidget(self.cbBehavior)
 
-        self.cbModifier = QCheckBox("Modifiers")
+        self.cbModifier = QCheckBox("Qualifiers")
         self.cbModifier.setChecked(True)
         hbox.addWidget(self.cbModifier)
 
@@ -809,7 +809,7 @@ class FindInEvents(QWidget):
         self.findText = QLineEdit()
         hbox.addWidget(self.findText)
 
-        self.cbFindInSelectedEvents = QCheckBox("Find in selected events")
+        self.cbFindInSelectedEvents = QCheckBox("Find in selected actions")
         self.cbFindInSelectedEvents.setChecked(False)
         hbox.addWidget(self.cbFindInSelectedEvents)
 
@@ -846,12 +846,12 @@ class FindReplaceEvents(QWidget):
     def __init__(self):
         super().__init__()
 
-        self.setWindowTitle("Find/Replace events")
+        self.setWindowTitle("Find/Replace actions")
 
         hbox = QVBoxLayout()
 
         self.combo_fields = QComboBox()
-        self.combo_fields.addItems(("Choose a field", "Subject", "Behavior", "Modifiers", "Comment"))
+        self.combo_fields.addItems(("Choose a field", "Player", "Event", "Qualifiers", "Comment"))
         hbox.addWidget(self.combo_fields)
 
         self.lbFind = QLabel("Find")
@@ -866,7 +866,7 @@ class FindReplaceEvents(QWidget):
         self.replaceText = QLineEdit()
         hbox.addWidget(self.replaceText)
 
-        self.cbFindInSelectedEvents = QCheckBox("Find/Replace only in selected events")
+        self.cbFindInSelectedEvents = QCheckBox("Find/Replace only in selected actions")
         self.cbFindInSelectedEvents.setChecked(False)
         hbox.addWidget(self.cbFindInSelectedEvents)
 

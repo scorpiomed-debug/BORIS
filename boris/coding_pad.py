@@ -99,8 +99,8 @@ class CodingPad(QWidget):
                 "Choose an option to configure",
                 "Increase button text size",
                 "Decrease button text size",
-                "Color button by behavioral category",
-                "Color button by behavior",
+                "Color button by event category",
+                "Color button by event",
                 "No color",
             ]
         )
@@ -239,7 +239,7 @@ def show_coding_pad(self):
     if hasattr(self, "codingpad"):
         self.codingpad.filtered_behaviors = [self.twEthogram.item(i, 1).text() for i in range(self.twEthogram.rowCount())]
         if not self.codingpad.filtered_behaviors:
-            QMessageBox.warning(self, cfg.programName, "No behaviors to show!")
+            QMessageBox.warning(self, cfg.programName, "No events to show!")
             return
         self.codingpad.show()
 
@@ -250,7 +250,7 @@ def show_coding_pad(self):
     else:  # coding pad does not exist
         filtered_behaviors = [self.twEthogram.item(i, 1).text() for i in range(self.twEthogram.rowCount())]
         if not filtered_behaviors:
-            QMessageBox.warning(self, cfg.programName, "No behaviors to show!")
+            QMessageBox.warning(self, cfg.programName, "No events to show!")
             return
         self.codingpad = CodingPad(self.pj, filtered_behaviors)
 

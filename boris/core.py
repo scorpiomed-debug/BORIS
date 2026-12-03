@@ -121,6 +121,7 @@ from . import (
 from . import config as cfg
 from . import connections as connections
 from . import menu_options as menu_options
+from . import terms as terms
 from . import (
     plot_spectrogram_rt as plot_spectrogram_rt,
 )
@@ -613,7 +614,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 modifiers = "-"
 
             results = dialog.Results_dialog()
-            results.setWindowTitle("View behavior")
+            results.setWindowTitle("View event")
             results.ptText.clear()
             results.ptText.setReadOnly(True)
             txt = (
@@ -668,14 +669,14 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         show subjects pad window
         """
         if not self.pj[cfg.SUBJECTS]:
-            QMessageBox.warning(self, cfg.programName, "No subjects are defined")
+            QMessageBox.warning(self, cfg.programName, "No players are defined")
             return
 
         if self.playerType in cfg.VIEWERS:
             QMessageBox.warning(
                 self,
                 cfg.programName,
-                "The subjects pad is not available in <b>VIEW</b> mode",
+                "The players pad is not available in <b>VIEW</b> mode",
             )
             return
 
@@ -684,7 +685,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 self.twSubjects.item(i, cfg.EVENT_SUBJECT_FIELD_IDX).text() for i in range(self.twSubjects.rowCount())
             ]
             if not self.subjects_pad.filtered_subjects:
-                QMessageBox.warning(self, cfg.programName, "No subjects to show")
+                QMessageBox.warning(self, cfg.programName, "No players to show")
                 return
             self.subjects_pad.compose()
             self.subjects_pad.show()
@@ -697,7 +698,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         else:
             filtered_subjects = [self.twSubjects.item(i, cfg.EVENT_SUBJECT_FIELD_IDX).text() for i in range(self.twSubjects.rowCount())]
             if not filtered_subjects:
-                QMessageBox.warning(self, cfg.programName, "No subjects to show")
+                QMessageBox.warning(self, cfg.programName, "No players to show")
                 return
             self.subjects_pad = subjects_pad.SubjectsPad(self.pj, filtered_subjects)
             self.subjects_pad.setWindowFlags(Qt.WindowType.WindowStaysOnTopHint)
@@ -729,8 +730,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     def filter_behaviors(
         self,
-        title: str = "Select the behaviors to show in the ethogram table",
-        text: str = "Behaviors to show in ethogram list",
+        title: str = "Select the events to show in the game model table",
+        text: str = "Events to show in the game model list",
         table: str = cfg.ETHOGRAM,
         behavior_type: list = cfg.STATE_EVENT_TYPES,
     ) -> tuple[bool, list]:
@@ -863,8 +864,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         """
 
         paramPanelWindow = param_panel.Param_panel()
-        paramPanelWindow.setWindowTitle("Select the subjects to show in the subjects list")
-        paramPanelWindow.lbBehaviors.setText("Subjects")
+        paramPanelWindow.setWindowTitle("Select the players to show in the players list")
+        paramPanelWindow.lbBehaviors.setText("Players")
 
         for w in [
             paramPanelWindow.lwSubjects,
@@ -879,7 +880,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         ]:
             w.setVisible(False)
 
-        gui_utilities.restore_geometry(paramPanelWindow, "filter subjects", (800, 600))
+        gui_utilities.restore_geometry(paramPanelWindow, "filter players", (800, 600))
 
         # subjects filtered
         filtered_subjects = [self.twSubjects.item(i, cfg.EVENT_SUBJECT_FIELD_IDX).text() for i in range(self.twSubjects.rowCount())]
@@ -899,7 +900,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
             self.load_subjects_in_twSubjects(paramPanelWindow.selectedBehaviors)
 
-            gui_utilities.save_geometry(paramPanelWindow, "filter subjects")
+            gui_utilities.save_geometry(paramPanelWindow, "filter players")
 
             # update subjects pad
             if hasattr(self, "subjects_pad"):
@@ -1291,9 +1292,9 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         if [bcm for bcm in self.pj[cfg.BEHAVIORS_CODING_MAP] if bcm["name"] == behav_coding_map["name"]]:
             response = dialog.MessageDialog(
-                "BORIS - Behaviors map creator",
+                "BORIS - Events map creator",
                 (
-                    "The current project already contains a behaviors coding map "
+                    "The current project already contains an events coding map "
                     f"with the same name (<b>{behav_coding_map['name']}</b>).<br>"
                     "What do you want to do?"
                 ),
@@ -1312,7 +1313,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         QMessageBox.information(
             self,
             cfg.programName,
-            f"The behaviors coding map <b>{behav_coding_map['name']}</b> was added to current project",
+            f"The events coding map <b>{behav_coding_map['name']}</b> was added to current project",
         )
         self.project_changed()
 
@@ -1626,7 +1627,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             else:
                 logging.warning("Error autosaving project")
         else:
-            logging.debug((f"project not autosaved: observation id: {self.observationId} project file name: {self.projectFileName}"))
+            logging.debug((f"project not autosaved: match id: {self.observationId} project file name: {self.projectFileName}"))
 
     def update_subject(self, subject: str) -> None:
         """
@@ -1641,7 +1642,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.lbFocalSubject.setText(cfg.NO_FOCAL_SUBJECT)
         else:
             self.currentSubject = subject
-            self.lbFocalSubject.setText(f" Focal subject: <b>{self.currentSubject}</b>")
+            self.lbFocalSubject.setText(f" Focal player: <b>{self.currentSubject}</b>")
 
     def getCurrentMediaByFrame(self, player: str, requiredFrame: int, fps: float) -> tuple[str, int]:
         """
@@ -1686,7 +1687,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 QMessageBox.critical(
                     None,
                     cfg.programName,
-                    ("The picture directory has changed since the creation of observation."),
+                    ("The picture directory has changed since the creation of match."),
                     QMessageBox.StandardButton.Ok,
                     QMessageBox.StandardButton.NoButton,
                 )
@@ -1743,7 +1744,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             include_modifiers=True,
         )
 
-        self.lbCurrentStates.setText(f"Observed behaviors: {', '.join(self.currentStates[subject_idx])}")
+        self.lbCurrentStates.setText(f"Observed events: {', '.join(self.currentStates[subject_idx])}")
         # show current states in subjects table
         self.show_current_states_in_subjects_table()
 
@@ -2326,7 +2327,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         # t1 = time.time()
         self.populate_tv_events(
             obs_id,
-            [s.capitalize() for s in cfg.TW_EVENTS_FIELDS[self.playerType]],
+            [terms.label(s) for s in cfg.TW_EVENTS_FIELDS[self.playerType]],
             self.timeFormat,
             self.filtered_behaviors,
             self.filtered_subjects,
@@ -2386,7 +2387,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 self.subjects_pad.close()
                 del self.subjects_pad
             except Exception:
-                logging.warning("Error closing subjects pad window")
+                logging.warning("Error closing players pad window")
 
         for player in self.spectro:
             self.spectro[player].close()
@@ -2515,13 +2516,13 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                         start_time = f"{self.pj[cfg.OBSERVATIONS][obs_id][cfg.OBSERVATION_TIME_INTERVAL][0]:.3f}"
                         stop_time = f"{self.pj[cfg.OBSERVATIONS][obs_id][cfg.OBSERVATION_TIME_INTERVAL][1]:.3f}"
 
-                    self.lb_obs_time_interval.setText((f"Observation time interval: {start_time} - {stop_time}"))
+                    self.lb_obs_time_interval.setText((f"Match time interval: {start_time} - {stop_time}"))
                 else:
                     self.lb_obs_time_interval.clear()
             else:
                 self.lb_obs_time_interval.clear()
         except Exception:
-            logging.debug("error in observation time interval")
+            logging.debug("error in match time interval")
 
     def extract_observed_behaviors(self, selected_observations, selectedSubjects):
         """
@@ -2557,7 +2558,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             _, selected_observations = select_observations.select_observations2(
                 self,
                 cfg.MULTIPLE,
-                windows_title="Select observations for plotting events",
+                windows_title="Select matches for plotting actions",
             )
 
             if not selected_observations:
@@ -2587,7 +2588,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             QMessageBox.critical(
                 None,
                 cfg.programName,
-                ("This function is not available for observations with events that do not have timestamp"),
+                ("This function is not available for matches with actions that do not have timestamp"),
                 QMessageBox.StandardButton.Ok,
                 QMessageBox.StandardButton.NoButton,
             )
@@ -2639,7 +2640,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             return
 
         if not parameters[cfg.SELECTED_SUBJECTS] or not parameters[cfg.SELECTED_BEHAVIORS]:
-            QMessageBox.warning(self, cfg.programName, "Select subject(s) and behavior(s) to plot")
+            QMessageBox.warning(self, cfg.programName, "Select player(s) and event(s) to plot")
             return
 
         plot_events.create_events_plot(
@@ -2663,7 +2664,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             _, selected_observations = select_observations.select_observations2(
                 self,
                 cfg.MULTIPLE,
-                windows_title="Select observation(s) for time budget bar plot",
+                windows_title="Select match(s) for time budget bar plot",
             )
 
             if not selected_observations:
@@ -2691,7 +2692,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 flag_no_events = False
                 break
         if flag_no_events:
-            QMessageBox.warning(self, cfg.programName, "No events found in the selected observations")
+            QMessageBox.warning(self, cfg.programName, "No actions found in the selected matches")
             return
 
         (
@@ -2703,7 +2704,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             QMessageBox.warning(
                 None,
                 cfg.programName,
-                ("The duration of one or more observation is not available"),
+                ("The duration of one or more match is not available"),
                 QMessageBox.StandardButton.Ok,
                 QMessageBox.StandardButton.NoButton,
             )
@@ -2716,7 +2717,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             QMessageBox.critical(
                 None,
                 cfg.programName,
-                ("This function is not available for observations with events that do not have timestamp"),
+                ("This function is not available for matches with actions that do not have timestamp"),
                 QMessageBox.StandardButton.Ok,
                 QMessageBox.StandardButton.NoButton,
             )
@@ -2743,7 +2744,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             return
 
         if not parameters[cfg.SELECTED_SUBJECTS] or not parameters[cfg.SELECTED_BEHAVIORS]:
-            QMessageBox.warning(self, cfg.programName, "Select subject(s) and behavior(s) to plot")
+            QMessageBox.warning(self, cfg.programName, "Select player(s) and event(s) to plot")
             return
 
         plot_directory = ""
@@ -2820,10 +2821,10 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             if (
                 dialog.MessageDialog(
                     cfg.programName,
-                    "There is a current observation. What do you want to do?",
-                    ("Close observation", "Continue observation"),
+                    "There is a current match. What do you want to do?",
+                    ("Close match", "Continue match"),
                 )
-                == "Close observation"
+                == "Close match"
             ):
                 observation_operations.close_observation(self)
             else:
@@ -2889,8 +2890,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                     and dialog.MessageDialog(
                         cfg.programName,
                         (
-                            "It is now possible to use <b>lower keys</b> to code behaviors, subjects and modifiers.<br><br>"
-                            "In this project all the behavior and subject keys are upper case.<br>"
+                            "It is now possible to use <b>lower keys</b> to code events, players and qualifiers.<br><br>"
+                            "In this project all the event and player keys are upper case.<br>"
                             "Do you want to convert them in lower case?"
                         ),
                         (cfg.YES, cfg.NO),
@@ -2912,7 +2913,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                                             + value.split(")")[-1]
                                         )
                             except Exception:
-                                logging.warning("error during convertion of modifier short cut to lower case")
+                                logging.warning("error during convertion of qualifier short cut to lower case")
 
                     for idx in pj[cfg.SUBJECTS]:
                         pj[cfg.SUBJECTS][idx][cfg.SUBJECT_KEY] = pj[cfg.SUBJECTS][idx][cfg.SUBJECT_KEY].lower()
@@ -2945,10 +2946,10 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             if (
                 dialog.MessageDialog(
                     cfg.programName,
-                    "There is a current observation. What do you want to do?",
-                    ("Close observation", "Continue observation"),
+                    "There is a current match. What do you want to do?",
+                    ("Close match", "Continue match"),
                 )
-                == "Close observation"
+                == "Close match"
             ):
                 observation_operations.close_observation(self)
             else:
@@ -3009,12 +3010,12 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         if self.observationId:
             response = dialog.MessageDialog(
                 cfg.programName,
-                "There is a current observation. What do you want to do?",
-                ("Close observation", "Continue observation"),
+                "There is a current match. What do you want to do?",
+                ("Close match", "Continue match"),
             )
-            if response == "Close observation":
+            if response == "Close match":
                 observation_operations.close_observation(self)
-            if response == "Continue observation":
+            if response == "Continue match":
                 return
 
         if self.projectChanged:
@@ -3064,7 +3065,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             self.hide_data_files()
             response = dialog.MessageDialog(
                 cfg.programName,
-                "The current observation will be closed. Do you want to continue?",
+                "The current match will be closed. Do you want to continue?",
                 (cfg.YES, cfg.NO),
             )
             if response == cfg.NO:
@@ -3231,9 +3232,9 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 dialog.MessageDialog(
                     cfg.programName,
                     (
-                        "Please note that editing the project may interfere with the coded events in your previous observations.<br>"
-                        "For example modifying a behavior code, renaming a subject or modifying the modifiers sets "
-                        "can unvalidate your previous observations.<br>"
+                        "Please note that editing the project may interfere with the coded actions in your previous matches.<br>"
+                        "For example modifying an event code, renaming a player or modifying the qualifiers sets "
+                        "can unvalidate your previous matches.<br>"
                         "Remember to make a backup of your project."
                     ),
                     (cfg.CANCEL, "Edit"),
@@ -3547,7 +3548,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 self.liveObservationStarted = False
                 # set current time to end of observation interval
                 current_time = dec(self.pj[cfg.OBSERVATIONS][self.observationId].get(cfg.OBSERVATION_TIME_INTERVAL, [None, None])[1])
-                self.pb_live_obs.setText("Live observation finished")
+                self.pb_live_obs.setText("Live match finished")
 
         self.lb_current_media_time.setText(util.convertTime(self.timeFormat, current_time))
 
@@ -3566,7 +3567,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         # show current states
         # index of current subject
         idx = self.subject_name_index[self.currentSubject] if self.currentSubject else ""
-        self.lbCurrentStates.setText(f"Observed behaviors: {', '.join(self.currentStates[idx])}")
+        self.lbCurrentStates.setText(f"Observed events: {', '.join(self.currentStates[idx])}")
         self.show_current_states_in_subjects_table()
 
         self.plot_timer_out()
@@ -3576,7 +3577,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             if int(current_time) % self.pj[cfg.OBSERVATIONS][self.observationId][cfg.SCAN_SAMPLING_TIME] == 0:
                 self.beep("beep")
                 self.live_timer.stop()
-                self.pb_live_obs.setText("Live observation stopped (scan sampling)")
+                self.pb_live_obs.setText("Live match stopped (scan sampling)")
 
     def start_live_observation(self):
         """
@@ -3584,13 +3585,13 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         """
 
         if "scan sampling" in self.pb_live_obs.text():
-            self.pb_live_obs.setText("Stop live observation")
+            self.pb_live_obs.setText("Stop live match")
             self.live_timer.start(50)
             return
 
         if self.liveObservationStarted:
             # stop live obs
-            self.pb_live_obs.setText("Start live observation")
+            self.pb_live_obs.setText("Start live match")
 
             self.live_timer.stop()
 
@@ -3611,12 +3612,12 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         else:
             if self.pj[cfg.OBSERVATIONS][self.observationId][cfg.EVENTS]:
-                if dialog.MessageDialog(cfg.programName, "Delete the current events?", (cfg.YES, cfg.NO)) == cfg.YES:
+                if dialog.MessageDialog(cfg.programName, "Delete the current actions?", (cfg.YES, cfg.NO)) == cfg.YES:
                     self.pj[cfg.OBSERVATIONS][self.observationId][cfg.EVENTS] = []
                 self.project_changed()
                 self.load_tw_events(self.observationId)
 
-            self.pb_live_obs.setText("Stop live observation")
+            self.pb_live_obs.setText("Stop live match")
 
             self.liveStartTime = QElapsedTimer()
             # set to now
@@ -3634,7 +3635,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         _, selected_observations = select_observations.select_observations2(
             self,
             cfg.MULTIPLE,
-            windows_title="Select observations for creating subtitles",
+            windows_title="Select matches for creating subtitles",
         )
 
         if not selected_observations:
@@ -3649,7 +3650,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             QMessageBox.warning(
                 None,
                 cfg.programName,
-                "This function requires observations from media file(s)",
+                "This function requires matches from media file(s)",
             )
             return
 
@@ -3668,7 +3669,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             QMessageBox.critical(
                 None,
                 cfg.programName,
-                ("This function is not available for observations with events that do not have timestamp"),
+                ("This function is not available for matches with actions that do not have timestamp"),
                 QMessageBox.StandardButton.Ok,
                 QMessageBox.StandardButton.NoButton,
             )
@@ -3695,7 +3696,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             QMessageBox.warning(
                 None,
                 cfg.programName,
-                "Select subject(s) and behavior(s) to include in subtitles",
+                "Select player(s) and event(s) to include in subtitles",
             )
             return
 
@@ -3879,7 +3880,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         QMessageBox.warning(self, cfg.programName, "There is no project")
 
     def no_observation(self):
-        QMessageBox.warning(self, cfg.programName, "There is no current observation")
+        QMessageBox.warning(self, cfg.programName, "There is no current match")
 
     def twEthogram_doubleClicked(self):
         """
@@ -3892,7 +3893,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             QMessageBox.critical(
                 self,
                 cfg.programName,
-                ("The current observation is opened in VIEW mode.\nIt is not allowed to log events in this mode."),
+                ("The current match is opened in VIEW mode.\nIt is not allowed to log actions in this mode."),
             )
             return
 
@@ -3961,7 +3962,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 behavior_idx = [key for key in self.pj[cfg.ETHOGRAM] if self.pj[cfg.ETHOGRAM][key][cfg.BEHAVIOR_CODE] == code][0]
             except Exception:
                 msg_box = QMessageBox(
-                    QMessageBox.Critical, cfg.programName, f"The code <b>{code}</b> of behavior coding map does not exist in ethogram."
+                    QMessageBox.Critical, cfg.programName, f"The code <b>{code}</b> of event coding map does not exist in the game model."
                 )
                 msg_box.setWindowFlags(msg_box.windowFlags() | Qt.WindowType.WindowStaysOnTopHint)
                 msg_box.exec()
@@ -4262,7 +4263,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         if self.pj[cfg.OBSERVATIONS][self.observationId].get(cfg.OBSERVATION_TIME_INTERVAL, [0, 0])[1]:
             if cumulative_time_pos >= self.pj[cfg.OBSERVATIONS][self.observationId].get(cfg.OBSERVATION_TIME_INTERVAL, [0, 0])[1]:
                 if self.is_playing():
-                    self.pause_video("End of observation interval reached. Player paused")
+                    self.pause_video("End of match interval reached. Player paused")
                     self.beep("beep")
 
         # alarm
@@ -4327,7 +4328,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         )
         # print("get_current_states_modifiers_by_subject:", time.time() - t1)
 
-        self.lbCurrentStates.setText(f"Observed behaviors: {', '.join(self.currentStates[subject_idx])}")
+        self.lbCurrentStates.setText(f"Observed events: {', '.join(self.currentStates[subject_idx])}")
 
         # show current states in subjects table
         self.show_current_states_in_subjects_table()
@@ -4477,12 +4478,12 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                                 QTableWidgetItem(str(self.pj[cfg.ETHOGRAM][idx].get(field, ""))),
                             )
         if self.twEthogram.rowCount() < len(self.pj[cfg.ETHOGRAM].keys()):
-            self.dwEthogram.setWindowTitle(f"Ethogram (filtered {self.twEthogram.rowCount()}/{len(self.pj[cfg.ETHOGRAM].keys())})")
+            self.dwEthogram.setWindowTitle(f"Game model (filtered {self.twEthogram.rowCount()}/{len(self.pj[cfg.ETHOGRAM].keys())})")
 
             if self.observationId:
                 self.pj[cfg.OBSERVATIONS][self.observationId]["filtered behaviors"] = behaviors_to_show
         else:
-            self.dwEthogram.setWindowTitle("Ethogram")
+            self.dwEthogram.setWindowTitle("Game model")
 
     def load_subjects_in_twSubjects(self, subjects_to_show):
         """
@@ -4593,7 +4594,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         items.sort()
 
         dbc = dialog.Duplicate_items(
-            f"The <b>{shortcut}</b> key codes many behaviors.<br>Choose one:",
+            f"The <b>{shortcut}</b> key codes many events.<br>Choose one:",
             items,
         )
         if dbc.exec_():
@@ -4634,7 +4635,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         items.sort()
 
         dbc = dialog.Duplicate_items(
-            f"The <b>{shortcut}</b> key codes many subjects.<br>Choose one:",
+            f"The <b>{shortcut}</b> key codes many players.<br>Choose one:",
             items,
         )
         if dbc.exec_():
@@ -4660,7 +4661,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             return dec("0")
 
         if self.pj[cfg.OBSERVATIONS][self.observationId][cfg.TYPE] == cfg.LIVE:
-            if "Live observation finished" in self.pb_live_obs.text():
+            if "Live match finished" in self.pb_live_obs.text():
                 return dec("NaN")
             if self.liveObservationStarted:
                 memLaps = dec(str(round(self.liveStartTime.elapsed() / 1000, 3)))
@@ -4899,7 +4900,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             event_operations.undo_event_operation(self)
             return
 
-        logging.debug(f"key: {key}    event text: #{ek_text=}#    event key: {ek}   Modifier: {event.modifiers()}")
+        logging.debug(f"key: {key}    event text: #{ek_text=}#    event key: {ek}   Qualifier: {event.modifiers()}")
 
         if self.playerType in cfg.VIEWERS:
             if ek == Qt.Key.Key_CapsLock:
@@ -4907,7 +4908,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             QMessageBox.critical(
                 self,
                 cfg.programName,
-                ("The current observation is opened in VIEW mode.\nIt is not allowed to log events in this mode."),
+                ("The current match is opened in VIEW mode.\nIt is not allowed to log actions in this mode."),
             )
             return
 
@@ -4922,7 +4923,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             if ek == Qt.Key.Key_Space:
                 if self.liveObservationStarted:
                     if (
-                        dialog.MessageDialog(cfg.programName, "Are you sure to stop the current live observation?", (cfg.YES, cfg.NO))
+                        dialog.MessageDialog(cfg.programName, "Are you sure to stop the current live match?", (cfg.YES, cfg.NO))
                         == cfg.YES
                     ):
                         self.start_live_observation()
@@ -5031,7 +5032,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         if not self.pj[cfg.ETHOGRAM]:
             # QMessageBox.warning(self, cfg.programName, "The ethogram is not configured")
-            self.statusbar.showMessage("The ethogram is not configured", 5000)
+            self.statusbar.showMessage("The game model is not configured", 5000)
             return
 
         # get time
@@ -5136,33 +5137,33 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         if seq in ethogram_sequence_shortcuts and seq in subjects_sequence_shortcuts:
             r = dialog.MessageDialog(
                 cfg.programName,
-                "This shortcut key defines a behavior and a subject. Choose one",
-                ("&Behavior", "&Subject", cfg.CANCEL),
+                "This shortcut key defines an event and a player. Choose one",
+                ("&Event", "&Player", cfg.CANCEL),
             )
             if r == cfg.CANCEL:
                 return
 
-            if r == "&Subject":
+            if r == "&Player":
                 ethogram_sequence_shortcuts = {}
                 ethogram_text_shortcuts = {}
 
-            if r == "&Behavior":
+            if r == "&Event":
                 subjects_sequence_shortcuts = {}
                 subjects_text_shortcuts = {}
 
         if text_shortcut and text_shortcut in ethogram_text_shortcuts and text_shortcut in subjects_text_shortcuts:
             r = dialog.MessageDialog(
                 cfg.programName,
-                "This shortcut key defines a behavior and a subject. Choose one",
-                ("&Behavior", "&Subject", cfg.CANCEL),
+                "This shortcut key defines an event and a player. Choose one",
+                ("&Event", "&Player", cfg.CANCEL),
             )
             if r == cfg.CANCEL:
                 return
 
-            if r == "&Subject":
+            if r == "&Player":
                 ethogram_text_shortcuts = {}
 
-            if r == "&Behavior":
+            if r == "&Event":
                 subjects_text_shortcuts = {}
 
         # check if behavior
@@ -5233,7 +5234,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
                 response = dialog.MessageDialog(
                     cfg.programName,
-                    ("The focal subject is not defined. Do you want to continue?\nUse Preferences menu option to modify this behaviour."),
+                    ("The focal player is not defined. Do you want to continue?\nUse Preferences menu option to modify this event."),
                     (cfg.YES, cfg.NO),
                 )
 
@@ -5291,7 +5292,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                         self,
                         cfg.programName,
                         (
-                            "This function is not yet implemented for this type of observation "
+                            "This function is not yet implemented for this type of match "
                             "(media time creation as offset with many media files)"
                         ),
                     )
@@ -5433,27 +5434,27 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             return
 
         if self.find_replace_dialog.cbFindInSelectedEvents.isChecked() and not len(self.find_replace_dialog.rowsToFind):
-            dialog.MessageDialog(cfg.programName, "There are no selected events", (cfg.OK,))
+            dialog.MessageDialog(cfg.programName, "There are no selected actions", (cfg.OK,))
             return
 
         fields_list: list = []
-        if self.find_replace_dialog.combo_fields.currentText() == "Subject":
+        if self.find_replace_dialog.combo_fields.currentText() == "Player":
             # check if find and replace contain valid behavior codes
             for bh in (self.find_replace_dialog.findText.text(), self.find_replace_dialog.replaceText.text()):
                 if bh not in util.all_subjects(self.pj[cfg.SUBJECTS]):
-                    dialog.MessageDialog(cfg.programName, f"<b>{bh}</b> is not a valid subject name", (cfg.OK,))
+                    dialog.MessageDialog(cfg.programName, f"<b>{bh}</b> is not a valid player name", (cfg.OK,))
                     return
             fields_list.append(cfg.PJ_OBS_FIELDS[self.playerType][cfg.SUBJECT])
 
-        if self.find_replace_dialog.combo_fields.currentText() == "Behavior":
+        if self.find_replace_dialog.combo_fields.currentText() == "Event":
             # check if find and replace contain valid behavior codes
             for bh in (self.find_replace_dialog.findText.text(), self.find_replace_dialog.replaceText.text()):
                 if bh not in util.all_behaviors(self.pj[cfg.ETHOGRAM]):
-                    dialog.MessageDialog(cfg.programName, f"<b>{bh}</b> is not a valid behavior code", (cfg.OK,))
+                    dialog.MessageDialog(cfg.programName, f"<b>{bh}</b> is not a valid event code", (cfg.OK,))
                     return
             fields_list.append(cfg.PJ_OBS_FIELDS[self.playerType][cfg.BEHAVIOR_CODE])
 
-        if self.find_replace_dialog.combo_fields.currentText() == "Modifiers":
+        if self.find_replace_dialog.combo_fields.currentText() == "Qualifiers":
             fields_list.append(cfg.PJ_OBS_FIELDS[self.playerType][cfg.MODIFIER])
         if self.find_replace_dialog.combo_fields.currentText() == "Comment":
             fields_list.append(cfg.PJ_OBS_FIELDS[self.playerType][cfg.COMMENT])
@@ -5835,7 +5836,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             return [], {}
 
         if not parameters[cfg.SELECTED_SUBJECTS] or not parameters[cfg.SELECTED_BEHAVIORS]:
-            QMessageBox.warning(None, cfg.programName, "Select subject(s) and behavior(s) to analyze")
+            QMessageBox.warning(None, cfg.programName, "Select player(s) and event(s) to analyze")
             return [], {}
 
         logging.debug(f"{parameters=}")
@@ -6032,7 +6033,7 @@ def main():
             QMessageBox.warning(
                 None,
                 cfg.programName,
-                (f"Error opening observation: <b>{observation_to_open}</b><br>{r.split(':')[1]}"),
+                (f"Error opening match: <b>{observation_to_open}</b><br>{r.split(':')[1]}"),
                 QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
                 QMessageBox.StandardButton.NoButton,
             )

@@ -746,7 +746,7 @@ def time_budget_analysis(
                                 "SELECT occurence, observation FROM events "
                                 "WHERE subject = ? "
                                 "AND code = ? "
-                                "AND modifiers = ? "
+                                "AND qualifiers = ? "
                                 "ORDER BY observation, occurence"
                             ),
                             (subject, behavior, modifier),
@@ -818,7 +818,7 @@ def time_budget_analysis(
                                 "SELECT occurence, observation FROM events "
                                 "WHERE subject = ? "
                                 "AND code = ? "
-                                "AND modifiers = ? "
+                                "AND qualifiers = ? "
                                 "ORDER BY observation, occurence"
                             ),
                             (subject, behavior, modifier),

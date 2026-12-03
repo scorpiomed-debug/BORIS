@@ -123,7 +123,7 @@ class addModifierDialog(QDialog, Ui_Dialog):
             if (
                 dialog.MessageDialog(
                     cfg.programName,
-                    ("You are working on a behavior.<br>If you close the window it will be lost.<br>Do you want to change modifiers set"),
+                    ("You are working on an event.<br>If you close the window it will be lost.<br>Do you want to change qualifiers set"),
                     [cfg.CLOSE, cfg.CANCEL],
                 )
                 == cfg.CANCEL
@@ -154,7 +154,7 @@ class addModifierDialog(QDialog, Ui_Dialog):
         add modifiers from file
         """
 
-        file_name, _ = QFileDialog.getOpenFileName(self, "Load modifiers from file", "", "All files (*)")
+        file_name, _ = QFileDialog.getOpenFileName(self, "Load qualifiers from file", "", "All files (*)")
         if not file_name:
             return
         try:
@@ -168,7 +168,7 @@ class addModifierDialog(QDialog, Ui_Dialog):
                                     cfg.programName,
                                     (
                                         f"The character <b>{c}</b> is not allowed.<br>"
-                                        "The following characters are not allowed in modifiers:<br>"
+                                        "The following characters are not allowed in qualifiers:<br>"
                                         f"<b>{cfg.CHAR_FORBIDDEN_IN_MODIFIERS}</b>"
                                     ),
                                 )
@@ -184,8 +184,8 @@ class addModifierDialog(QDialog, Ui_Dialog):
                 self.lwModifiers.item(x).text() for x in range(self.lwModifiers.count())
             ]
         except Exception:
-            QMessageBox.warning(self, cfg.programName, f"Error reading modifiers from file:<br>{file_name}")
-            logging.warning(f"Error reading modifiers from file<br>{file_name}")
+            QMessageBox.warning(self, cfg.programName, f"Error reading qualifiers from file:<br>{file_name}")
+            logging.warning(f"Error reading qualifiers from file<br>{file_name}")
 
     def sort_modifiers(self):
         """
@@ -375,7 +375,7 @@ class addModifierDialog(QDialog, Ui_Dialog):
             QMessageBox.information(
                 self,
                 cfg.programName,
-                "It is not possible to add a modifiers' set while the current modifiers' set is empty.",
+                "It is not possible to add a qualifiers' set while the current qualifiers' set is empty.",
             )
 
     def remove_set_of_modifiers(self):
@@ -384,7 +384,7 @@ class addModifierDialog(QDialog, Ui_Dialog):
         """
 
         if self.tabWidgetModifiersSets.currentIndex() != -1:
-            if dialog.MessageDialog(cfg.programName, "Confirm deletion of this set of modifiers?", [cfg.YES, cfg.NO]) == cfg.YES:
+            if dialog.MessageDialog(cfg.programName, "Confirm deletion of this set of qualifiers?", [cfg.YES, cfg.NO]) == cfg.YES:
                 index_to_delete = self.tabWidgetModifiersSets.currentIndex()
 
                 for k in range(index_to_delete, len(self.modifiers_sets_dict) - 1):
@@ -450,7 +450,7 @@ class addModifierDialog(QDialog, Ui_Dialog):
                     return
 
         else:
-            QMessageBox.information(self, cfg.programName, "It is not possible to remove the last modifiers' set.")
+            QMessageBox.information(self, cfg.programName, "It is not possible to remove the last qualifiers' set.")
 
     def modifyModifier(self):
         """
@@ -473,7 +473,7 @@ class addModifierDialog(QDialog, Ui_Dialog):
             self.itemPositionMem = self.lwModifiers.currentRow()
             self.lwModifiers.takeItem(self.lwModifiers.currentRow())
         else:
-            QMessageBox.information(self, cfg.programName, "Select a modifier to modify from the modifiers set")
+            QMessageBox.information(self, cfg.programName, "Select a qualifier to modify from the qualifiers set")
 
     def removeModifier(self):
         """
@@ -498,7 +498,7 @@ class addModifierDialog(QDialog, Ui_Dialog):
                     cfg.programName,
                     (
                         f"The character <b>{c}</b> is not allowed.<br>"
-                        "The following characters are not allowed in modifiers:<br>"
+                        "The following characters are not allowed in qualifiers:<br>"
                         f"<b>{cfg.CHAR_FORBIDDEN_IN_MODIFIERS}</b>"
                     ),
                 )
@@ -507,7 +507,7 @@ class addModifierDialog(QDialog, Ui_Dialog):
 
         if txt:
             if txt in [self.lwModifiers.item(x).text() for x in range(self.lwModifiers.count())]:
-                QMessageBox.critical(self, cfg.programName, f"The modifier <b>{txt}</b> is already in the list")
+                QMessageBox.critical(self, cfg.programName, f"The qualifier <b>{txt}</b> is already in the list")
                 return
 
             if not self.modifiers_sets_dict:
@@ -524,7 +524,7 @@ class addModifierDialog(QDialog, Ui_Dialog):
                     QMessageBox.critical(
                         self,
                         cfg.programName,
-                        "The modifier key code can not exceed one key\nSelect one key or a function key (F1, F2 ... F12)",
+                        "The qualifier key code can not exceed one key\nSelect one key or a function key (F1, F2 ... F12)",
                     )
                     self.leCode.setFocus()
                     return
@@ -535,7 +535,7 @@ class addModifierDialog(QDialog, Ui_Dialog):
                         QMessageBox.critical(
                             self,
                             cfg.programName,
-                            f"The modifier key code is not allowed {cfg.CHAR_FORBIDDEN_IN_MODIFIERS}!",
+                            f"The qualifier key code is not allowed {cfg.CHAR_FORBIDDEN_IN_MODIFIERS}!",
                         )
                         self.leCode.setFocus()
                         return
@@ -570,7 +570,7 @@ class addModifierDialog(QDialog, Ui_Dialog):
             self.leCode.setText("")
 
         else:
-            QMessageBox.critical(self, cfg.programName, "No modifier to add!")
+            QMessageBox.critical(self, cfg.programName, "No qualifier to add!")
             self.leModifier.setFocus()
 
     def tabWidgetModifiersSets_changed(self, tabIndex):
@@ -584,9 +584,9 @@ class addModifierDialog(QDialog, Ui_Dialog):
                 dialog.MessageDialog(
                     cfg.programName,
                     (
-                        "You are working on a behavior.<br>"
-                        "If you change the modifier's set it will be lost.<br>"
-                        "Do you want to change modifiers set"
+                        "You are working on an event.<br>"
+                        "If you change the qualifier's set it will be lost.<br>"
+                        "Do you want to change qualifiers set"
                     ),
                     [cfg.YES, cfg.NO],
                 )

@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Edit event</string>
+   <string>Edit action</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout_3">
    <item>
@@ -157,7 +157,7 @@
      <item>
       <widget class="QLabel" name="lbSubject">
        <property name="text">
-        <string>Subject</string>
+        <string>Player</string>
        </property>
       </widget>
      </item>
@@ -184,7 +184,7 @@
      <item>
       <widget class="QLabel" name="label_2">
        <property name="text">
-        <string>Behavior</string>
+        <string>Event</string>
        </property>
       </widget>
      </item>

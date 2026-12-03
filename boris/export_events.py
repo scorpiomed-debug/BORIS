@@ -50,7 +50,7 @@ def export_events_as_behavioral_sequences(self, separated_subjects=False, timed=
 
     # ask user for observations to analyze
     _, selected_observations = select_observations.select_observations2(
-        self, cfg.MULTIPLE, "Select observations to export as behavioral sequences"
+        self, cfg.MULTIPLE, "Select matches to export as event sequences"
     )
 
     if not selected_observations:
@@ -90,10 +90,10 @@ def export_events_as_behavioral_sequences(self, separated_subjects=False, timed=
     if parameters == {}:
         return
     if not parameters[cfg.SELECTED_SUBJECTS] or not parameters[cfg.SELECTED_BEHAVIORS]:
-        QMessageBox.warning(None, cfg.programName, "Select subject(s) and behavior(s) to analyze")
+        QMessageBox.warning(None, cfg.programName, "Select player(s) and event(s) to analyze")
         return
 
-    file_name, _ = QFileDialog.getSaveFileName(self, "Export events as behavioral sequences", "", "Text files (*.txt);;All files (*)")
+    file_name, _ = QFileDialog.getSaveFileName(self, "Export actions as event sequences", "", "Text files (*.txt);;All files (*)")
 
     if not file_name:
         return
@@ -111,7 +111,7 @@ def export_events_as_behavioral_sequences(self, separated_subjects=False, timed=
         QMessageBox.critical(
             None,
             cfg.programName,
-            f"Error while exporting events as behavioral sequences:<br>{msg}",
+            f"Error while exporting actions as event sequences:<br>{msg}",
             QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
             QMessageBox.StandardButton.NoButton,
         )
@@ -128,7 +128,7 @@ def export_tabular_events(self, mode: str = "tabular") -> None:
 
     # ask user observations to analyze
     _, selected_observations = select_observations.select_observations2(
-        self, cfg.MULTIPLE, windows_title="Select observations for exporting events"
+        self, cfg.MULTIPLE, windows_title="Select matches for exporting actions"
     )
 
     if not selected_observations:
@@ -143,7 +143,7 @@ def export_tabular_events(self, mode: str = "tabular") -> None:
             QMessageBox.critical(
                 None,
                 cfg.programName,
-                ("This function is not available for observations with events that do not have timestamp"),
+                ("This function is not available for matches with actions that do not have timestamp"),
                 QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
                 QMessageBox.StandardButton.NoButton,
             )
@@ -182,7 +182,7 @@ def export_tabular_events(self, mode: str = "tabular") -> None:
     if parameters == {}:
         return
     if not parameters[cfg.SELECTED_SUBJECTS] or not parameters[cfg.SELECTED_BEHAVIORS]:
-        QMessageBox.warning(None, cfg.programName, "Select subject(s) and behavior(s) to analyze")
+        QMessageBox.warning(None, cfg.programName, "Select player(s) and event(s) to analyze")
         return
 
     if mode == "tabular":
@@ -199,7 +199,7 @@ def export_tabular_events(self, mode: str = "tabular") -> None:
         if len(selected_observations) > 1:  # choose directory for exporting observations
             item, ok = QInputDialog.getItem(
                 self,
-                "Export events format",
+                "Export actions format",
                 "Available formats",
                 available_formats,
                 0,
@@ -211,7 +211,7 @@ def export_tabular_events(self, mode: str = "tabular") -> None:
 
             exportDir = QFileDialog().getExistingDirectory(
                 self,
-                "Choose a directory to export events",
+                "Choose a directory to export actions",
                 os.path.expanduser("~"),
                 options=QFileDialog.Option.ShowDirsOnly,
             )
@@ -220,7 +220,7 @@ def export_tabular_events(self, mode: str = "tabular") -> None:
 
         if len(selected_observations) == 1:
             file_name, filter_ = QFileDialog.getSaveFileName(
-                self, "Export events", "", ";;".join(available_formats), options=QFileDialog.Option.DontConfirmOverwrite
+                self, "Export actions", "", ";;".join(available_formats), options=QFileDialog.Option.DontConfirmOverwrite
             )
             if not file_name:
                 return
@@ -238,7 +238,7 @@ def export_tabular_events(self, mode: str = "tabular") -> None:
 
     if mode == "jwatcher":
         exportDir = QFileDialog().getExistingDirectory(
-            self, "Choose a directory to export events", os.path.expanduser("~"), options=QFileDialog.Option.ShowDirsOnly
+            self, "Choose a directory to export actions", os.path.expanduser("~"), options=QFileDialog.Option.ShowDirsOnly
         )
         if not exportDir:
             return
@@ -352,7 +352,7 @@ def export_aggregated_events(self):
 
         return fields_type_dict
 
-    _, selected_observations = select_observations.select_observations2(self, cfg.MULTIPLE, "Select observations for exporting events")
+    _, selected_observations = select_observations.select_observations2(self, cfg.MULTIPLE, "Select matches for exporting actions")
     if not selected_observations:
         return
 
@@ -389,14 +389,14 @@ def export_aggregated_events(self):
     if parameters == {}:
         return
     if not parameters[cfg.SELECTED_SUBJECTS] or not parameters[cfg.SELECTED_BEHAVIORS]:
-        QMessageBox.warning(None, cfg.programName, "Select subject(s) and behavior(s) to export")
+        QMessageBox.warning(None, cfg.programName, "Select player(s) and event(s) to export")
         return
 
     # check for grouping results
     flag_group = True
     if len(selected_observations) > 1:
         flag_group = (
-            dialog.MessageDialog(cfg.programName, "Group events from selected observations in one file?", (cfg.YES, cfg.NO)) == cfg.YES
+            dialog.MessageDialog(cfg.programName, "Group actions from selected matches in one file?", (cfg.YES, cfg.NO)) == cfg.YES
         )
 
     if flag_group:
@@ -415,7 +415,7 @@ def export_aggregated_events(self):
         )
 
         fileName, filter_ = QFileDialog.getSaveFileName(
-            self, "Export aggregated events", "", ";;".join(file_formats), options=QFileDialog.Option.DontConfirmOverwrite
+            self, "Export aggregated actions", "", ";;".join(file_formats), options=QFileDialog.Option.DontConfirmOverwrite
         )
 
         if not fileName:
@@ -442,14 +442,14 @@ def export_aggregated_events(self):
             cfg.PANDAS_DF,
             cfg.RDS,
         )
-        item, ok = QInputDialog.getItem(self, "Export events format", "Available formats", file_formats, 0, False)
+        item, ok = QInputDialog.getItem(self, "Export actions format", "Available formats", file_formats, 0, False)
         if not ok:
             return
         # read the output format code
         outputFormat = cfg.FILE_NAME_SUFFIX[item]
 
         exportDir = QFileDialog().getExistingDirectory(
-            self, "Choose a directory to export events", os.path.expanduser("~"), options=QFileDialog.Option.ShowDirsOnly
+            self, "Choose a directory to export actions", os.path.expanduser("~"), options=QFileDialog.Option.ShowDirsOnly
         )
         if not exportDir:
             return
@@ -479,7 +479,7 @@ def export_aggregated_events(self):
         _, max_modifiers = export_observation.export_aggregated_events(self.pj, parameters, obs_id)
         tot_max_modifiers = max(tot_max_modifiers, max_modifiers)
 
-    logging.debug(f"tot_max_modifiers: {tot_max_modifiers}")
+    logging.debug(f"tot_max_qualifiers: {tot_max_modifiers}")
 
     data_grouped_obs = tablib.Dataset()
 
@@ -559,7 +559,7 @@ def export_aggregated_events(self):
     data_grouped_obs_all = tablib.Dataset(headers=list(fields_type(tot_max_modifiers).keys()))
 
     data_grouped_obs_all.extend(data_grouped_obs)
-    data_grouped_obs_all.title = "Aggregated events"
+    data_grouped_obs_all.title = "Aggregated actions"
 
     start_idx = header.index("Start (s)")
     stop_idx = header.index("Stop (s)")
@@ -706,7 +706,7 @@ class ExportTextGridWorker(QObject):
 
             if db_connector is None:
                 logging.critical("Error when loading aggregated events in DB")
-                self.error.emit("Error when loading aggregated events in DB")
+                self.error.emit("Error when loading aggregated actions in DB")
                 self.finished.emit(0, self.export_dir)
                 return
 
@@ -718,11 +718,11 @@ class ExportTextGridWorker(QObject):
                 if self.parameters["time"] == cfg.TIME_EVENTS:
                     start_coding, end_coding, coding_duration = observation_operations.coding_time(self.pj[cfg.OBSERVATIONS], [obs_id])
                     if start_coding is None and end_coding is None:  # no events
-                        self.log.emit(f"The observation <b>{obs_id}</b> does not have events.")
+                        self.log.emit(f"The match <b>{obs_id}</b> does not have actions.")
                         continue
 
                     if math.isnan(start_coding) or math.isnan(end_coding):  # obs with no timestamp
-                        self.log.emit(f"The observation <b>{obs_id}</b> does not have timestamp.")
+                        self.log.emit(f"The match <b>{obs_id}</b> does not have timestamp.")
                         continue
 
                     min_time = float(start_coding)
@@ -741,17 +741,17 @@ class ExportTextGridWorker(QObject):
                     ):
                         start_coding, end_coding, coding_duration = observation_operations.coding_time(self.pj[cfg.OBSERVATIONS], [obs_id])
                         if start_coding is None and end_coding is None:  # no events
-                            self.log.emit(f"The observation <b>{obs_id}</b> does not have events.")
+                            self.log.emit(f"The match <b>{obs_id}</b> does not have actions.")
                             continue
                         if math.isnan(start_coding) or math.isnan(end_coding):  # obs with no timestamp
-                            self.log.emit(f"The observation <b>{obs_id}</b> does not have timestamp.")
+                            self.log.emit(f"The match <b>{obs_id}</b> does not have timestamp.")
                             continue
 
                         min_time = float(start_coding)
                         max_time = float(end_coding)
 
                     else:
-                        self.log.emit(f"Unknown type of observation <b>{obs_id}</b>, skip.")
+                        self.log.emit(f"Unknown type of match <b>{obs_id}</b>, skip.")
                         continue
 
                 elif self.parameters["time"] == cfg.TIME_ARBITRARY_INTERVAL:
@@ -882,7 +882,7 @@ class ExportTextGridWorker(QObject):
                             # overlapping
                             if (idx + 1 < len(rows)) and (row["stop"] > rows[idx + 1]["start"]):
                                 self.log.emit(
-                                    f"The events overlap for subject <b>{subject}</b> in the observation <b>{obs_id}</b>. "
+                                    f"The actions overlap for player <b>{subject}</b> in the match <b>{obs_id}</b>. "
                                     "It is not possible to create the Praat TextGrid file."
                                 )
                                 next_obs = True
@@ -1022,7 +1022,7 @@ def export_events_as_textgrid(self) -> None:
         QMessageBox.critical(
             None,
             cfg.programName,
-            ("This function is not available for observations with events that do not have timestamp"),
+            ("This function is not available for matches with actions that do not have timestamp"),
             QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
             QMessageBox.StandardButton.NoButton,
         )
@@ -1046,12 +1046,12 @@ def export_events_as_textgrid(self) -> None:
     if parameters == {}:
         return
     if not parameters[cfg.SELECTED_SUBJECTS] or not parameters[cfg.SELECTED_BEHAVIORS]:
-        QMessageBox.warning(None, cfg.programName, "Select subject(s) and behavior(s) to export")
+        QMessageBox.warning(None, cfg.programName, "Select player(s) and event(s) to export")
         return
 
     export_dir = QFileDialog.getExistingDirectory(
         self,
-        "Export events as Praat TextGrid",
+        "Export actions as Praat TextGrid",
         os.path.expanduser("~"),
         options=QFileDialog.Option.ShowDirsOnly,
     )
@@ -1075,7 +1075,7 @@ def export_events_as_textgrid(self) -> None:
     self.remove_closed_results_objects()
     self.results_objects.append(dialog.Results_widget())
     results_widget = self.results_objects[-1]
-    results_widget.setWindowTitle(f"{cfg.programName} - Export events as Praat TextGrid")
+    results_widget.setWindowTitle(f"{cfg.programName} - Export actions as Praat TextGrid")
     results_widget.show()
 
     worker = ExportTextGridWorker(

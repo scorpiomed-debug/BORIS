@@ -86,7 +86,7 @@ class BehaviorsCodingMapWindowClass(QWidget):
         self.codingMap = behaviors_coding_map
         self.idx = idx
 
-        self.setWindowTitle(f"Behaviors coding map: {self.codingMap['name']}")
+        self.setWindowTitle(f"Events coding map: {self.codingMap['name']}")
         Vlayout = QVBoxLayout()
 
         self.view = self.View(self)
@@ -97,7 +97,7 @@ class BehaviorsCodingMapWindowClass(QWidget):
 
         hBoxLayout1 = QHBoxLayout()
 
-        self.label = QLabel("Behavior(s)")
+        self.label = QLabel("Event(s)")
         hBoxLayout1.addWidget(self.label)
 
         self.leareaCode = QLineEdit(self)
@@ -196,7 +196,7 @@ def show_behaviors_coding_map(self):
     """
 
     if cfg.BEHAVIORS_CODING_MAP not in self.pj or not self.pj[cfg.BEHAVIORS_CODING_MAP]:
-        QMessageBox.warning(self, cfg.programName, "No behaviors coding map found in current project")
+        QMessageBox.warning(self, cfg.programName, "No events coding map found in current project")
         return
 
     items = [x["name"] for x in self.pj[cfg.BEHAVIORS_CODING_MAP]]

@@ -705,7 +705,7 @@ class Ui_dlgProject(object):
         self.lb_project_format_version.setText(QCoreApplication.translate("dlgProject", u"Project format version:", None))
         self.tabProject.setTabText(self.tabProject.indexOf(self.tabInformation), QCoreApplication.translate("dlgProject", u"Information", None))
         ___qtablewidgetitem = self.twBehaviors.horizontalHeaderItem(0)
-        ___qtablewidgetitem.setText(QCoreApplication.translate("dlgProject", u"Behavior type", None));
+        ___qtablewidgetitem.setText(QCoreApplication.translate("dlgProject", u"Event type", None));
         ___qtablewidgetitem1 = self.twBehaviors.horizontalHeaderItem(1)
         ___qtablewidgetitem1.setText(QCoreApplication.translate("dlgProject", u"Key", None));
         ___qtablewidgetitem2 = self.twBehaviors.horizontalHeaderItem(2)
@@ -717,29 +717,29 @@ class Ui_dlgProject(object):
         ___qtablewidgetitem5 = self.twBehaviors.horizontalHeaderItem(5)
         ___qtablewidgetitem5.setText(QCoreApplication.translate("dlgProject", u"Category", None));
         ___qtablewidgetitem6 = self.twBehaviors.horizontalHeaderItem(6)
-        ___qtablewidgetitem6.setText(QCoreApplication.translate("dlgProject", u"Modifiers", None));
+        ___qtablewidgetitem6.setText(QCoreApplication.translate("dlgProject", u"Qualifiers", None));
         ___qtablewidgetitem7 = self.twBehaviors.horizontalHeaderItem(7)
         ___qtablewidgetitem7.setText(QCoreApplication.translate("dlgProject", u"Exclusion", None));
         ___qtablewidgetitem8 = self.twBehaviors.horizontalHeaderItem(8)
-        ___qtablewidgetitem8.setText(QCoreApplication.translate("dlgProject", u"Modifiers coding map", None));
-        self.pb_behavior.setText(QCoreApplication.translate("dlgProject", u"Behavior", None))
-        self.pb_import.setText(QCoreApplication.translate("dlgProject", u"Import ethogram", None))
-        self.pbBehaviorsCategories.setText(QCoreApplication.translate("dlgProject", u"Behavioral categories", None))
+        ___qtablewidgetitem8.setText(QCoreApplication.translate("dlgProject", u"Qualifiers coding map", None));
+        self.pb_behavior.setText(QCoreApplication.translate("dlgProject", u"Event", None))
+        self.pb_import.setText(QCoreApplication.translate("dlgProject", u"Import game model", None))
+        self.pbBehaviorsCategories.setText(QCoreApplication.translate("dlgProject", u"Event categories", None))
         self.pb_exclusion_matrix.setText(QCoreApplication.translate("dlgProject", u"Exclusion matrix", None))
-        self.pbExportEthogram.setText(QCoreApplication.translate("dlgProject", u"Export ethogram", None))
+        self.pbExportEthogram.setText(QCoreApplication.translate("dlgProject", u"Export game model", None))
         self.lbObservationsState.setText(QCoreApplication.translate("dlgProject", u"TextLabel", None))
-        self.tabProject.setTabText(self.tabProject.indexOf(self.tabEthogram), QCoreApplication.translate("dlgProject", u"Ethogram", None))
+        self.tabProject.setTabText(self.tabProject.indexOf(self.tabEthogram), QCoreApplication.translate("dlgProject", u"Game model", None))
         ___qtablewidgetitem9 = self.twSubjects.horizontalHeaderItem(0)
         ___qtablewidgetitem9.setText(QCoreApplication.translate("dlgProject", u"Key", None));
         ___qtablewidgetitem10 = self.twSubjects.horizontalHeaderItem(1)
-        ___qtablewidgetitem10.setText(QCoreApplication.translate("dlgProject", u"Subject name", None));
+        ___qtablewidgetitem10.setText(QCoreApplication.translate("dlgProject", u"Player name", None));
         ___qtablewidgetitem11 = self.twSubjects.horizontalHeaderItem(2)
         ___qtablewidgetitem11.setText(QCoreApplication.translate("dlgProject", u"Description", None));
-        self.pb_subjects.setText(QCoreApplication.translate("dlgProject", u"Subjects", None))
-        self.pbImportSubjectsFromProject.setText(QCoreApplication.translate("dlgProject", u"Import subjects", None))
-        self.pb_export_subjects.setText(QCoreApplication.translate("dlgProject", u"Export subjects", None))
+        self.pb_subjects.setText(QCoreApplication.translate("dlgProject", u"Players", None))
+        self.pbImportSubjectsFromProject.setText(QCoreApplication.translate("dlgProject", u"Import players", None))
+        self.pb_export_subjects.setText(QCoreApplication.translate("dlgProject", u"Export players", None))
         self.lbSubjectsState.setText(QCoreApplication.translate("dlgProject", u"TextLabel", None))
-        self.tabProject.setTabText(self.tabProject.indexOf(self.tabSubjects), QCoreApplication.translate("dlgProject", u"Subjects", None))
+        self.tabProject.setTabText(self.tabProject.indexOf(self.tabSubjects), QCoreApplication.translate("dlgProject", u"Players", None))
         ___qtablewidgetitem12 = self.twVariables.horizontalHeaderItem(0)
         ___qtablewidgetitem12.setText(QCoreApplication.translate("dlgProject", u"Label", None));
         ___qtablewidgetitem13 = self.twVariables.horizontalHeaderItem(1)
@@ -765,10 +765,10 @@ class Ui_dlgProject(object):
         ___qtablewidgetitem17 = self.twBehavCodingMap.horizontalHeaderItem(0)
         ___qtablewidgetitem17.setText(QCoreApplication.translate("dlgProject", u"Name", None));
         ___qtablewidgetitem18 = self.twBehavCodingMap.horizontalHeaderItem(1)
-        ___qtablewidgetitem18.setText(QCoreApplication.translate("dlgProject", u"Behavior codes", None));
-        self.pbAddBehaviorsCodingMap.setText(QCoreApplication.translate("dlgProject", u"Add a behaviors coding map", None))
-        self.pbRemoveBehaviorsCodingMap.setText(QCoreApplication.translate("dlgProject", u"Remove behaviors coding map", None))
-        self.tabProject.setTabText(self.tabProject.indexOf(self.tabBehavCodingMap), QCoreApplication.translate("dlgProject", u"Behaviors coding map", None))
+        ___qtablewidgetitem18.setText(QCoreApplication.translate("dlgProject", u"Event codes", None));
+        self.pbAddBehaviorsCodingMap.setText(QCoreApplication.translate("dlgProject", u"Add an events coding map", None))
+        self.pbRemoveBehaviorsCodingMap.setText(QCoreApplication.translate("dlgProject", u"Remove events coding map", None))
+        self.tabProject.setTabText(self.tabProject.indexOf(self.tabBehavCodingMap), QCoreApplication.translate("dlgProject", u"Events coding map", None))
         self.label_11.setText(QCoreApplication.translate("dlgProject", u"Time converters for external data", None))
         ___qtablewidgetitem19 = self.tw_converters.horizontalHeaderItem(0)
         ___qtablewidgetitem19.setText(QCoreApplication.translate("dlgProject", u"Name", None));

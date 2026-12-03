@@ -37,7 +37,7 @@ class SubjectsPad(QWidget):
         self.pj = pj
         self.filtered_subjects = filtered_subjects
 
-        self.setWindowTitle("Subjects pad")
+        self.setWindowTitle("Players pad")
         self.grid = QGridLayout(self)
         self.installEventFilter(self)
         self.compose()

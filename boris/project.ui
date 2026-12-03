@@ -146,7 +146,7 @@
        </widget>
        <widget class="QWidget" name="tabEthogram">
         <attribute name="title">
-         <string>Ethogram</string>
+         <string>Game model</string>
         </attribute>
         <layout class="QVBoxLayout" name="verticalLayout_10">
          <item>
@@ -184,7 +184,7 @@
                </attribute>
                <column>
                 <property name="text">
-                 <string>Behavior type</string>
+                 <string>Event type</string>
                 </property>
                </column>
                <column>
@@ -214,7 +214,7 @@
                </column>
                <column>
                 <property name="text">
-                 <string>Modifiers</string>
+                 <string>Qualifiers</string>
                 </property>
                </column>
                <column>
@@ -224,7 +224,7 @@
                </column>
                <column>
                 <property name="text">
-                 <string>Modifiers coding map</string>
+                 <string>Qualifiers coding map</string>
                 </property>
                </column>
               </widget>
@@ -234,21 +234,21 @@
                <item>
                 <widget class="QPushButton" name="pb_behavior">
                  <property name="text">
-                  <string>Behavior</string>
+                  <string>Event</string>
                  </property>
                 </widget>
                </item>
                <item>
                 <widget class="QPushButton" name="pb_import">
                  <property name="text">
-                  <string>Import ethogram</string>
+                  <string>Import game model</string>
                  </property>
                 </widget>
                </item>
                <item>
                 <widget class="QPushButton" name="pbBehaviorsCategories">
                  <property name="text">
-                  <string>Behavioral categories</string>
+                  <string>Event categories</string>
                  </property>
                 </widget>
                </item>
@@ -275,7 +275,7 @@
                <item>
                 <widget class="QPushButton" name="pbExportEthogram">
                  <property name="text">
-                  <string>Export ethogram</string>
+                  <string>Export game model</string>
                  </property>
                 </widget>
                </item>
@@ -296,7 +296,7 @@
        </widget>
        <widget class="QWidget" name="tabSubjects">
         <attribute name="title">
-         <string>Subjects</string>
+         <string>Players</string>
         </attribute>
         <layout class="QVBoxLayout" name="verticalLayout_16">
          <item>
@@ -330,7 +330,7 @@
                </column>
                <column>
                 <property name="text">
-                 <string>Subject name</string>
+                 <string>Player name</string>
                 </property>
                </column>
                <column>
@@ -345,14 +345,14 @@
                <item>
                 <widget class="QPushButton" name="pb_subjects">
                  <property name="text">
-                  <string>Subjects</string>
+                  <string>Players</string>
                  </property>
                 </widget>
                </item>
                <item>
                 <widget class="QPushButton" name="pbImportSubjectsFromProject">
                  <property name="text">
-                  <string>Import subjects</string>
+                  <string>Import players</string>
                  </property>
                 </widget>
                </item>
@@ -372,7 +372,7 @@
                <item>
                 <widget class="QPushButton" name="pb_export_subjects">
                  <property name="text">
-                  <string>Export subjects</string>
+                  <string>Export players</string>
                  </property>
                 </widget>
                </item>
@@ -712,7 +712,7 @@ from a BORIS project</string>
        </widget>
        <widget class="QWidget" name="tabBehavCodingMap">
         <attribute name="title">
-         <string>Behaviors coding map</string>
+         <string>Events coding map</string>
         </attribute>
         <layout class="QVBoxLayout" name="verticalLayout_8">
          <item>
@@ -744,7 +744,7 @@ from a BORIS project</string>
              </column>
              <column>
               <property name="text">
-               <string>Behavior codes</string>
+               <string>Event codes</string>
               </property>
              </column>
             </widget>
@@ -754,14 +754,14 @@ from a BORIS project</string>
              <item>
               <widget class="QPushButton" name="pbAddBehaviorsCodingMap">
                <property name="text">
-                <string>Add a behaviors coding map</string>
+                <string>Add an events coding map</string>
                </property>
               </widget>
              </item>
              <item>
               <widget class="QPushButton" name="pbRemoveBehaviorsCodingMap">
                <property name="text">
-                <string>Remove behaviors coding map</string>
+                <string>Remove events coding map</string>
                </property>
               </widget>
              </item>

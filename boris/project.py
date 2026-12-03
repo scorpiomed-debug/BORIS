@@ -64,7 +64,7 @@ class BehavioralCategories(QDialog):
         super().__init__()
 
         self.pj = pj
-        self.setWindowTitle("Behavioral categories")
+        self.setWindowTitle("Event categories")
 
         self.renamed = None
         self.removed = None
@@ -72,7 +72,7 @@ class BehavioralCategories(QDialog):
         self.vbox = QVBoxLayout(self)
 
         self.label = QLabel()
-        self.label.setText("Behavioral categories")
+        self.label.setText("Event categories")
         self.vbox.addWidget(self.label)
 
         # self.lw = QListWidget()
@@ -157,10 +157,10 @@ class BehavioralCategories(QDialog):
                 dialog.MessageDialog(
                     cfg.programName,
                     (
-                        "There are behavioral categories that are present in ethogram but not defined.<br>"
+                        "There are event categories that are present in the game model but not defined.<br>"
                         f"{behavioral_categories_in_ethogram.difference(set(behavioral_categories))}<br>"
                         "<br>"
-                        "Do you want to add them in the behavioral categories list?"
+                        "Do you want to add them in the event categories list?"
                     ),
                     [cfg.YES, cfg.NO],
                 )
@@ -220,7 +220,7 @@ class BehavioralCategories(QDialog):
         """
         add a behavioral category
         """
-        category, ok = QInputDialog.getText(self, "New behavioral category", "Category name:")
+        category, ok = QInputDialog.getText(self, "New event category", "Category name:")
         if ok:
             self.lw.insertRow(self.lw.rowCount())
             item = QTableWidgetItem(category)
@@ -240,7 +240,7 @@ class BehavioralCategories(QDialog):
             if (
                 dialog.MessageDialog(
                     cfg.programName,
-                    ("Confirm deletion of the behavioral category"),
+                    ("Confirm deletion of the event category"),
                     ("Confirm", cfg.CANCEL),
                 )
                 == cfg.CANCEL
@@ -261,7 +261,7 @@ class BehavioralCategories(QDialog):
                     dialog.MessageDialog(
                         cfg.programName,
                         (
-                            f"Some behavior belong to the <b>{category_to_remove}</b> to remove:<br>"
+                            f"Some event belong to the <b>{category_to_remove}</b> to remove:<br>"
                             f"{'<br>'.join(behaviors_in_category)}<br>"
                             "<br>Some features may not be available anymore.<br>"
                         ),
@@ -299,7 +299,7 @@ class BehavioralCategories(QDialog):
                 flag_rename = (
                     dialog.MessageDialog(
                         cfg.programName,
-                        (f"Some behavior belong to the <b>{category_to_rename}</b> to rename:<br>{'<br>'.join(behaviors_in_category)}<br>"),
+                        (f"Some event belong to the <b>{category_to_rename}</b> to rename:<br>{'<br>'.join(behaviors_in_category)}<br>"),
                         ["Rename category", cfg.CANCEL],
                     )
                     == "Rename category"
@@ -309,7 +309,7 @@ class BehavioralCategories(QDialog):
 
             if flag_rename:
                 new_category_name, ok = QInputDialog.getText(
-                    self, "Rename behavioral category", "New category name:", QLineEdit.Normal, category_to_rename
+                    self, "Rename event category", "New category name:", QLineEdit.Normal, category_to_rename
                 )
                 if ok:
                     self.lw.item(self.lw.indexFromItem(selected_item).row(), 0).setText(new_category_name)
@@ -329,10 +329,10 @@ class projectDialog(QDialog, Ui_dlgProject):
 
         # ethogram tab
         behavior_button_items = [
-            "new|Add new behavior",
-            "clone|Clone behavior",
-            "remove|Remove behavior",
-            "remove all|Remove all behaviors",
+            "new|Add new event",
+            "clone|Clone event",
+            "remove|Remove event",
+            "remove all|Remove all events",
             "lower|Convert keys to lower case",
         ]
         self.behavior_menu = QMenu()
@@ -370,10 +370,10 @@ class projectDialog(QDialog, Ui_dlgProject):
 
         # subjects
         subjects_button_items = [
-            "new|Add a new subject",
+            "new|Add a new player",
             # "clone|Clone subject",
-            "remove|Remove subject",
-            "remove all|Remove all subjects",
+            "remove|Remove player",
+            "remove all|Remove all players",
             "lower|Convert keys to lower case",
         ]
 
@@ -692,7 +692,7 @@ class projectDialog(QDialog, Ui_dlgProject):
             QMessageBox.critical(
                 None,
                 cfg.programName,
-                "The ethogram is empty",
+                "The game model is empty",
                 QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
                 QMessageBox.StandardButton.NoButton,
             )
@@ -743,7 +743,7 @@ class projectDialog(QDialog, Ui_dlgProject):
                                     value.split("(")[0] + "(" + re.findall(r"\((\w+)\)", value)[0].lower() + ")" + value.split(")")[-1]
                                 )
                     except Exception:
-                        logging.warning("error during conversion of modifier short cut to lower case")
+                        logging.warning("error during conversion of qualifier short cut to lower case")
 
                 self.twBehaviors.item(row, cfg.behavioursFields[cfg.MODIFIERS]).setText(json.dumps(modifiers_dict))
 
@@ -786,18 +786,18 @@ class projectDialog(QDialog, Ui_dlgProject):
         """
 
         file_name, _ = QFileDialog().getOpenFileName(
-            self, "Open a behaviors coding map", "", "Behaviors coding map (*.behav_coding_map);;All files (*)"
+            self, "Open an events coding map", "", "Events coding map (*.behav_coding_map);;All files (*)"
         )
         if not file_name:
             return
         try:
             bcm = json.loads(open(file_name, "r").read())
         except Exception:
-            QMessageBox.critical(self, cfg.programName, f"The file {file_name} is not a behaviors coding map.")
+            QMessageBox.critical(self, cfg.programName, f"The file {file_name} is not an events coding map.")
             return
 
         if "coding_map_type" not in bcm or bcm["coding_map_type"] != "BORIS behaviors coding map":
-            QMessageBox.critical(self, cfg.programName, f"The file {file_name} is not a BORIS behaviors coding map.")
+            QMessageBox.critical(self, cfg.programName, f"The file {file_name} is not a BORIS events coding map.")
 
         if cfg.BEHAVIORS_CODING_MAP not in self.pj:
             self.pj[cfg.BEHAVIORS_CODING_MAP] = []
@@ -812,7 +812,7 @@ class projectDialog(QDialog, Ui_dlgProject):
             QMessageBox.warning(
                 self,
                 cfg.programName,
-                ("The following behavior{} are not defined in the ethogram:<br>{}").format(
+                ("The following event{} are not defined in the game model:<br>{}").format(
                     "s" if len(bcm_code_not_found) > 1 else "", ",".join(bcm_code_not_found)
                 ),
             )
@@ -830,9 +830,9 @@ class projectDialog(QDialog, Ui_dlgProject):
         remove the first selected behaviors coding map
         """
         if not self.twBehavCodingMap.selectedIndexes():
-            QMessageBox.warning(self, cfg.programName, "Select a behaviors coding map")
+            QMessageBox.warning(self, cfg.programName, "Select an events coding map")
         else:
-            if dialog.MessageDialog(cfg.programName, "Remove the selected behaviors coding map?", [cfg.YES, cfg.CANCEL]) == cfg.YES:
+            if dialog.MessageDialog(cfg.programName, "Remove the selected events coding map?", [cfg.YES, cfg.CANCEL]) == cfg.YES:
                 del self.pj[cfg.BEHAVIORS_CODING_MAP][self.twBehavCodingMap.selectedIndexes()[0].row()]
                 self.twBehavCodingMap.removeRow(self.twBehavCodingMap.selectedIndexes()[0].row())
 
@@ -906,11 +906,11 @@ class projectDialog(QDialog, Ui_dlgProject):
                                 dialog.MessageDialog(
                                     cfg.programName,
                                     (
-                                        f"The <b>{self.twBehaviors.item(row, cfg.behavioursFields['code']).text()}</b> behavior belongs "
-                                        "to a behavioral category "
+                                        f"The <b>{self.twBehaviors.item(row, cfg.behavioursFields['code']).text()}</b> event belongs "
+                                        "to an event category "
                                         f"<b>{self.twBehaviors.item(row, cfg.behavioursFields['category']).text()}</b> "
-                                        "that is no more in the behavioral categories list.<br><br>"
-                                        "Remove the behavior from category?"
+                                        "that is no more in the event categories list.<br><br>"
+                                        "Remove the event from category?"
                                     ),
                                     (cfg.YES, cfg.CANCEL),
                                 )
@@ -934,7 +934,7 @@ class projectDialog(QDialog, Ui_dlgProject):
                 initial_sequence = self.twSubjects.item(row, cfg.subjectsFields.index(cfg.SUBJECT_KEY)).text()
 
             shortcut, accepted = behavior_shortcut.ShortcutDialog.getShortcut(
-                parent=self, title="Configure subject shortcut", initial_sequence=initial_sequence
+                parent=self, title="Configure player shortcut", initial_sequence=initial_sequence
             )
 
             if accepted:
@@ -963,7 +963,7 @@ class projectDialog(QDialog, Ui_dlgProject):
                 initial_sequence = self.twBehaviors.item(row, cfg.behavioursFields[cfg.BEHAVIOR_KEY]).text()
 
             shortcut, accepted = behavior_shortcut.ShortcutDialog.getShortcut(
-                parent=self, title="Configure behavior shortcut", initial_sequence=initial_sequence
+                parent=self, title="Configure event shortcut", initial_sequence=initial_sequence
             )
 
             if accepted:
@@ -982,7 +982,7 @@ class projectDialog(QDialog, Ui_dlgProject):
             if "with coding map" in self.twBehaviors.item(row, cfg.behavioursFields[cfg.TYPE]).text():
                 self.behavior_type_changed(row)
             else:
-                QMessageBox.information(self, cfg.programName, "Change the behavior type on first column to select a coding map")
+                QMessageBox.information(self, cfg.programName, "Change the event type on first column to select a coding map")
 
         # behavior type
         if column == cfg.behavioursFields["type"]:
@@ -1016,7 +1016,7 @@ class projectDialog(QDialog, Ui_dlgProject):
                     subjects=subjects_list,
                     ask_at_stop_enabled=self.twBehaviors.item(row, cfg.behavioursFields["type"]).text() == cfg.STATE_EVENT,
                 )
-                addModifierWindow.setWindowTitle(f'Set modifiers for "{self.twBehaviors.item(row, 2).text()}" behavior')
+                addModifierWindow.setWindowTitle(f'Set qualifiers for "{self.twBehaviors.item(row, 2).text()}" event')
 
                 if addModifierWindow.exec_():
                     self.twBehaviors.item(row, column).setText(addModifierWindow.get_modifiers())
@@ -1031,7 +1031,7 @@ class projectDialog(QDialog, Ui_dlgProject):
         else:
             selected = 0
 
-        new_type, ok = QInputDialog.getItem(self, "Select a behavior type", "Types of behavior", cfg.BEHAVIOR_TYPES, selected, False)
+        new_type, ok = QInputDialog.getItem(self, "Select an event type", "Types of event", cfg.BEHAVIOR_TYPES, selected, False)
 
         if ok and new_type:
             self.twBehaviors.item(row, cfg.behavioursFields["type"]).setText(new_type)
@@ -1073,7 +1073,7 @@ class projectDialog(QDialog, Ui_dlgProject):
         else:
             selected = 0
 
-        category, ok = QInputDialog.getItem(self, "Select a behavioral category", "Behavioral categories", categories, selected, False)
+        category, ok = QInputDialog.getItem(self, "Select an event category", "Event categories", categories, selected, False)
 
         if ok and category:
             if category == "None":
@@ -1260,7 +1260,7 @@ class projectDialog(QDialog, Ui_dlgProject):
             QMessageBox.critical(
                 None,
                 cfg.programName,
-                "The ethogram is empty",
+                "The game model is empty",
                 QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
                 QMessageBox.StandardButton.NoButton,
             )
@@ -1271,7 +1271,7 @@ class projectDialog(QDialog, Ui_dlgProject):
                 QMessageBox.critical(
                     None,
                     cfg.programName,
-                    f"A behavior code is empty at row {row + 1}",
+                    f"An event code is empty at row {row + 1}",
                     QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
                     QMessageBox.StandardButton.NoButton,
                 )
@@ -1318,7 +1318,7 @@ class projectDialog(QDialog, Ui_dlgProject):
             QMessageBox.critical(
                 None,
                 cfg.programName,
-                "No state events were defined in ethogram",
+                "No state events were defined in the game model",
                 QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
                 QMessageBox.StandardButton.NoButton,
             )
@@ -1395,13 +1395,13 @@ class projectDialog(QDialog, Ui_dlgProject):
             QMessageBox.critical(
                 None,
                 cfg.programName,
-                "The ethogram is empty",
+                "The game model is empty",
                 QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
                 QMessageBox.StandardButton.NoButton,
             )
             return
 
-        if dialog.MessageDialog(cfg.programName, "Remove all behaviors?", [cfg.YES, cfg.CANCEL]) != cfg.YES:
+        if dialog.MessageDialog(cfg.programName, "Remove all events?", [cfg.YES, cfg.CANCEL]) != cfg.YES:
             return
 
         # delete ethogram rows without behavior code
@@ -1429,7 +1429,7 @@ class projectDialog(QDialog, Ui_dlgProject):
             if codeToDelete in codesInObs:
                 response = dialog.MessageDialog(
                     cfg.programName,
-                    f"The code <b>{codeToDelete}</b> is used in observations!",
+                    f"The code <b>{codeToDelete}</b> is used in matches!",
                     ("Remove", cfg.CANCEL),
                 )
                 if response == "Remove":
@@ -1482,14 +1482,14 @@ class projectDialog(QDialog, Ui_dlgProject):
             QMessageBox.critical(
                 None,
                 cfg.programName,
-                "The ethogram is empty",
+                "The game model is empty",
                 QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
                 QMessageBox.StandardButton.NoButton,
             )
             return
 
         if not self.twBehaviors.selectedIndexes():
-            QMessageBox.about(self, cfg.programName, "First select a behavior")
+            QMessageBox.about(self, cfg.programName, "First select an event")
         else:
             self.twBehaviors.setRowCount(self.twBehaviors.rowCount() + 1)
 
@@ -1518,23 +1518,23 @@ class projectDialog(QDialog, Ui_dlgProject):
             QMessageBox.critical(
                 None,
                 cfg.programName,
-                "The ethogram is empty",
+                "The game model is empty",
                 QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
                 QMessageBox.StandardButton.NoButton,
             )
             return
 
         if not self.twBehaviors.selectedIndexes():
-            QMessageBox.warning(self, cfg.programName, "Select a behaviour to be removed")
+            QMessageBox.warning(self, cfg.programName, "Select an event to be removed")
             return
 
-        if dialog.MessageDialog(cfg.programName, "Remove the selected behavior?", [cfg.YES, cfg.CANCEL]) == cfg.YES:
+        if dialog.MessageDialog(cfg.programName, "Remove the selected event?", [cfg.YES, cfg.CANCEL]) == cfg.YES:
             # check if behavior already used in observations
             codeToDelete = self.twBehaviors.item(self.twBehaviors.selectedIndexes()[0].row(), 2).text()
             for obs_id in self.pj[cfg.OBSERVATIONS]:
                 if codeToDelete in [event[cfg.EVENT_BEHAVIOR_FIELD_IDX] for event in self.pj[cfg.OBSERVATIONS][obs_id][cfg.EVENTS]]:
                     if (
-                        dialog.MessageDialog(cfg.programName, "The code to remove is used in observations!", [cfg.REMOVE, cfg.CANCEL])
+                        dialog.MessageDialog(cfg.programName, "The code to remove is used in matches!", [cfg.REMOVE, cfg.CANCEL])
                         == cfg.CANCEL
                     ):
                         return
@@ -1571,7 +1571,7 @@ class projectDialog(QDialog, Ui_dlgProject):
             # let user select a coding maop
             file_name, _ = QFileDialog().getOpenFileName(
                 self,
-                f"Select a modifier coding map for {self.twBehaviors.item(row, cfg.behavioursFields['code']).text()} behavior",
+                f"Select a qualifier coding map for {self.twBehaviors.item(row, cfg.behavioursFields['code']).text()} event",
                 "",
                 "BORIS map files (*.boris_map);;All files (*)",
             )
@@ -1623,9 +1623,9 @@ class projectDialog(QDialog, Ui_dlgProject):
         """
 
         if not self.twSubjects.selectedIndexes():
-            QMessageBox.warning(self, cfg.programName, "Select a subject to remove")
+            QMessageBox.warning(self, cfg.programName, "Select a player to remove")
         else:
-            if dialog.MessageDialog(cfg.programName, "Remove the selected subject?", [cfg.YES, cfg.CANCEL]) == cfg.YES:
+            if dialog.MessageDialog(cfg.programName, "Remove the selected player?", [cfg.YES, cfg.CANCEL]) == cfg.YES:
                 flagDel = False
                 if self.twSubjects.item(self.twSubjects.selectedIndexes()[0].row(), 1):
                     subjectToDelete = self.twSubjects.item(self.twSubjects.selectedIndexes()[0].row(), 1).text()  # 1: subject name
@@ -1639,7 +1639,7 @@ class projectDialog(QDialog, Ui_dlgProject):
                         if (
                             dialog.MessageDialog(
                                 cfg.programName,
-                                "The subject to remove is used in observations!",
+                                "The player to remove is used in matches!",
                                 [cfg.REMOVE, cfg.CANCEL],
                             )
                             == cfg.REMOVE
@@ -1665,7 +1665,7 @@ class projectDialog(QDialog, Ui_dlgProject):
         if not self.twSubjects.rowCount():
             return
 
-        if dialog.MessageDialog(cfg.programName, "Remove all subjects?", [cfg.YES, cfg.CANCEL]) != cfg.YES:
+        if dialog.MessageDialog(cfg.programName, "Remove all players?", [cfg.YES, cfg.CANCEL]) != cfg.YES:
             return
 
         # delete ethogram rows without behavior code
@@ -1694,10 +1694,10 @@ class projectDialog(QDialog, Ui_dlgProject):
             if nameToDelete in namesInObs and not flag_force:
                 response = dialog.MessageDialog(
                     cfg.programName,
-                    f"The subject <b>{nameToDelete}</b> is used in observations!",
-                    ("Force removing of all subjects", cfg.REMOVE, cfg.CANCEL),
+                    f"The player <b>{nameToDelete}</b> is used in matches!",
+                    ("Force removing of all players", cfg.REMOVE, cfg.CANCEL),
                 )
-                if response == "Force removing of all subjects":
+                if response == "Force removing of all players":
                     flag_force = True
                     self.twSubjects.removeRow(row_mem[nameToDelete])
 
@@ -1727,7 +1727,7 @@ class projectDialog(QDialog, Ui_dlgProject):
             # check subject
             if self.twSubjects.item(r, cfg.subjectsFields.index(cfg.SUBJECT_NAME)):
                 if self.twSubjects.item(r, cfg.subjectsFields.index(cfg.SUBJECT_NAME)).text() in subjects:
-                    self.lbSubjectsState.setText(f'<font color="red">Subject duplicated at row # {r + 1}</font>')
+                    self.lbSubjectsState.setText(f'<font color="red">Player duplicated at row # {r + 1}</font>')
                 else:
                     if self.twSubjects.item(r, 1).text():
                         subjects.append(self.twSubjects.item(r, cfg.subjectsFields.index(cfg.SUBJECT_NAME)).text())
@@ -1829,7 +1829,7 @@ class projectDialog(QDialog, Ui_dlgProject):
                             if modif_code.strip() != modif_code:
                                 modifiers_with_leading_trailing_spaces.append(modif_code)
                 except Exception:
-                    logging.critical("error checking leading/trailing spaces in modifiers")
+                    logging.critical("error checking leading/trailing spaces in qualifiers")
 
         remove_leading_trailing_spaces = cfg.NO
         if code_with_leading_trailing_spaces:
@@ -1837,11 +1837,11 @@ class projectDialog(QDialog, Ui_dlgProject):
                 cfg.programName,
                 (
                     "<b>Warning!</b> Some leading and/or trailing spaces are present"
-                    " in the following behaviors code(s):<br>"
+                    " in the following events code(s):<br>"
                     "<b>"
                     f"{'<br>'.join([util.replace_leading_trailing_chars(x, ' ', '&#9608;') for x in code_with_leading_trailing_spaces])}"
                     "</b><br><br>"
-                    "Do you want to remove the leading and trailing spaces (visualized as black boxes) from behaviors?<br><br>"
+                    "Do you want to remove the leading and trailing spaces (visualized as black boxes) from events?<br><br>"
                     """<font color="red"><b>Be careful with this option"""
                     """ if you have already done observations!</b></font>"""
                 ),
@@ -1856,9 +1856,9 @@ class projectDialog(QDialog, Ui_dlgProject):
                 cfg.programName,
                 (
                     "<b>Warning!</b> Some leading and/or trailing spaces are present"
-                    " in the following modifier(s):<br><b>"
+                    " in the following qualifier(s):<br><b>"
                     f"{'<br>'.join([util.replace_leading_trailing_chars(x, ' ', '&#9608;') for x in set(modifiers_with_leading_trailing_spaces)])}"
-                    "</b><br><br>Do you want to remove the leading and trailing spaces (visualized as black boxes) from modifiers?<br><br>"
+                    "</b><br><br>Do you want to remove the leading and trailing spaces (visualized as black boxes) from qualifiers?<br><br>"
                     """<font color="red"><b>Be careful with this option"""
                     """ if you have already done observations!</b></font>"""
                 ),
@@ -1903,9 +1903,9 @@ class projectDialog(QDialog, Ui_dlgProject):
 
                                 row["modifiers"] = dict(modifiers_dict)
                             except Exception:
-                                logging.critical("Error removing leading/trailing spaces in modifiers")
+                                logging.critical("Error removing leading/trailing spaces in qualifiers")
 
-                                QMessageBox.critical(self, cfg.programName, "Error removing leading/trailing spaces in modifiers")
+                                QMessageBox.critical(self, cfg.programName, "Error removing leading/trailing spaces in qualifiers")
 
                         else:
                             row["modifiers"] = json.loads(row["modifiers"]) if row["modifiers"] else {}
@@ -1930,7 +1930,7 @@ class projectDialog(QDialog, Ui_dlgProject):
             del self.pj[cfg.CODING_MAP][cm]
 
         if missing_data:
-            QMessageBox.warning(self, cfg.programName, f"Missing data in ethogram at row {','.join(missing_data)} !")
+            QMessageBox.warning(self, cfg.programName, f"Missing data in the game model at row {','.join(missing_data)} !")
             return {cfg.CANCEL: True}
 
         # check if behavior belong to category that is not in categories list
@@ -1944,15 +1944,15 @@ class projectDialog(QDialog, Ui_dlgProject):
                         )
         if missing_behavior_category:
             response = dialog.MessageDialog(
-                f"{cfg.programName} - Behavioral categories",
+                f"{cfg.programName} - Event categories",
                 (
-                    "The behavioral category/ies<br> "
+                    "The event category/ies<br> "
                     f"{', '.join(set(['<b>' + x[1] + '</b>' + ' (used with <b>' + x[0] + '</b>)<br>' for x in missing_behavior_category]))} "
-                    "are not defined in behavioral categories list.<br>"
+                    "are not defined in event categories list.<br>"
                 ),
-                ["Add behavioral category/ies", cfg.IGNORE, cfg.CANCEL],
+                ["Add event category/ies", cfg.IGNORE, cfg.CANCEL],
             )
-            if response == "Add behavioral category/ies":
+            if response == "Add event category/ies":
                 if cfg.BEHAVIORAL_CATEGORIES_CONF not in self.pj:
                     self.pj[cfg.BEHAVIORAL_CATEGORIES_CONF] = {}
                 for x1 in set(x[1] for x in missing_behavior_category):
@@ -2012,11 +2012,11 @@ class projectDialog(QDialog, Ui_dlgProject):
             remove_leading_trailing_spaces = dialog.MessageDialog(
                 cfg.programName,
                 (
-                    "Attention! Some leading and/or trailing spaces are present in the following <b>subject name(s)</b>:<br>"
+                    "Attention! Some leading and/or trailing spaces are present in the following <b>player name(s)</b>:<br>"
                     f"<b>{subjects_name_with_leading_trailing_spaces}</b><br><br>"
                     "Do you want to remove the leading and trailing spaces?<br><br>"
                     '<font color="red"><b>Be careful with this option'
-                    " if you have already done observations!</b></font>"
+                    " if you have already done matches!</b></font>"
                 ),
                 [cfg.YES, cfg.NO],
             )
@@ -2037,18 +2037,18 @@ class projectDialog(QDialog, Ui_dlgProject):
 
                 # check if subject name is empty
                 if subjectName == "":
-                    QMessageBox.warning(self, cfg.programName, f"The subject name can not be empty (check row #{row + 1}).")
+                    QMessageBox.warning(self, cfg.programName, f"The player name can not be empty (check row #{row + 1}).")
                     return
 
                 if "|" in subjectName:
                     QMessageBox.warning(
                         self,
                         cfg.programName,
-                        f"The pipe (|) character is not allowed in subject name <b>{subjectName}</b>",
+                        f"The pipe (|) character is not allowed in player name <b>{subjectName}</b>",
                     )
                     return
             else:
-                QMessageBox.warning(self, cfg.programName, f"Missing subject name in subjects configuration at row #{row + 1}")
+                QMessageBox.warning(self, cfg.programName, f"Missing player name in players configuration at row #{row + 1}")
                 return
 
             # description
@@ -2077,7 +2077,7 @@ class projectDialog(QDialog, Ui_dlgProject):
             QMessageBox.warning(
                 self,
                 cfg.programName,
-                f"The coded subject(s) <b>{', '.join(not_defined_subjects)}</b> is/are not defined in the subjects list.<br>You can use the <b>Explore project</b> to fix it.",
+                f"The coded player(s) <b>{', '.join(not_defined_subjects)}</b> is/are not defined in the players list.<br>You can use the <b>Explore project</b> to fix it.",
             )
             return
 

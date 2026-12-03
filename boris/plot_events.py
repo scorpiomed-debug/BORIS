@@ -199,8 +199,8 @@ def create_behaviors_bar_plot(
             axs2 = np.ndarray(shape=(1), dtype=type(ax2))
             axs2[0] = ax2
 
-        fig.suptitle("Durations of behaviors")
-        fig2.suptitle("Number of occurences of behaviors")
+        fig.suptitle("Durations of events")
+        fig2.suptitle("Number of occurences of events")
 
         # if modifiers not to be included set modifiers to ""
         cursor.execute("UPDATE aggregated_events SET modifiers = ''")
@@ -351,7 +351,7 @@ def create_behaviors_bar_plot(
 
             if ax_idx == 0:
                 axs[ax_idx].set_ylabel("Duration (s)")
-            axs[ax_idx].set_xlabel("Behaviors")
+            axs[ax_idx].set_xlabel("Events")
             axs[ax_idx].set_title(f"{subject}")
 
             axs[ax_idx].set_xticks(np.arange(len(durations)))
@@ -359,7 +359,7 @@ def create_behaviors_bar_plot(
 
             if ax_idx == 0:
                 axs2[ax_idx].set_ylabel("Number of occurences")
-            axs2[ax_idx].set_xlabel("Behaviors")
+            axs2[ax_idx].set_xlabel("Events")
             axs2[ax_idx].set_title(f"{subject}")
 
             axs2[ax_idx].set_xticks(np.arange(len(n_occurences)))
@@ -558,7 +558,7 @@ def create_events_plot(
                 ylabels = [" ".join(x) for x in distinct_behav_modif]
 
             if not ax_idx:
-                axs[ax_idx].set_title(f"Observation {obs_id}\n{subject}", fontsize=14)
+                axs[ax_idx].set_title(f"Match {obs_id}\n{subject}", fontsize=14)
             else:
                 axs[ax_idx].set_title(subject, fontsize=14)
             bars = {}
@@ -645,7 +645,7 @@ def create_events_plot(
             axs[ax_idx].set_yticklabels(ylabels, fontdict={"fontsize": 10})
 
             axs[ax_idx].set_ylabel(
-                "Behaviors" + " (modifiers)" * include_modifiers,
+                "Events" + " (qualifiers)" * include_modifiers,
                 fontdict={"fontsize": 10},
             )
 

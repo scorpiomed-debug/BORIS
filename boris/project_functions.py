@@ -230,9 +230,9 @@ def check_coded_behaviors_in_obs_list(pj: dict, observations_list: list) -> bool
             if event[cfg.EVENT_BEHAVIOR_FIELD_IDX] not in ethogram_behavior_codes:
                 behaviors_not_defined.append(event[cfg.EVENT_BEHAVIOR_FIELD_IDX])
     if set(sorted(behaviors_not_defined)):
-        out += f"The following behaviors are not defined in the ethogram: <b>{', '.join(set(sorted(behaviors_not_defined)))}</b><br><br>"
+        out += f"The following events are not defined in the game model: <b>{', '.join(set(sorted(behaviors_not_defined)))}</b><br><br>"
         results = dialog.Results_dialog()
-        results.setWindowTitle(f"{cfg.programName} - Check selected observations")
+        results.setWindowTitle(f"{cfg.programName} - Check selected matches")
         results.ptText.setReadOnly(True)
         results.ptText.appendHtml(out)
         results.pbSave.setVisible(False)
@@ -298,7 +298,7 @@ def check_state_events_obs(obsId: str, ethogram: dict, observation: dict, time_f
     event_types = {ethogram[idx]["type"] for idx in ethogram}
 
     if not event_types or event_types == {"Point event"}:
-        return (True, "No behavior is defined as `State event`")
+        return (True, "No event is defined as `State event`")
 
     subjects = [event[cfg.EVENT_SUBJECT_FIELD_IDX] for event in observation[cfg.EVENTS]]
     ethogram_behaviors = {ethogram[idx][cfg.BEHAVIOR_CODE] for idx in ethogram}
@@ -338,9 +338,9 @@ def check_state_events_obs(obsId: str, ethogram: dict, observation: dict, time_f
 
                 for event in lst:
                     out += (
-                        f"The behavior <b>{behavior}</b> "
-                        f"{('(modifier ' + event[1] + ') ') if event[1] else ''} is not PAIRED "
-                        f'for subject "<b>{subject if subject else cfg.NO_FOCAL_SUBJECT}</b>" at '
+                        f"The event <b>{behavior}</b> "
+                        f"{('(qualifier ' + event[1] + ') ') if event[1] else ''} is not PAIRED "
+                        f'for player "<b>{subject if subject else cfg.NO_FOCAL_SUBJECT}</b>" at '
                         f"<b>{memTime[str(event)] if time_format == cfg.S else util.seconds2time(memTime[str(event)])}</b><br>"
                     )
 
@@ -361,13 +361,13 @@ def check_state_events(pj: dict, observations_list: list) -> tuple[bool, list]:
         r, msg = check_state_events_obs(obs_id, pj[cfg.ETHOGRAM], pj[cfg.OBSERVATIONS][obs_id])
 
         if not r:
-            out += f"Observation: <strong>{obs_id}</strong><br>{msg}<br>"
+            out += f"Match: <strong>{obs_id}</strong><br>{msg}<br>"
             not_paired_obs_list.append(obs_id)
 
     if out:
-        out = f"The observations with UNPAIRED state events will be removed from the analysis<br><br>{out}"
+        out = f"The matches with UNPAIRED state events will be removed from the analysis<br><br>{out}"
         results = dialog.Results_dialog()
-        results.setWindowTitle(f"{cfg.programName} - Check selected observations")
+        results.setWindowTitle(f"{cfg.programName} - Check selected matches")
         results.ptText.setReadOnly(True)
         results.ptText.appendHtml(out)
         results.pbSave.setVisible(False)
@@ -378,7 +378,7 @@ def check_state_events(pj: dict, observations_list: list) -> tuple[bool, list]:
     # remove observations with unpaired state events
     new_observations_list = [x for x in observations_list if x not in not_paired_obs_list]
     if not new_observations_list:
-        QMessageBox.warning(None, cfg.programName, "The observation list is empty")
+        QMessageBox.warning(None, cfg.programName, "The match list is empty")
 
     logging.info("Check state events done")
 
@@ -421,7 +421,7 @@ def check_project_integrity(
     # check if coded behaviors are defined in ethogram
     r = check_coded_behaviors(pj)
     if r:
-        out += f"The following behaviors are not defined in the ethogram: <b>{', '.join(r)}</b><br>"
+        out += f"The following events are not defined in the game model: <b>{', '.join(r)}</b><br>"
     #    flag_all_behaviors_defined = False
     # else:
     #    flag_all_behaviors_defined = True
@@ -431,7 +431,7 @@ def check_project_integrity(
         ok, msg = check_state_events_obs(obs_id, pj[cfg.ETHOGRAM], pj[cfg.OBSERVATIONS][obs_id], time_format)
         if not ok:
             out += "<br><br>" if out else ""
-            out += f"Observation: <b>{obs_id}</b><br>{msg}"
+            out += f"Match: <b>{obs_id}</b><br>{msg}"
 
     # check if behavior belong to category that is not in categories list
     for idx in pj[cfg.ETHOGRAM]:
@@ -440,9 +440,9 @@ def check_project_integrity(
                 if pj[cfg.ETHOGRAM][idx][cfg.BEHAVIOR_CATEGORY] not in pj[cfg.BEHAVIORAL_CATEGORIES]:
                     out += "<br><br>" if out else ""
                     out += (
-                        f"The behavior <b>{pj[cfg.ETHOGRAM][idx][cfg.BEHAVIOR_CODE]}</b> belongs "
-                        f"to the behavioral category <b>{pj[cfg.ETHOGRAM][idx][cfg.BEHAVIOR_CATEGORY]}</b> "
-                        "that is no more in behavioral categories list."
+                        f"The event <b>{pj[cfg.ETHOGRAM][idx][cfg.BEHAVIOR_CODE]}</b> belongs "
+                        f"to the event category <b>{pj[cfg.ETHOGRAM][idx][cfg.BEHAVIOR_CATEGORY]}</b> "
+                        "that is no more in event categories list."
                     )
 
     # check for leading/trailing spaces/special chars in modifiers defined in ethogram
@@ -453,7 +453,7 @@ def check_project_integrity(
                 if modifier_code.strip() != modifier_code:
                     out += "<br><br>" if out else ""
                     out += (
-                        "The following <b>modifier</b> defined in ethogram "
+                        "The following <b>qualifier</b> defined in the game model "
                         "has leading/trailing spaces or special chars: "
                         f"<b>{util.replace_leading_trailing_chars(modifier_code, old_char=' ', new_char='&#9608;')}</b>"
                     )
@@ -464,7 +464,7 @@ def check_project_integrity(
             ok, msg = check_if_media_available(pj[cfg.OBSERVATIONS][obs_id], project_file_name)
             if not ok:
                 out += "<br><br>" if out else ""
-                out += f"Observation: <b>{obs_id}</b><br>{msg}"
+                out += f"Match: <b>{obs_id}</b><br>{msg}"
 
     out_events: str = ""
     for obs_id in pj[cfg.OBSERVATIONS]:
@@ -472,7 +472,7 @@ def check_project_integrity(
         for event in pj[cfg.OBSERVATIONS][obs_id][cfg.EVENTS]:
             timestamp = event[cfg.PJ_OBS_FIELDS[pj[cfg.OBSERVATIONS][obs_id][cfg.TYPE]][cfg.TIME]]
             if not timestamp.is_nan() and not (-2147483647 <= timestamp <= 2147483647):
-                out_events += f"Observation: <b>{obs_id}</b><br>The timestamp {timestamp} is not between -2147483647 and 2147483647.<br>"
+                out_events += f"Match: <b>{obs_id}</b><br>The timestamp {timestamp} is not between -2147483647 and 2147483647.<br>"
 
         """
         # check if media length available
@@ -495,7 +495,7 @@ def check_project_integrity(
         if obs_id != obs_id.strip():
             out += "<br><br>" if out else ""
             out += (
-                "The following <b>observation id</b> "
+                "The following <b>match id</b> "
                 "has leading/trailing spaces or special chars: "
                 f"<b>{util.replace_leading_trailing_chars(obs_id, ' ', '&#9608;')}</b>"
             )
@@ -517,7 +517,7 @@ def check_project_integrity(
         for var_label in not_defined:
             out += (
                 f"The independent variable <b>{util.replace_leading_trailing_chars(var_label, ' ', '&#9608;')}</b> "
-                f"present in {len(not_defined[var_label])} observation(s) is not defined.<br>"
+                f"present in {len(not_defined[var_label])} match(s) is not defined.<br>"
             )
 
     # check values of independent variables
@@ -554,7 +554,7 @@ def check_project_integrity(
 
     for subject in coded_subjects:
         if subject and subject not in subjects_list:
-            tmp_out += f"The coded subject <b>{subject}</b> is not defined in the subjects list.<br>You can use the <b>Explore project</b> to fix it.<br><br>"
+            tmp_out += f"The coded player <b>{subject}</b> is not defined in the players list.<br>You can use the <b>Explore project</b> to fix it.<br><br>"
     if tmp_out:
         out += "<br><br>" if out else ""
         out += tmp_out
@@ -566,7 +566,7 @@ def check_project_integrity(
             for media_file in pj[cfg.OBSERVATIONS][obs_id][cfg.FILE][player]:
                 for info in (cfg.LENGTH, cfg.FPS, cfg.HAS_AUDIO, cfg.HAS_VIDEO):
                     if media_file not in pj[cfg.OBSERVATIONS][obs_id][cfg.MEDIA_INFO].get(info, {}):
-                        tmp_out += f"Observation <b>{obs_id}</b>:<br>"
+                        tmp_out += f"Match <b>{obs_id}</b>:<br>"
                         tmp_out += f"The media file {media_file} has no <b>{info}</b> info.<br>"
     if tmp_out:
         tmp_out += "<br>You should repick the media file to fix this issue."
@@ -597,15 +597,15 @@ def check_project_integrity(
 
                 obs_results[obs_id].append(
                     (
-                        f"Event #{event_idx}: the coded modifiers for {event[cfg.EVENT_BEHAVIOR_FIELD_IDX]} are {len(event[cfg.EVENT_MODIFIER_FIELD_IDX].split('|'))} "
-                        f"but {len(pj[cfg.ETHOGRAM][idx][cfg.MODIFIERS])} sets were defined in ethogram."
+                        f"Action #{event_idx}: the coded qualifiers for {event[cfg.EVENT_BEHAVIOR_FIELD_IDX]} are {len(event[cfg.EVENT_MODIFIER_FIELD_IDX].split('|'))} "
+                        f"but {len(pj[cfg.ETHOGRAM][idx][cfg.MODIFIERS])} sets were defined in the game model."
                     )
                 )
 
     if obs_results:
         out += "<br><br>" if out else ""
         for o in obs_results:
-            out += f"<br>Observation <b>{o}</b>:<br>"
+            out += f"<br>Match <b>{o}</b>:<br>"
             out += "<br>".join(obs_results[o])
             out += "<br><br>"
 
@@ -669,7 +669,7 @@ def create_subtitles(pj: dict, selected_observations: list, parameters: dict, ex
                     (
                         "SELECT subject, behavior, start, stop, type, modifiers FROM aggregated_events "
                         "WHERE observation = ? "
-                        "AND subject in ({}) "
+                        "AND player in ({}) "
                         "AND behavior in ({}) "
                         "ORDER BY start"
                     ).format(
@@ -689,7 +689,7 @@ def create_subtitles(pj: dict, selected_observations: list, parameters: dict, ex
                         "SELECT subject, behavior, start, stop, type, modifiers FROM aggregated_events "
                         "WHERE observation = ? "
                         "AND (start BETWEEN ? AND ?) "
-                        "AND subject in ({}) "
+                        "AND player in ({}) "
                         "AND behavior in ({}) "
                         "ORDER BY start"
                     ).format(
@@ -748,7 +748,7 @@ def create_subtitles(pj: dict, selected_observations: list, parameters: dict, ex
                     f_out.write(out)
             except Exception:
                 flag_ok = False
-                msg += f"observation: {obs_id}\ngave the following error:\n{str(sys.exc_info()[1])}\n"
+                msg += f"match: {obs_id}\ngave the following error:\n{str(sys.exc_info()[1])}\n"
 
         if pj[cfg.OBSERVATIONS][obs_id][cfg.TYPE] == cfg.MEDIA:
             for nplayer in cfg.ALL_PLAYERS:
@@ -771,7 +771,7 @@ def create_subtitles(pj: dict, selected_observations: list, parameters: dict, ex
                                 "SELECT subject, behavior, start, stop, type, modifiers FROM aggregated_events "
                                 "WHERE observation = ? "
                                 "AND (start BETWEEN ? AND ?) "
-                                "AND subject in ({}) "
+                                "AND player in ({}) "
                                 "AND behavior in ({}) "
                                 "ORDER BY start"
                             ).format(
@@ -794,7 +794,7 @@ def create_subtitles(pj: dict, selected_observations: list, parameters: dict, ex
                                 "WHERE observation = ? "
                                 "AND (start BETWEEN ? AND ?) "
                                 "AND (start BETWEEN ? AND ?) "
-                                "AND subject in ({}) "
+                                "AND player in ({}) "
                                 "AND behavior in ({}) "
                                 "ORDER BY start"
                             ).format(
@@ -854,7 +854,7 @@ def create_subtitles(pj: dict, selected_observations: list, parameters: dict, ex
                             f_out.write(out)
                     except Exception:
                         flag_ok = False
-                        msg += f"observation: {obs_id}\ngave the following error:\n{sys.exc_info()[1]}\n"
+                        msg += f"match: {obs_id}\ngave the following error:\n{sys.exc_info()[1]}\n"
 
                     init = end
 
@@ -981,7 +981,7 @@ def set_media_paths_relative_to_project_dir(pj: dict, project_file_name: str) ->
                         QMessageBox.critical(
                             None,
                             cfg.programName,
-                            f"Observation <b>{obs_id}</b>:<br>the path of <b>{img_dir}</b> is not relative to <b>{project_file_name}</b>.",
+                            f"Match <b>{obs_id}</b>:<br>the path of <b>{img_dir}</b> is not relative to <b>{project_file_name}</b>.",
                         )
                         return False
 
@@ -997,7 +997,7 @@ def set_media_paths_relative_to_project_dir(pj: dict, project_file_name: str) ->
                                     None,
                                     cfg.programName,
                                     (
-                                        f"Observation <b>{obs_id}</b>:"
+                                        f"Match <b>{obs_id}</b>:"
                                         f"<br>the path of <b>{media_file}</b> is not relative to <b>{project_file_name}</b>"
                                     ),
                                 )
@@ -1075,7 +1075,7 @@ def set_data_paths_relative_to_project_dir(pj: dict, project_file_name: str) -> 
                             None,
                             cfg.programName,
                             (
-                                f"Observation <b>{obs_id}</b>:"
+                                f"Match <b>{obs_id}</b>:"
                                 f"<br>the path of <b>{v[cfg.FILE_PATH]}</b> "
                                 f"is not relative to <b>{project_file_name}</b>."
                             ),
@@ -1832,7 +1832,7 @@ def explore_project(self) -> None:
     elements.append((cfg.CHECKBOX, "Case sensitive", False))
 
     explore_dlg = dialog.Input_dialog(
-        label_caption="Search in all observations",
+        label_caption="Search in all matches",
         elements_list=elements,
         title="Explore project",
     )
@@ -1872,7 +1872,7 @@ def explore_project(self) -> None:
         self.results_objects[-1].setWindowTitle(f"BORIS - Explore project results")
         self.results_objects[-1].setWindowFlags(Qt.WindowType.WindowStaysOnTopHint)
         self.results_objects[-1].double_click_signal.connect(double_click_explore_project)
-        txt = f"<b>{len(results)}</b> events"
+        txt = f"<b>{len(results)}</b> actions"
         txt2 = ""
         for element in elements_list:
             if explore_dlg.elements[element].text():
@@ -1892,7 +1892,7 @@ def explore_project(self) -> None:
         self.results_objects[-1].show()
 
     else:
-        QMessageBox.information(self, cfg.programName, "No events found")
+        QMessageBox.information(self, cfg.programName, "No actions found")
 
 
 def project2dataframe(pj: dict, observations_list: list = []) -> Tuple[str, pd.DataFrame]:
@@ -2055,7 +2055,7 @@ def project2dataframe(pj: dict, observations_list: list = []) -> Tuple[str, pd.D
                     try:
                         data[modifier_set].append(event[3].split("|")[count_set])
                     except Exception:
-                        return f"Modifier error for {event[2]} in observation {obs_id}", pd.DataFrame()
+                        return f"Qualifier error for {event[2]} in match {obs_id}", pd.DataFrame()
                     count_set += 1
                 else:
                     data[modifier_set].append(np.nan)
@@ -2076,7 +2076,7 @@ def project2dataframe(pj: dict, observations_list: list = []) -> Tuple[str, pd.D
                         data["Comment stop"].append(event2[4])
                         break
                 else:
-                    return f"Some events are not paired in {obs_id}", pd.DataFrame()
+                    return f"Some actions are not paired in {obs_id}", pd.DataFrame()
 
             else:  # point
                 data["Stop (s)"].append(float(event[0]))

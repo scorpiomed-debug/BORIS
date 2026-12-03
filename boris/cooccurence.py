@@ -64,7 +64,7 @@ def get_cooccurence(self):
             return dec(sum([x.upper - x.lower for x in interval]))
 
     _, selected_observations = select_observations.select_observations2(
-        self, cfg.MULTIPLE, windows_title="Select the observations for behaviors co-occurence analysis"
+        self, cfg.MULTIPLE, windows_title="Select the matches for events co-occurence analysis"
     )
 
     if not selected_observations:
@@ -87,7 +87,7 @@ def get_cooccurence(self):
         QMessageBox.critical(
             None,
             cfg.programName,
-            ("This function is not available for observations with events that do not have timestamp"),
+            ("This function is not available for matches with actions that do not have timestamp"),
             QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
             QMessageBox.StandardButton.NoButton,
         )
@@ -117,17 +117,17 @@ def get_cooccurence(self):
             return
 
         if not parameters[cfg.SELECTED_SUBJECTS]:
-            QMessageBox.warning(None, cfg.programName, "Select the subject(s) to analyze")
+            QMessageBox.warning(None, cfg.programName, "Select the player(s) to analyze")
             flag_ok = False
 
         # check number of behaviors (must be <=4)
         if flag_ok and len(parameters[cfg.SELECTED_BEHAVIORS]) > 4:
-            QMessageBox.warning(None, cfg.programName, "You cannot select more than 4 behaviors")
+            QMessageBox.warning(None, cfg.programName, "You cannot select more than 4 events")
             flag_ok = False
 
         # check number of behaviors (must be > 1)
         if flag_ok and len(parameters[cfg.SELECTED_BEHAVIORS]) < 2:
-            QMessageBox.warning(None, cfg.programName, "You must select almost 2 behaviors")
+            QMessageBox.warning(None, cfg.programName, "You must select almost 2 events")
             flag_ok = False
 
         if flag_ok:
@@ -186,7 +186,7 @@ def get_cooccurence(self):
             if subject not in cooccurence_results:
                 cooccurence_results[subject] = {}
 
-            logging.debug(f"subject {subject}")
+            logging.debug(f"player {subject}")
 
             for n_combinations in range(2, len(parameters[cfg.SELECTED_BEHAVIORS]) + 1):
                 union = I.empty()
@@ -228,9 +228,9 @@ def get_cooccurence(self):
 
     logging.debug(cooccurence_results)
 
-    out = f"<b>Co-occurence of behaviors: {','.join(parameters[cfg.SELECTED_BEHAVIORS])}</b><br><br>"
+    out = f"<b>Co-occurence of events: {','.join(parameters[cfg.SELECTED_BEHAVIORS])}</b><br><br>"
     for subject in parameters[cfg.SELECTED_SUBJECTS]:
-        out += f"<br>Subject <b>{subject}</b><br><br>"
+        out += f"<br>Player <b>{subject}</b><br><br>"
         for combination in cooccurence_results[subject]:
             if parameters[cfg.EXCLUDE_BEHAVIORS] and not cooccurence_results[subject][combination]:
                 continue
@@ -239,7 +239,7 @@ def get_cooccurence(self):
 
     self.remove_closed_results_objects()
     self.results_objects.append(dialog.Results_widget())
-    self.results_objects[-1].setWindowTitle("Behaviors co-occurence")
+    self.results_objects[-1].setWindowTitle("Events co-occurence")
     self.results_objects[-1].ptText.setFont(QFont("Courier", 12))
     self.results_objects[-1].ptText.setWordWrapMode(QTextOption.WrapMode.NoWrap)
     self.results_objects[-1].ptText.setReadOnly(True)

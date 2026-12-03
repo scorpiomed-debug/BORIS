@@ -151,7 +151,7 @@ def read(self) -> None:
             self.alertNoFocalSubject = settings.value("alert_nosubject") == "true"
         except Exception:
             self.alertNoFocalSubject = False
-        logging.debug(f"alert_nosubject: {self.alertNoFocalSubject}")
+        logging.debug(f"alert_noplayer: {self.alertNoFocalSubject}")
 
         try:
             self.beep_every = int(settings.value("beep_every"))

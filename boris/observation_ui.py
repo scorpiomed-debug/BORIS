@@ -593,15 +593,15 @@ class Ui_Form(object):
     # setupUi
 
     def retranslateUi(self, Form):
-        Form.setWindowTitle(QCoreApplication.translate("Form", u"New observation", None))
-        self.label.setText(QCoreApplication.translate("Form", u"Observation id", None))
+        Form.setWindowTitle(QCoreApplication.translate("Form", u"New match", None))
+        self.label.setText(QCoreApplication.translate("Form", u"Match id", None))
         self.lb_star.setText(QCoreApplication.translate("Form", u"*", None))
         self.label_8.setText(QCoreApplication.translate("Form", u"Date and time", None))
         self.dteDate.setDisplayFormat(QCoreApplication.translate("Form", u"yyyy-MM-dd hh:mm:ss.zzz", None))
         self.label_9.setText(QCoreApplication.translate("Form", u"Description", None))
         self.cb_time_offset.setText(QCoreApplication.translate("Form", u"Time offset", None))
         self.lbTimeOffset.setText(QCoreApplication.translate("Form", u"Time value", None))
-        self.cb_observation_time_interval.setText(QCoreApplication.translate("Form", u"Limit observation to a time interval", None))
+        self.cb_observation_time_interval.setText(QCoreApplication.translate("Form", u"Limit match to a time interval", None))
         self.label_3.setText(QCoreApplication.translate("Form", u"Independent variables", None))
         ___qtablewidgetitem = self.twIndepVariables.horizontalHeaderItem(0)
         ___qtablewidgetitem.setText(QCoreApplication.translate("Form", u"Variable", None));
@@ -609,10 +609,10 @@ class Ui_Form(object):
         ___qtablewidgetitem1.setText(QCoreApplication.translate("Form", u"Type", None));
         ___qtablewidgetitem2 = self.twIndepVariables.horizontalHeaderItem(2)
         ___qtablewidgetitem2.setText(QCoreApplication.translate("Form", u"Value", None));
-        self.gb_observation_type.setTitle(QCoreApplication.translate("Form", u"Observation type", None))
-        self.rb_media_files.setText(QCoreApplication.translate("Form", u"Observation from media file(s)", None))
-        self.rb_live.setText(QCoreApplication.translate("Form", u"Live observation", None))
-        self.rb_images.setText(QCoreApplication.translate("Form", u"Observation from pictures", None))
+        self.gb_observation_type.setTitle(QCoreApplication.translate("Form", u"Match type", None))
+        self.rb_media_files.setText(QCoreApplication.translate("Form", u"Match from media file(s)", None))
+        self.rb_live.setText(QCoreApplication.translate("Form", u"Live match", None))
+        self.rb_images.setText(QCoreApplication.translate("Form", u"Match from pictures", None))
         ___qtablewidgetitem3 = self.twVideo1.horizontalHeaderItem(0)
         ___qtablewidgetitem3.setText(QCoreApplication.translate("Form", u"Player", None));
         ___qtablewidgetitem4 = self.twVideo1.horizontalHeaderItem(1)
@@ -631,7 +631,7 @@ class Ui_Form(object):
         ___qtablewidgetitem10.setText(QCoreApplication.translate("Form", u"Audio", None));
         self.pbAddVideo.setText(QCoreApplication.translate("Form", u"Add media", None))
         self.pbRemoveVideo.setText(QCoreApplication.translate("Form", u"Remove selected media", None))
-        self.pb_use_media_file_name_as_obsid.setText(QCoreApplication.translate("Form", u"Use media file name as observation id", None))
+        self.pb_use_media_file_name_as_obsid.setText(QCoreApplication.translate("Form", u"Use media file name as match id", None))
         self.cbVisualizeSpectrogram.setText(QCoreApplication.translate("Form", u"Visualize the sound spectrogram for the player #1", None))
         self.cb_visualize_waveform.setText(QCoreApplication.translate("Form", u"Visualize the waveform for the player #1", None))
         self.cb_media_creation_date_as_offset.setText(QCoreApplication.translate("Form", u"Use the media creation date/time as offset", None))
@@ -671,7 +671,7 @@ class Ui_Form(object):
         self.lb_images_info.setText(QCoreApplication.translate("Form", u"Image info:", None))
         self.pb_add_directory.setText(QCoreApplication.translate("Form", u"Add directory", None))
         self.pb_remove_directory.setText(QCoreApplication.translate("Form", u"Remove directory", None))
-        self.pb_use_img_dir_as_obsid.setText(QCoreApplication.translate("Form", u"Use the pictures directory as observation id", None))
+        self.pb_use_img_dir_as_obsid.setText(QCoreApplication.translate("Form", u"Use the pictures directory as match id", None))
         self.groupBox.setTitle(QCoreApplication.translate("Form", u"Time", None))
         self.rb_no_time.setText(QCoreApplication.translate("Form", u"No time", None))
         self.rb_use_exif.setText(QCoreApplication.translate("Form", u"Use the EXIF DateTimeOriginal tag", None))

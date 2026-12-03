@@ -47,14 +47,14 @@ def check_state_events(self, mode: str = "all") -> None:
                 self.pj[cfg.OBSERVATIONS][self.observationId],
                 self.timeFormat,
             )
-            tot_out = f"Observation: <strong>{self.observationId}</strong><br>{msg}<br><br>"
+            tot_out = f"Match: <strong>{self.observationId}</strong><br>{msg}<br><br>"
 
     if mode == "all":
         if not self.pj[cfg.OBSERVATIONS]:
             QMessageBox.warning(
                 self,
                 cfg.programName,
-                "The project does not contain any observation",
+                "The project does not contain any match",
                 QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
                 QMessageBox.StandardButton.NoButton,
             )
@@ -101,7 +101,7 @@ def fix_unpaired_events(self, silent_mode: bool = False):
 
         w = dialog.Ask_time(0)
         w.setWindowTitle("Fix UNPAIRED state events")
-        w.label.setText("Fix UNPAIRED events at time:")
+        w.label.setText("Fix UNPAIRED actions at time:")
         if self.timeFormat == cfg.S:
             w.time_widget.rb_seconds.setChecked(True)
             w.time_widget.le_seconds.setFocus()
@@ -176,15 +176,15 @@ def fix_unpaired_events(self, silent_mode: bool = False):
                     # check if modified obs if fixed
                     r, msg = project_functions.check_state_events_obs(obs_id, self.pj[cfg.ETHOGRAM], self.pj[cfg.OBSERVATIONS][obs_id])
                     if "NOT PAIRED" in msg.upper():
-                        out += f"The observation <b>{obs_id}</b> can not be automatically fixed.<br><br>"
+                        out += f"The match <b>{obs_id}</b> can not be automatically fixed.<br><br>"
                         self.pj[cfg.OBSERVATIONS][obs_id][cfg.EVENTS] = events_backup
                     else:
                         out += f"<b>{obs_id}</b><br>"
                         self.project_changed()
         if out:
-            out = "The following observations were modified to fix the unpaired state events:<br><br>" + out
+            out = "The following matches were modified to fix the unpaired state events:<br><br>" + out
             self.results = dialog.Results_dialog()
-            self.results.setWindowTitle(cfg.programName + " - Fixed observations")
+            self.results.setWindowTitle(cfg.programName + " - Fixed matches")
             self.results.ptText.setReadOnly(True)
             self.results.ptText.appendHtml(out)
             self.results.pbSave.setVisible(False)

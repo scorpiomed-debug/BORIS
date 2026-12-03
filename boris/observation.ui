@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>New observation</string>
+   <string>New match</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout_6">
    <item>
@@ -19,7 +19,7 @@
      <item>
       <widget class="QLabel" name="label">
        <property name="text">
-        <string>Observation id</string>
+        <string>Match id</string>
        </property>
       </widget>
      </item>
@@ -136,7 +136,7 @@
        <item>
         <widget class="QCheckBox" name="cb_observation_time_interval">
          <property name="text">
-          <string>Limit observation to a time interval</string>
+          <string>Limit match to a time interval</string>
          </property>
         </widget>
        </item>
@@ -177,7 +177,7 @@
    <item>
     <widget class="QGroupBox" name="gb_observation_type">
      <property name="title">
-      <string>Observation type</string>
+      <string>Match type</string>
      </property>
      <layout class="QHBoxLayout" name="horizontalLayout_7">
       <item>
@@ -185,14 +185,14 @@
         <item>
          <widget class="QRadioButton" name="rb_media_files">
           <property name="text">
-           <string>Observation from media file(s)</string>
+           <string>Match from media file(s)</string>
           </property>
          </widget>
         </item>
         <item>
          <widget class="QRadioButton" name="rb_live">
           <property name="text">
-           <string>Live observation</string>
+           <string>Live match</string>
           </property>
          </widget>
         </item>
@@ -202,7 +202,7 @@
            <bool>true</bool>
           </property>
           <property name="text">
-           <string>Observation from pictures</string>
+           <string>Match from pictures</string>
           </property>
          </widget>
         </item>
@@ -324,7 +324,7 @@
              <item>
               <widget class="QPushButton" name="pb_use_media_file_name_as_obsid">
                <property name="text">
-                <string>Use media file name as observation id</string>
+                <string>Use media file name as match id</string>
                </property>
               </widget>
              </item>
@@ -728,7 +728,7 @@
          <item>
           <widget class="QPushButton" name="pb_use_img_dir_as_obsid">
            <property name="text">
-            <string>Use the pictures directory as observation id</string>
+            <string>Use the pictures directory as match id</string>
            </property>
           </widget>
          </item>

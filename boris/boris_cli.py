@@ -73,13 +73,13 @@ commands_usage = {
         "usage:\nboris_cli -p PROJECT_FILE -o OBSERVATION_ID --command check_state_events\n"
         "where\n"
         "PROJECT_FILE is the path of the BORIS project\n"
-        "OBSERVATION_ID is the id of observation(s) (if ommitted all observations are checked)"
+        "OBSERVATION_ID is the id of match(s) (if ommitted all matches are checked)"
     ),
     "export_events": (
         "usage:\nboris_cli -p PROJECT_FILE -o OBSERVATION_ID --command export_events [OUTPUT_FORMAT]\n"
         "where:\n"
         "PROJECT_FILE is the path of the BORIS project\n"
-        "OBSERVATION_ID is the id of observation(s) (if ommitted all observations are exported)\n"
+        "OBSERVATION_ID is the id of match(s) (if ommitted all matches are exported)\n"
         "OUTPUT_FORMAT can be tsv (default), csv, xls, xlsx, ods, html"
     ),
     "irr": (
@@ -163,29 +163,29 @@ def main(argv=None):
                 print()
 
                 if not observations_id_list:
-                    print("Ethogram\n========")
-                    print(f"Number of behaviors in ethogram: {len(pj[ETHOGRAM])}")
+                    print("Game model\n==========")
+                    print(f"Number of behaviors in the game model: {len(pj[ETHOGRAM])}")
                     for idx in utilities.sorted_keys(pj[ETHOGRAM]):
                         print(
                             f"Code: {pj[ETHOGRAM][idx][BEHAVIOR_CODE]}\tDescription: {pj[ETHOGRAM][idx]['description']}\tType: {pj[ETHOGRAM][idx][TYPE]}"
                         )
                     print()
 
-                    print("Subjects\n========")
-                    print(f"Number of subjects: {len(pj[SUBJECTS])}")
+                    print("Players\n=======")
+                    print(f"Number of players: {len(pj[SUBJECTS])}")
                     for idx in utilities.sorted_keys(pj[SUBJECTS]):
                         print(f"Name: {pj[SUBJECTS][idx]['name']}\tDescription: {pj[SUBJECTS][idx]['description']}")
                     print()
 
-                    print("Observations\n============")
-                    print(f"Number of observations: {len(pj[OBSERVATIONS])}")
-                    print("List of observations:")
+                    print("Matches\n=======")
+                    print(f"Number of matches: {len(pj[OBSERVATIONS])}")
+                    print("List of matches:")
                     for observation_id in sorted(pj[OBSERVATIONS].keys()):
                         print(f"Id: {observation_id}\tDate: {pj[OBSERVATIONS][observation_id]['date']}")
 
                 else:
                     for observation_id in observations_id_list:
-                        print(f"Observation id: {observation_id}")
+                        print(f"Match id: {observation_id}")
                         if pj[OBSERVATIONS][observation_id][EVENTS]:
                             for event in pj[OBSERVATIONS][observation_id][EVENTS]:
                                 print("\t".join([str(x) for x in event]))
@@ -205,7 +205,7 @@ def main(argv=None):
 
         if "check_state_events" in args.command:
             if not observations_id_list:
-                print("No observation selected. Command applied on all observations found in project\n")
+                print("No match selected. Command applied on all matches found in project\n")
                 observations_id_list = all_observations(pj)
 
             for observation_id in observations_id_list:
@@ -217,7 +217,7 @@ def main(argv=None):
             from boris import export_observation
 
             if not observations_id_list:
-                print("No observation selected. Command applied on all observations found in project\n")
+                print("No match selected. Command applied on all matches found in project\n")
                 observations_id_list = [idx for idx in pj[OBSERVATIONS]]
 
             behaviors = [pj[ETHOGRAM][k]["code"] for k in utilities.sorted_keys(pj[ETHOGRAM])]
@@ -245,7 +245,7 @@ def main(argv=None):
             from boris import db_functions, irr
 
             if len(observations_id_list) != 2:
-                print("select 2 observations")
+                print("select 2 matches")
                 sys.exit()
 
             behaviors = [pj[ETHOGRAM][k]["code"] for k in utilities.sorted_keys(pj[ETHOGRAM])]
@@ -276,7 +276,7 @@ def main(argv=None):
 
         if "subtitles" in args.command:
             if not observations_id_list:
-                print("No observation selected. Command applied on all observations found in project\n")
+                print("No match selected. Command applied on all matches found in project\n")
                 observations_id_list = all_observations(pj)
 
             behaviors = [pj[ETHOGRAM][k]["code"] for k in utilities.sorted_keys(pj[ETHOGRAM])]
@@ -311,7 +311,7 @@ def main(argv=None):
             from boris import plot_events
 
             if not observations_id_list:
-                print("No observation selected. Command applied on all observations found in project\n")
+                print("No match selected. Command applied on all matches found in project\n")
                 observations_id_list = all_observations(pj)
 
             behaviors = [pj[ETHOGRAM][k]["code"] for k in utilities.sorted_keys(pj[ETHOGRAM])]

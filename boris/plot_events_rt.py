@@ -45,7 +45,7 @@ class Plot_events_RT(QWidget):
 
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Events plot")
+        self.setWindowTitle("Actions plot")
 
         self.interval = 60  # default interval of visualization (in seconds)
         self.time_mem = -1
@@ -68,7 +68,7 @@ class Plot_events_RT(QWidget):
         hlayout1.addWidget(QLabel("Time interval"))
         hlayout1.addWidget(QPushButton("+", self, clicked=lambda: self.time_interval_changed(1), focusPolicy=Qt.NoFocus))
         hlayout1.addWidget(QPushButton("-", self, clicked=lambda: self.time_interval_changed(-1), focusPolicy=Qt.NoFocus))
-        self.pb_mode = QPushButton("Include modifiers", self, clicked=self.change_mode, focusPolicy=Qt.NoFocus)
+        self.pb_mode = QPushButton("Include qualifiers", self, clicked=self.change_mode, focusPolicy=Qt.NoFocus)
         hlayout1.addWidget(self.pb_mode)
         layout.addLayout(hlayout1)
 
@@ -95,10 +95,10 @@ class Plot_events_RT(QWidget):
 
         if self.groupby == "behaviors":
             self.groupby = "modifiers"
-            self.pb_mode.setText("Show behaviors w/o modifiers")
+            self.pb_mode.setText("Show events w/o qualifiers")
         else:
             self.groupby = "behaviors"
-            self.pb_mode.setText("Include modifiers")
+            self.pb_mode.setText("Include qualifiers")
 
     def time_interval_changed(self, action: int) -> None:
         """

@@ -55,7 +55,7 @@ def add_event(self):
                 self.pause_video()
 
     if not self.pj[cfg.ETHOGRAM]:
-        QMessageBox.warning(self, cfg.programName, "The ethogram is not set!")
+        QMessageBox.warning(self, cfg.programName, "The game model is not set!")
         return
 
     if self.pj[cfg.OBSERVATIONS][self.observationId][cfg.TYPE] == cfg.IMAGES:
@@ -71,7 +71,7 @@ def add_event(self):
         time_format=self.timeFormat,
         show_set_current_time=True,
     )
-    editWindow.setWindowTitle("Add a new event")
+    editWindow.setWindowTitle("Add a new action")
 
     sortedSubjects = [cfg.NO_FOCAL_SUBJECT] + sorted([self.pj[cfg.SUBJECTS][x][cfg.SUBJECT_NAME] for x in self.pj[cfg.SUBJECTS]])
 
@@ -240,7 +240,7 @@ def filter_events(self):
     logging.debug(f"self.filtered_behaviors: {self.filtered_behaviors}")
 
     self.load_tw_events(self.observationId)
-    self.dwEvents.setWindowTitle(f"Events for “{self.observationId}” observation (filtered)")
+    self.dwEvents.setWindowTitle(f"Actions for “{self.observationId}” match (filtered)")
 
 
 def show_all_events(self) -> None:
@@ -250,7 +250,7 @@ def show_all_events(self) -> None:
     self.filtered_subjects = []
     self.filtered_behaviors = []
     self.load_tw_events(self.observationId)
-    self.dwEvents.setWindowTitle(f"Events for “{self.observationId}” observation")
+    self.dwEvents.setWindowTitle(f"Actions for “{self.observationId}” match")
 
 
 def fill_events_undo_list(self, operation_description: str) -> None:
@@ -317,19 +317,19 @@ def delete_all_events(self):
         return
 
     if not self.tv_idx2events_idx:
-        QMessageBox.warning(self, cfg.programName, "No events to delete")
+        QMessageBox.warning(self, cfg.programName, "No actions to delete")
         return
 
     if (
         dialog.MessageDialog(
             cfg.programName,
-            ("Confirm the deletion of all (filtered) events in the current observation?<br>Filters do not apply!"),
+            ("Confirm the deletion of all (filtered) actions in the current match?<br>Filters do not apply!"),
             [cfg.YES, cfg.NO],
         )
         == cfg.YES
     ):
         # fill the undo list
-        fill_events_undo_list(self, "Undo 'Delete all events'")
+        fill_events_undo_list(self, "Undo 'Delete all actions'")
 
         self.pj[cfg.OBSERVATIONS][self.observationId][cfg.EVENTS] = [
             event
@@ -355,11 +355,11 @@ def delete_selected_events(self):
     logging.debug("begin function delete_selected_events")
 
     if not self.tv_events.selectedIndexes():
-        QMessageBox.warning(self, cfg.programName, "No event selected!")
+        QMessageBox.warning(self, cfg.programName, "No action selected!")
     else:
         # list of rows to delete (set for unique)
         # fill the undo list
-        fill_events_undo_list(self, "Undo 'Delete selected events'")
+        fill_events_undo_list(self, "Undo 'Delete selected actions'")
 
         rows_to_delete: list = []
         for row in set([item.row() for item in self.tv_events.selectedIndexes()]):
@@ -401,12 +401,12 @@ def select_events_between_activated(self):
         return timeSeconds
 
     if not self.tv_idx2events_idx:
-        QMessageBox.warning(self, cfg.programName, "There are no events to select")
+        QMessageBox.warning(self, cfg.programName, "There are no actions to select")
         return
 
     text, ok = QInputDialog.getText(
         self,
-        "Select events in time interval",
+        "Select actions in time interval",
         "Interval: (example: 12.5-14.7 or 02:45.780-03:15.120)",
         QLineEdit.Normal,
         "",
@@ -456,7 +456,7 @@ def add_comment(self):
     """
     tvevents_rows_to_edit = set([index.row() for index in self.tv_events.selectionModel().selectedIndexes()])
     if not len(tvevents_rows_to_edit):
-        QMessageBox.warning(self, cfg.programName, "No event selected!")
+        QMessageBox.warning(self, cfg.programName, "No action selected!")
         return
 
     comment_str: str = ""
@@ -513,7 +513,7 @@ def edit_selected_events(self):
     tvevents_rows_to_edit = set([index.row() for index in self.tv_events.selectionModel().selectedIndexes()])
 
     if not len(tvevents_rows_to_edit):
-        QMessageBox.warning(self, cfg.programName, "No event selected!")
+        QMessageBox.warning(self, cfg.programName, "No action selected!")
 
     elif len(tvevents_rows_to_edit) == 1:  # 1 event selected
         edit_event(self)
@@ -528,7 +528,7 @@ def edit_selected_events(self):
 
         if dialog_window.exec_():
             # fill the undo list
-            fill_events_undo_list(self, "Undo 'Edit selected event(s)'")
+            fill_events_undo_list(self, "Undo 'Edit selected action(s)'")
 
             tsb_to_edit: list = []
             for row in tvevents_rows_to_edit:
@@ -616,7 +616,7 @@ def edit_event(self):
         return
 
     if not self.tv_events.selectionModel().selectedIndexes():
-        QMessageBox.warning(self, cfg.programName, "Select an event to edit")
+        QMessageBox.warning(self, cfg.programName, "Select an action to edit")
         return
 
     if self.pause_before_addevent:
@@ -660,7 +660,7 @@ def edit_event(self):
         show_set_current_time=True,
         exif_date_time=exif_date_time,
     )
-    edit_window.setWindowTitle("Edit event")
+    edit_window.setWindowTitle("Edit action")
 
     # time
     if time_value.is_nan():
@@ -684,9 +684,9 @@ def edit_event(self):
             self,
             cfg.programName,
             (
-                "The subject "
+                "The player "
                 f"<b>{self.pj[cfg.OBSERVATIONS][self.observationId][cfg.EVENTS][pj_event_idx][cfg.EVENT_SUBJECT_FIELD_IDX]}</b> "
-                "does not exist more in the subject's list"
+                "does not exist more in the player's list"
             ),
         )
         edit_window.cobSubject.setCurrentIndex(0)
@@ -701,8 +701,8 @@ def edit_event(self):
         )
     else:
         msg: str = (
-            f"The behaviour {self.pj[cfg.OBSERVATIONS][self.observationId][cfg.EVENTS][pj_event_idx][cfg.EVENT_BEHAVIOR_FIELD_IDX]} "
-            "does not exist longer in the ethogram"
+            f"The event {self.pj[cfg.OBSERVATIONS][self.observationId][cfg.EVENTS][pj_event_idx][cfg.EVENT_BEHAVIOR_FIELD_IDX]} "
+            "does not exist longer in the game model"
         )
         logging.warning(msg)
 
@@ -714,7 +714,7 @@ def edit_event(self):
         edit_window.cobCode.setCurrentIndex(0)
 
     logging.debug(
-        f"original modifiers: {self.pj[cfg.OBSERVATIONS][self.observationId][cfg.EVENTS][pj_event_idx][cfg.EVENT_MODIFIER_FIELD_IDX]}"
+        f"original qualifiers: {self.pj[cfg.OBSERVATIONS][self.observationId][cfg.EVENTS][pj_event_idx][cfg.EVENT_MODIFIER_FIELD_IDX]}"
     )
 
     # # frame index
@@ -855,11 +855,11 @@ def edit_time_selected_events(self):
 
     tvevents_rows_to_shift = set([index.row() for index in self.tv_events.selectionModel().selectedIndexes()])
     if not len(tvevents_rows_to_shift):
-        QMessageBox.warning(self, cfg.programName, "No event selected!")
+        QMessageBox.warning(self, cfg.programName, "No action selected!")
         return
 
     w = dialog.Ask_time(0)
-    w.setWindowTitle("Shift time of selected event(s)")
+    w.setWindowTitle("Shift time of selected action(s)")
     w.label.setText("Amount of time to add or substract")
 
     if not w.exec_():
@@ -877,7 +877,7 @@ def edit_time_selected_events(self):
     if (
         dialog.MessageDialog(
             cfg.programName,
-            (f"Confirm the {'addition' if d > 0 else 'subtraction'} of {smart_d} to all selected events in the current observation?"),
+            (f"Confirm the {'addition' if d > 0 else 'subtraction'} of {smart_d} to all selected actions in the current match?"),
             [cfg.YES, cfg.NO],
         )
         == cfg.NO
@@ -927,7 +927,7 @@ def copy_selected_events(self):
 
     tvevents_rows_to_copy = set([index.row() for index in self.tv_events.selectionModel().selectedIndexes()])
     if not len(tvevents_rows_to_copy):
-        QMessageBox.warning(self, cfg.programName, "No event selected!")
+        QMessageBox.warning(self, cfg.programName, "No action selected!")
         return
 
     pj_event_idx_to_copy: list = [self.tv_idx2events_idx[row] for row in tvevents_rows_to_copy]
@@ -966,9 +966,9 @@ def paste_clipboard_to_events(self):
             QMessageBox.Warning,
             cfg.programName,
             (
-                "The clipboard does not contain events!<br>"
-                f"For an observation from <b>{self.playerType}</b> "
-                f"the events must be organized in {len(cfg.PJ_EVENTS_FIELDS[self.playerType])} columns separated by <TAB> character"
+                "The clipboard does not contain actions!<br>"
+                f"For a match from <b>{self.playerType}</b> "
+                f"the actions must be organized in {len(cfg.PJ_EVENTS_FIELDS[self.playerType])} columns separated by <TAB> character"
             ),
         )
         msg_box.setWindowFlags(msg_box.windowFlags() | Qt.WindowStaysOnTopHint)

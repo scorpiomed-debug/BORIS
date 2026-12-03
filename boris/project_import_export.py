@@ -68,7 +68,7 @@ def export_ethogram(self) -> None:
 
     filediag_func = QFileDialog().getSaveFileName
 
-    file_name, filter_ = filediag_func(self, "Export ethogram", "", ";;".join(extended_file_formats))
+    file_name, filter_ = filediag_func(self, "Export game model", "", ";;".join(extended_file_formats))
     if not file_name:
         return
 
@@ -103,9 +103,9 @@ def export_ethogram(self) -> None:
 
     else:
         ethogram_data = tablib.Dataset()
-        ethogram_data.title = "Ethogram"
+        ethogram_data.title = "Game model"
         if self.leProjectName.text():
-            ethogram_data.title = f"Ethogram of {self.leProjectName.text()} project"
+            ethogram_data.title = f"Game model of {self.leProjectName.text()} project"
 
         ethogram_data.headers = [
             "Behavior code",
@@ -170,7 +170,7 @@ def export_subjects(self) -> None:
 
     filediag_func = QFileDialog().getSaveFileName
 
-    file_name, filter_ = filediag_func(self, "Export the subjects list", "", ";;".join(extended_file_formats))
+    file_name, filter_ = filediag_func(self, "Export the players list", "", ";;".join(extended_file_formats))
     if not file_name:
         return
 
@@ -181,7 +181,7 @@ def export_subjects(self) -> None:
     subjects_data = tablib.Dataset()
     subjects_data.title = "Subjects"
     if self.leProjectName.text():
-        subjects_data.title = f"Subjects defined in the {self.leProjectName.text()} project"
+        subjects_data.title = f"Players defined in the {self.leProjectName.text()} project"
 
     subjects_data.headers: list = [
         "Key",
@@ -209,7 +209,7 @@ def export_subjects(self) -> None:
 
 def select_behaviors(
     title: str = "Record value from external data file",
-    text: str = "Behaviors",
+    text: str = "Events",
     behavioral_categories: list = [],
     ethogram: dict = {},
     behavior_type=[cfg.STATE_EVENT, cfg.POINT_EVENT],
@@ -319,13 +319,13 @@ def import_ethogram_from_dict(self, project: dict):
 
     # configuration of behaviours
     if not (cfg.ETHOGRAM in project and project[cfg.ETHOGRAM]):
-        QMessageBox.warning(self, cfg.programName, "No behaviors configuration found in project")
+        QMessageBox.warning(self, cfg.programName, "No events configuration found in project")
         return
 
     if self.twBehaviors.rowCount():
         response = dialog.MessageDialog(
             cfg.programName,
-            ("Some behaviors are already configured. Do you want to append behaviors or replace them?"),
+            ("Some events are already configured. Do you want to append events or replace them?"),
             [cfg.APPEND, cfg.REPLACE, cfg.CANCEL],
         )
         if response == cfg.REPLACE:
@@ -335,8 +335,8 @@ def import_ethogram_from_dict(self, project: dict):
             return
 
     behaviors_to_import = select_behaviors(
-        title="Select the behaviors to import",
-        text="Behaviors",
+        title="Select the events to import",
+        text="Events",
         behavioral_categories=list(project.get(cfg.BEHAVIORAL_CATEGORIES, [])),
         ethogram=dict(project[cfg.ETHOGRAM]),
         behavior_type=[cfg.STATE_EVENT, cfg.POINT_EVENT],
@@ -456,7 +456,7 @@ def load_dataframe_into_behaviors_tablewidget(self, df: pd.DataFrame) -> int:
                     QMessageBox.critical(
                         None,
                         cfg.programName,
-                        f"{row['Behavior code']} has no behavior type (POINT or STATE)",
+                        f"{row['Behavior code']} has no event type (POINT or STATE)",
                         QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
                         QMessageBox.StandardButton.NoButton,
                     )
@@ -480,7 +480,7 @@ def import_behaviors_from_project(self):
     import ethogram from a BORIS project file
     """
     file_name, _ = QFileDialog.getOpenFileName(
-        self, "Import behaviors from BORIS project file", "", ("Project files (*.boris *.boris.gz);;All files (*)")
+        self, "Import events from BORIS project file", "", ("Project files (*.boris *.boris.gz);;All files (*)")
     )
     if not file_name:
         return
@@ -497,14 +497,14 @@ def import_behaviors_from_text_file(self):
     if self.twBehaviors.rowCount():
         response = dialog.MessageDialog(
             cfg.programName,
-            "There are behaviors already configured. Do you want to append behaviors or replace them?",
+            "There are events already configured. Do you want to append events or replace them?",
             [cfg.APPEND, cfg.REPLACE, cfg.CANCEL],
         )
         if response == cfg.CANCEL:
             return
 
     file_name, _ = QFileDialog.getOpenFileName(
-        self, "Import behaviors from text file (CSV, TSV)", "", "Text files (*.txt *.tsv *.csv);;All files (*)"
+        self, "Import events from text file (CSV, TSV)", "", "Text files (*.txt *.tsv *.csv);;All files (*)"
     )
 
     if not file_name:
@@ -550,14 +550,14 @@ def import_behaviors_from_spreadsheet(self):
     if self.twBehaviors.rowCount():
         response = dialog.MessageDialog(
             cfg.programName,
-            "There are behaviors already configured. Do you want to append behaviors or replace them?",
+            "There are events already configured. Do you want to append events or replace them?",
             [cfg.APPEND, cfg.REPLACE, cfg.CANCEL],
         )
         if response == cfg.CANCEL:
             return
 
     file_name, _ = QFileDialog.getOpenFileName(
-        self, "Import behaviors from a spreadsheet file", "", "Spreadsheet files (*.xlsx *.ods);;All files (*)"
+        self, "Import events from a spreadsheet file", "", "Spreadsheet files (*.xlsx *.ods);;All files (*)"
     )
 
     if not file_name:
@@ -615,7 +615,7 @@ def import_behaviors_from_clipboard(self):
     if self.twBehaviors.rowCount():
         response = dialog.MessageDialog(
             cfg.programName,
-            "Some behaviors are already configured. Do you want to append behaviors or replace them?",
+            "Some events are already configured. Do you want to append events or replace them?",
             [cfg.APPEND, cfg.REPLACE, cfg.CANCEL],
         )
         if response == cfg.CANCEL:
@@ -682,13 +682,13 @@ def import_behaviors_from_JWatcher(self):
     if self.twBehaviors.rowCount():
         response = dialog.MessageDialog(
             cfg.programName,
-            "There are behaviors already configured. Do you want to append behaviors or replace them?",
+            "There are events already configured. Do you want to append events or replace them?",
             [cfg.APPEND, cfg.REPLACE, cfg.CANCEL],
         )
         if response == cfg.CANCEL:
             return
 
-    fileName, _ = QFileDialog().getOpenFileName(self, "Import behaviors from JWatcher", "", "Global Definition File (*.gdf);;All files (*)")
+    fileName, _ = QFileDialog().getOpenFileName(self, "Import events from JWatcher", "", "Global Definition File (*.gdf);;All files (*)")
 
     if not fileName:
         return
@@ -743,28 +743,28 @@ def import_behaviors_from_repository(self):
     try:
         ethogram_list = urllib.request.urlopen(f"{cfg.ETHOGRAM_REPOSITORY_URL}/ethogram_list.json").read().strip().decode("utf-8")
     except Exception:
-        QMessageBox.critical(self, cfg.programName, "An error occured during retrieving the ethogram list from BORIS repository")
+        QMessageBox.critical(self, cfg.programName, "An error occured during retrieving the game model list from BORIS repository")
         return
 
     try:
         ethogram_list_list = json.loads(ethogram_list)
     except Exception:
-        QMessageBox.critical(self, cfg.programName, "An error occured during loading ethogram list from BORIS repository")
+        QMessageBox.critical(self, cfg.programName, "An error occured during loading game model list from BORIS repository")
         return
 
     choice_dialog = dialog.ChooseObservationsToImport(
-        "Choose the ethogram to import:", sorted([f"{x['species']} by {x['author']}" for x in ethogram_list_list])
+        "Choose the game model to import:", sorted([f"{x['species']} by {x['author']}" for x in ethogram_list_list])
     )
     while True:
         if not choice_dialog.exec_():
             return
 
         if len(choice_dialog.get_selected_observations()) == 0:
-            QMessageBox.critical(self, cfg.programName, "Choose one ethogram")
+            QMessageBox.critical(self, cfg.programName, "Choose one game model")
             continue
 
         if len(choice_dialog.get_selected_observations()) > 1:
-            QMessageBox.critical(self, cfg.programName, "Choose only one ethogram")
+            QMessageBox.critical(self, cfg.programName, "Choose only one game model")
             continue
 
         break
@@ -846,7 +846,7 @@ def import_subjects_from_clipboard(self):
     if self.twSubjects.rowCount():
         response = dialog.MessageDialog(
             cfg.programName,
-            "Some subjects are already configured. Do you want to append subjects or replace them?",
+            "Some players are already configured. Do you want to append players or replace them?",
             [cfg.APPEND, cfg.REPLACE, cfg.CANCEL],
         )
         if response == cfg.CANCEL:
@@ -894,7 +894,7 @@ def import_subjects_from_project(self):
     """
 
     file_name, _ = QFileDialog().getOpenFileName(
-        self, "Import subjects from project file", "", ("Project files (*.boris *.boris.gz);;All files (*)")
+        self, "Import players from project file", "", ("Project files (*.boris *.boris.gz);;All files (*)")
     )
     if not file_name:
         return
@@ -908,13 +908,13 @@ def import_subjects_from_project(self):
 
     # configuration of subjects
     if not (cfg.SUBJECTS in project and project[cfg.SUBJECTS]):
-        QMessageBox.warning(self, cfg.programName, "No subjects configuration found in project")
+        QMessageBox.warning(self, cfg.programName, "No players configuration found in project")
         return
 
     if self.twSubjects.rowCount():
         response = dialog.MessageDialog(
             cfg.programName,
-            ("There are subjects already configured. Do you want to append subjects or replace them?"),
+            ("There are players already configured. Do you want to append players or replace them?"),
             [cfg.APPEND, cfg.REPLACE, cfg.CANCEL],
         )
 
@@ -948,7 +948,7 @@ def import_subjects_from_text_file(self):
     if self.twSubjects.rowCount():
         response = dialog.MessageDialog(
             cfg.programName,
-            ("There are subjects already configured. Do you want to append subjects or replace them?"),
+            ("There are players already configured. Do you want to append players or replace them?"),
             [cfg.APPEND, cfg.REPLACE, cfg.CANCEL],
         )
 
@@ -956,7 +956,7 @@ def import_subjects_from_text_file(self):
             return
 
     file_name, _ = QFileDialog().getOpenFileName(
-        self, "Import behaviors from text file (CSV, TSV)", "", "Text files (*.txt *.tsv *.csv);;All files (*)"
+        self, "Import events from text file (CSV, TSV)", "", "Text files (*.txt *.tsv *.csv);;All files (*)"
     )
     if not file_name:
         return
@@ -1001,7 +1001,7 @@ def import_subjects_from_spreadsheet(self):
     if self.twSubjects.rowCount():
         response = dialog.MessageDialog(
             cfg.programName,
-            ("There are subjects already configured. Do you want to append subjects or replace them?"),
+            ("There are players already configured. Do you want to append players or replace them?"),
             [cfg.APPEND, cfg.REPLACE, cfg.CANCEL],
         )
 
@@ -1009,7 +1009,7 @@ def import_subjects_from_spreadsheet(self):
             return
 
     file_name, _ = QFileDialog().getOpenFileName(
-        self, "Import subjects from a spreadsheet file", "", "Spreadsheet files (*.xlsx *.ods);;All files (*)"
+        self, "Import players from a spreadsheet file", "", "Spreadsheet files (*.xlsx *.ods);;All files (*)"
     )
     if not file_name:
         return

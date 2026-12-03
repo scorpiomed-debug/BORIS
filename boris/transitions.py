@@ -175,7 +175,7 @@ def transitions_matrix(self, mode):
 
     # ask user observations to analyze
     _, selected_observations = select_observations.select_observations2(
-        self, cfg.MULTIPLE, windows_title="Select observations for transitions matrix"
+        self, cfg.MULTIPLE, windows_title="Select matches for transitions matrix"
     )
 
     if not selected_observations:
@@ -218,7 +218,7 @@ def transitions_matrix(self, mode):
 
     flag_overwrite_all = False
     for subject in parameters[cfg.SELECTED_SUBJECTS]:
-        logging.debug(f"subjects: {subject}")
+        logging.debug(f"players: {subject}")
 
         strings_list = []
         for obs_id in selected_observations:

@@ -54,7 +54,7 @@ def subj_behav_modif(cursor, obsid: str, subject: str, time: dec, interval, incl
             "SELECT behavior, modifiers FROM aggregated_events "
             "WHERE "
             "observation = ? "
-            "AND subject = ? "
+            "AND player = ? "
             "AND type = 'STATE' "
             "AND (? BETWEEN start AND STOP) "
         ),
@@ -77,7 +77,7 @@ def subj_behav_modif(cursor, obsid: str, subject: str, time: dec, interval, incl
             "SELECT behavior, modifiers FROM aggregated_events "
             "WHERE "
             "observation = ? "
-            "AND subject = ? "
+            "AND player = ? "
             "AND type = 'POINT' "
             "AND abs(start - ?) <= ? "
         ),
@@ -119,7 +119,7 @@ def cohen_kappa(cursor, obsid1: str, obsid2: str, interval: dec, selected_subjec
     # check if obs have events
     for obs_id in [obsid1, obsid2]:
         if not cursor.execute("SELECT * FROM aggregated_events WHERE observation = ? ", (obs_id,)).fetchall():
-            return -100, f"The observation {obs_id} has no recorded events"
+            return -100, f"The match {obs_id} has no recorded actions"
 
     first_event = cursor.execute(
         (
@@ -196,7 +196,7 @@ def cohen_kappa(cursor, obsid1: str, obsid2: str, interval: dec, selected_subjec
     logging.debug(f"contingency_table:\n {contingency_table}")
 
     template = (
-        "Observation: {obsid1}\nnumber of events: {nb_events1}\n\nObservation: {obsid2}\nnumber of events: {nb_events2:.0f}\n\nK = {K:.3f}"
+        "Match: {obsid1}\nnumber of actions: {nb_events1}\n\nObservation: {obsid2}\nnumber of actions: {nb_events2:.0f}\n\nK = {K:.3f}"
     )
 
     # out += "Observation length: <b>{:.3f} s</b><br>".format(self.observationTotalMediaLength(obsid1))
@@ -243,13 +243,13 @@ def irr_cohen_kappa(self):
 
     # ask user observations to analyze
     _, selected_observations = select_observations.select_observations2(
-        self, mode=cfg.MULTIPLE, windows_title="Select observations for IRR Cohen Kappa"
+        self, mode=cfg.MULTIPLE, windows_title="Select matches for IRR Cohen Kappa"
     )
 
     if not selected_observations:
         return
     if len(selected_observations) < 2:
-        QMessageBox.information(self, cfg.programName, "Select almost 2 observations for IRR analysis")
+        QMessageBox.information(self, cfg.programName, "Select almost 2 matches for IRR analysis")
         return
 
     # check if coded behaviors are defined in ethogram
@@ -268,7 +268,7 @@ def irr_cohen_kappa(self):
         QMessageBox.critical(
             None,
             cfg.programName,
-            ("This function is not available for observations with events that do not have timestamp"),
+            ("This function is not available for matches with actions that do not have timestamp"),
             QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
             QMessageBox.StandardButton.NoButton,
         )
@@ -286,7 +286,7 @@ def irr_cohen_kappa(self):
     if parameters == {}:
         return
     if not parameters[cfg.SELECTED_SUBJECTS] or not parameters[cfg.SELECTED_BEHAVIORS]:
-        QMessageBox.warning(None, cfg.programName, "Select subject(s) and behavior(s) to analyze")
+        QMessageBox.warning(None, cfg.programName, "Select player(s) and event(s) to analyze")
         return
 
     # ask for time slice
@@ -303,7 +303,7 @@ def irr_cohen_kappa(self):
     out = (
         "Index of Inter-rater Reliability - Cohen's Kappa\n\n"
         f"Interval time: {interval:.3f} s\n"
-        f"Selected subjects: {', '.join(parameters[cfg.SELECTED_SUBJECTS])}\n\n"
+        f"Selected players: {', '.join(parameters[cfg.SELECTED_SUBJECTS])}\n\n"
     )
 
     mem_done = []
@@ -467,9 +467,9 @@ def needleman_wunsch_identity(cursor, obsid1: str, obsid2: str, interval, select
     ).fetchone()[0]
 
     if first_event is None:
-        logging.debug(f"An observation has no recorded events: {obsid1} or {obsid2}")
+        logging.debug(f"A match has no recorded events: {obsid1} or {obsid2}")
 
-        return -100, f"An observation has no recorded events: {obsid1} {obsid2}"
+        return -100, f"A match has no recorded actions: {obsid1} {obsid2}"
 
     logging.debug(f"first_event: {first_event}")
 
@@ -514,10 +514,10 @@ def needleman_wunsch_identity(cursor, obsid1: str, obsid2: str, interval, select
     r = needle(list(seq1.values()), list(seq2.values()))
 
     out = (
-        f"Observation: {obsid1}\n"
-        f"number of events: {nb_events1}\n\n"
-        f"Observation: {obsid2}\n"
-        f"number of events: {nb_events2:.0f}\n\n"
+        f"Match: {obsid1}\n"
+        f"number of actions: {nb_events1}\n\n"
+        f"Match: {obsid2}\n"
+        f"number of actions: {nb_events2:.0f}\n\n"
         f"identity = {r['identity']:.3f} %"
     )
 
@@ -533,13 +533,13 @@ def needleman_wunch(self):
 
     # ask user observations to analyze
     _, selected_observations = select_observations.select_observations2(
-        self, mode=cfg.MULTIPLE, windows_title="Select observations for Needleman-Wunch identity"
+        self, mode=cfg.MULTIPLE, windows_title="Select matches for Needleman-Wunch identity"
     )
 
     if not selected_observations:
         return
     if len(selected_observations) < 2:
-        QMessageBox.information(self, cfg.programName, "You have to select at least 2 observations for Needleman-Wunsch similarity")
+        QMessageBox.information(self, cfg.programName, "You have to select at least 2 matches for Needleman-Wunsch similarity")
         return
 
     # check if coded behaviors are defined in ethogram
@@ -558,7 +558,7 @@ def needleman_wunch(self):
         QMessageBox.critical(
             None,
             cfg.programName,
-            ("This function is not available for observations with events that do not have timestamp"),
+            ("This function is not available for matches with actions that do not have timestamp"),
             QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
             QMessageBox.StandardButton.NoButton,
         )
@@ -578,7 +578,7 @@ def needleman_wunch(self):
         return
 
     if not parameters[cfg.SELECTED_SUBJECTS] or not parameters[cfg.SELECTED_BEHAVIORS]:
-        QMessageBox.warning(None, cfg.programName, "Select subject(s) and behavior(s) to analyze")
+        QMessageBox.warning(None, cfg.programName, "Select player(s) and event(s) to analyze")
         return
 
     # ask for time slice
@@ -594,7 +594,7 @@ def needleman_wunch(self):
 
     cursor = db_connector.cursor()
     out = (
-        f"Needleman-Wunsch similarity\n\nTime unit: {interval:.3f} s\nSelected subjects: {', '.join(parameters[cfg.SELECTED_SUBJECTS])}\n\n"
+        f"Needleman-Wunsch similarity\n\nTime unit: {interval:.3f} s\nSelected players: {', '.join(parameters[cfg.SELECTED_SUBJECTS])}\n\n"
     )
     mem_done = []
     nws_results = np.ones((len(selected_observations), len(selected_observations)))

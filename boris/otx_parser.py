@@ -335,7 +335,7 @@ def otx_to_boris(file_path: str) -> Tuple[dict, list]:
                 "description": "",
                 "time offset": 0,
                 cfg.EVENTS: [],
-                "observation time interval": [0, 0],
+                "match time interval": [0, 0],
                 "independent_variables": {},
                 "visualize_spectrogram": False,
                 "visualize_waveform": False,
@@ -375,8 +375,8 @@ def otx_to_boris(file_path: str) -> Tuple[dict, list]:
                 OBS_EVENT_BEHAVIOR = event.getElementsByTagName("OBS_EVENT_BEHAVIOR")[0].getAttribute("NAME")
                 logging.debug(f"{OBS_EVENT_BEHAVIOR=}")
                 if not OBS_EVENT_BEHAVIOR:
-                    logging.warning(f"Behavior missing in observation {obs_id} at {timestamp}")
-                    error_list.append(f"Behavior missing in observation {obs_id} at {timestamp}")
+                    logging.warning(f"Behavior missing in match {obs_id} at {timestamp}")
+                    error_list.append(f"Event missing in match {obs_id} at {timestamp}")
                     continue
 
                 # modifier

@@ -90,7 +90,7 @@ class Advanced_event_filtering_dialog(QDialog):
 
         self.events = events
         self.out = []
-        self.setWindowTitle("Advanced event filtering")
+        self.setWindowTitle("Advanced action filtering")
 
         vbox = QVBoxLayout()
 
@@ -101,7 +101,7 @@ class Advanced_event_filtering_dialog(QDialog):
         hbox.addWidget(QLabel("Filter"))
         self.logic = QLineEdit("")
         hbox.addWidget(self.logic)
-        self.pb_filter = QPushButton("Filter events", clicked=self.filter)
+        self.pb_filter = QPushButton("Filter actions", clicked=self.filter)
         hbox.addWidget(self.pb_filter)
         self.pb_clear = QPushButton("Clear", clicked=self.logic.clear)
         self.pb_clear.setIcon(QIcon.fromTheme("edit-clear"))
@@ -118,13 +118,13 @@ class Advanced_event_filtering_dialog(QDialog):
 
         hbox = QHBoxLayout()
         vbox2 = QVBoxLayout()
-        vbox2.addWidget(QLabel("Subjects"))
+        vbox2.addWidget(QLabel("Players"))
         self.lw1 = QListWidget()
         vbox2.addWidget(self.lw1)
         hbox.addLayout(vbox2)
 
         vbox2 = QVBoxLayout()
-        vbox2.addWidget(QLabel("Behaviors"))
+        vbox2.addWidget(QLabel("Events"))
         self.lw2 = QListWidget()
         vbox2.addWidget(self.lw2)
         hbox.addLayout(vbox2)
@@ -181,7 +181,7 @@ class Advanced_event_filtering_dialog(QDialog):
         if self.lw1.currentItem() and self.lw2.currentItem():
             self.logic.insert(f'"{self.lw1.currentItem().text()}|{self.lw2.currentItem().text()}" ')
         else:
-            QMessageBox.warning(self, cfg.programName, "Select a subject and a behavior")
+            QMessageBox.warning(self, cfg.programName, "Select a player and an event")
 
     def add_logic(self):
         """
@@ -225,7 +225,7 @@ class Advanced_event_filtering_dialog(QDialog):
                     if not i.empty:
                         self.out.append([obs_id, "", f"{i.lower}", f"{i.upper}", f"{i.upper - i.lower:.3f}"])
             except KeyError:
-                self.out.append([obs_id, "subject / behavior not found", cfg.NA, cfg.NA, cfg.NA])
+                self.out.append([obs_id, "player / event not found", cfg.NA, cfg.NA, cfg.NA])
             except Exception:
                 error_type, _, _ = util.error_info(sys.exc_info())
                 self.out.append([obs_id, f"Error in {self.logic.text()}: {error_type} ", cfg.NA, cfg.NA, cfg.NA])
@@ -234,7 +234,7 @@ class Advanced_event_filtering_dialog(QDialog):
         self.tw.clear()
 
         if flag_error or self.rb_details.isChecked():
-            self.lb_results.setText(f"Results ({len(self.out)} event{'s' * (len(self.out) > 1)})")
+            self.lb_results.setText(f"Results ({len(self.out)} action{'s' * (len(self.out) > 1)})")
 
             self.tw.setRowCount(len(self.out))
             self.tw.setColumnCount(len(self.details_header))  # obs_id, comment, start, stop, duration
@@ -260,7 +260,7 @@ class Advanced_event_filtering_dialog(QDialog):
                     ]
                 )
 
-            self.lb_results.setText(f"Results ({len(summary)} observation{'s' * (len(summary) > 1)})")
+            self.lb_results.setText(f"Results ({len(summary)} match{'s' * (len(summary) > 1)})")
             self.tw.setRowCount(len(summary))
             self.tw.setColumnCount(len(self.summary_header))  # obs_id, mean, stdev
             self.tw.setHorizontalHeaderLabels(self.summary_header)
@@ -328,7 +328,7 @@ def event_filtering(self):
     """
 
     _, selected_observations = select_observations.select_observations2(
-        self, cfg.MULTIPLE, "Select observations for advanced event filtering"
+        self, cfg.MULTIPLE, "Select matches for advanced action filtering"
     )
     if not selected_observations:
         return
@@ -343,7 +343,7 @@ def event_filtering(self):
         QMessageBox.critical(
             None,
             cfg.programName,
-            ("This function is not available for observations with events that do not have a timestamp"),
+            ("This function is not available for matches with actions that do not have a timestamp"),
             QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Default,
             QMessageBox.StandardButton.NoButton,
         )
@@ -373,7 +373,7 @@ def event_filtering(self):
         return
 
     if not parameters[cfg.SELECTED_SUBJECTS] or not parameters[cfg.SELECTED_BEHAVIORS]:
-        QMessageBox.warning(None, cfg.programName, "Select subject(s) and behavior(s) to analyze")
+        QMessageBox.warning(None, cfg.programName, "Select player(s) and event(s) to analyze")
         return
 
     _, _, db_connector = db_functions.load_aggregated_events_in_db(

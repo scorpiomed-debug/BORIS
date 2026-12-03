@@ -42,7 +42,7 @@ class ExclusionMatrix(QDialog):
 
         self.label = QLabel()
         self.label.setText(
-            ("Check if behaviors are mutually exclusive.\nThe Point events (displayed on blue background) cannot be excluded)")
+            ("Check if events are mutually exclusive.\nThe Point events (displayed on blue background) cannot be excluded)")
         )
         hbox.addWidget(self.label)
 
@@ -86,7 +86,7 @@ class ExclusionMatrix(QDialog):
         hbox.addLayout(hbox2)
         self.setLayout(hbox)
 
-        self.setWindowTitle("Behaviors exclusion matrix")
+        self.setWindowTitle("Events exclusion matrix")
         self.setGeometry(100, 100, 600, 400)
 
     def pb_selected(self, to_check: bool):

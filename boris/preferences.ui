@@ -86,7 +86,7 @@
            <item>
             <widget class="QLabel" name="label_3">
              <property name="text">
-              <string>Separator for behavioural strings (events export)</string>
+              <string>Separator for event strings (actions export)</string>
              </property>
             </widget>
            </item>
@@ -158,7 +158,7 @@
        </widget>
        <widget class="QWidget" name="tab_observations">
         <attribute name="title">
-         <string>Observations</string>
+         <string>Matches</string>
         </attribute>
         <layout class="QVBoxLayout" name="verticalLayout">
          <item>
@@ -253,7 +253,7 @@
          <item>
           <widget class="QCheckBox" name="cbCloseSameEvent">
            <property name="text">
-            <string>Close the same current event independently of modifiers</string>
+            <string>Close the same current action independently of qualifiers</string>
            </property>
           </widget>
          </item>
@@ -281,21 +281,21 @@
          <item>
           <widget class="QCheckBox" name="cbTrackingCursorAboveEvent">
            <property name="text">
-            <string>Tracking cursor above current event</string>
+            <string>Tracking cursor above current action</string>
            </property>
           </widget>
          </item>
          <item>
           <widget class="QCheckBox" name="cbAlertNoFocalSubject">
            <property name="text">
-            <string>Alert if focal subject is not set</string>
+            <string>Alert if focal player is not set</string>
            </property>
           </widget>
          </item>
          <item>
           <widget class="QCheckBox" name="cb_pause_before_addevent">
            <property name="text">
-            <string>Pause media before &quot;Add event&quot; command</string>
+            <string>Pause media before &quot;Add action&quot; command</string>
            </property>
           </widget>
          </item>
@@ -927,7 +927,7 @@
              <item>
               <widget class="QLabel" name="label_10">
                <property name="text">
-                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;List of colors for behaviors. See &lt;a href=&quot;https://matplotlib.org/api/colors_api.html&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;matplotlib colors&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;List of colors for events. See &lt;a href=&quot;https://matplotlib.org/api/colors_api.html&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;matplotlib colors&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                </property>
                <property name="openExternalLinks">
                 <bool>true</bool>
@@ -951,7 +951,7 @@
              <item>
               <widget class="QLabel" name="label_11">
                <property name="text">
-                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;List of colors for behavioral categories. See &lt;a href=&quot;https://matplotlib.org/api/colors_api.html&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;matplotlib colors&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;List of colors for event categories. See &lt;a href=&quot;https://matplotlib.org/api/colors_api.html&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;matplotlib colors&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                </property>
                <property name="openExternalLinks">
                 <bool>true</bool>

@@ -70,7 +70,7 @@ class observationsList_widget(QDialog):
         self.not_paired = not_paired
         self.column_type = column_type
 
-        self.setWindowTitle(f"Observations list - {cfg.programName}")
+        self.setWindowTitle(f"Matches list - {cfg.programName}")
         self.label = QLabel("")
 
         self.mode = cfg.SINGLE
@@ -157,7 +157,7 @@ class observationsList_widget(QDialog):
         self.comboBox.addItems(header)
 
         self.view.setEditTriggers(QAbstractItemView.NoEditTriggers)
-        self.label.setText(f"{self.view.rowCount()} observation{'s' * (self.view.rowCount() > 1)}")
+        self.label.setText(f"{self.view.rowCount()} match{'s' * (self.view.rowCount() > 1)}")
 
     def view_doubleClicked(self, index):
         if self.mode == cfg.MULTIPLE:
@@ -173,7 +173,7 @@ class observationsList_widget(QDialog):
 
         response = dialog.MessageDialog(
             cfg.programName,
-            "What do you want to do with this observation?",
+            "What do you want to do with this match?",
             list(commands_index.keys()) + [cfg.CANCEL],
         )
         if response == cfg.CANCEL:
@@ -333,4 +333,4 @@ class observationsList_widget(QDialog):
                             self.view.setItem(self.view.rowCount() - 1, c, self.set_item(r, c))
             except Exception:
                 pass
-        self.label.setText(f"{self.view.rowCount()} observation{'s' * (self.view.rowCount() > 1)}")
+        self.label.setText(f"{self.view.rowCount()} match{'s' * (self.view.rowCount() > 1)}")

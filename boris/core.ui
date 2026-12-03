@@ -145,7 +145,7 @@
    </widget>
    <widget class="QMenu" name="menuObservations">
     <property name="title">
-     <string>Observations</string>
+     <string>Matches</string>
     </property>
     <widget class="QMenu" name="menuCreate_transitions_matrix">
      <property name="title">
@@ -157,11 +157,11 @@
     </widget>
     <widget class="QMenu" name="menuExport_events">
      <property name="title">
-      <string>Export events</string>
+      <string>Export actions</string>
      </property>
      <widget class="QMenu" name="menuas_behavioural_sequences">
       <property name="title">
-       <string>as behavioural sequences</string>
+       <string>as event sequences</string>
       </property>
       <addaction name="actionseparated_subjects"/>
       <addaction name="actiongrouped_subjects"/>
@@ -382,7 +382,7 @@
     <set>QDockWidget::DockWidgetFeature::DockWidgetFloatable|QDockWidget::DockWidgetFeature::DockWidgetMovable</set>
    </property>
    <property name="windowTitle">
-    <string>Ethogram</string>
+    <string>Game model</string>
    </property>
    <attribute name="dockWidgetArea">
     <number>1</number>
@@ -443,7 +443,7 @@
          </column>
          <column>
           <property name="text">
-           <string>Modifiers</string>
+           <string>Qualifiers</string>
           </property>
          </column>
          <column>
@@ -474,7 +474,7 @@
     <set>QDockWidget::DockWidgetFeature::DockWidgetFloatable|QDockWidget::DockWidgetFeature::DockWidgetMovable</set>
    </property>
    <property name="windowTitle">
-    <string>Events</string>
+    <string>Actions</string>
    </property>
    <attribute name="dockWidgetArea">
     <number>2</number>
@@ -507,7 +507,7 @@
     <set>QDockWidget::DockWidgetFeature::DockWidgetFloatable|QDockWidget::DockWidgetFeature::DockWidgetMovable</set>
    </property>
    <property name="windowTitle">
-    <string>Subjects</string>
+    <string>Players</string>
    </property>
    <attribute name="dockWidgetArea">
     <number>1</number>
@@ -614,7 +614,7 @@
           <item>
            <widget class="QLabel" name="lbFocalSubject">
             <property name="text">
-             <string>lbFocalSubject</string>
+             <string>lbFocalPlayer</string>
             </property>
             <property name="wordWrap">
              <bool>true</bool>
@@ -721,27 +721,27 @@
   </action>
   <action name="actionDelete_selected_events">
    <property name="text">
-    <string>Delete selected events</string>
+    <string>Delete selected actions</string>
    </property>
   </action>
   <action name="actionDelete_all_events">
    <property name="text">
-    <string>Delete all events</string>
+    <string>Delete all actions</string>
    </property>
   </action>
   <action name="actionSort_observations">
    <property name="text">
-    <string>Sort events</string>
+    <string>Sort actions</string>
    </property>
   </action>
   <action name="actionLoad_observations_file">
    <property name="text">
-    <string>Import observations</string>
+    <string>Import matches</string>
    </property>
   </action>
   <action name="actionSelect_observations">
    <property name="text">
-    <string>Select events from interval</string>
+    <string>Select actions from interval</string>
    </property>
   </action>
   <action name="actionConfigure_states_and_events">
@@ -754,7 +754,7 @@
   </action>
   <action name="actionEdit_event">
    <property name="text">
-    <string>Edit event</string>
+    <string>Edit action</string>
    </property>
   </action>
   <action name="actionLoad_configuration_file">
@@ -769,7 +769,7 @@
   </action>
   <action name="actionStart_live_observation">
    <property name="text">
-    <string>Start observation without media file</string>
+    <string>Start match without media file</string>
    </property>
   </action>
   <action name="actionNew_project">
@@ -823,7 +823,7 @@
   </action>
   <action name="actionNew_observation">
    <property name="text">
-    <string>New observation</string>
+    <string>New match</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+N</string>
@@ -831,12 +831,12 @@
   </action>
   <action name="actionSave_observation">
    <property name="text">
-    <string>Save current observation</string>
+    <string>Save current match</string>
    </property>
   </action>
   <action name="actionClose_observation">
    <property name="text">
-    <string>Close observation</string>
+    <string>Close match</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+Q</string>
@@ -847,7 +847,7 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>Edit current observation</string>
+    <string>Edit current match</string>
    </property>
   </action>
   <action name="actionOpen_observation_2">
@@ -855,7 +855,7 @@
     <bool>false</bool>
    </property>
    <property name="text">
-    <string>Open observation</string>
+    <string>Open match</string>
    </property>
    <property name="visible">
     <bool>false</bool>
@@ -863,7 +863,7 @@
   </action>
   <action name="actionAdd_event">
    <property name="text">
-    <string>Add event</string>
+    <string>Add action</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+A</string>
@@ -871,7 +871,7 @@
   </action>
   <action name="actionDeselectCurrentSubject">
    <property name="text">
-    <string>Deselect current subject</string>
+    <string>Deselect current player</string>
    </property>
   </action>
   <action name="actionNext">
@@ -920,7 +920,7 @@
     <bool>false</bool>
    </property>
    <property name="text">
-    <string>Edit observation</string>
+    <string>Edit match</string>
    </property>
    <property name="visible">
     <bool>false</bool>
@@ -938,7 +938,7 @@
   </action>
   <action name="actionObservationsList">
    <property name="text">
-    <string>Observations list</string>
+    <string>Matches list</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+L</string>
@@ -972,7 +972,7 @@
   </action>
   <action name="actionOpen_observation">
    <property name="text">
-    <string>Start observation</string>
+    <string>Start match</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+O</string>
@@ -990,7 +990,7 @@
   </action>
   <action name="actionEdit_observation_2">
    <property name="text">
-    <string>Edit observation</string>
+    <string>Edit match</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+E</string>
@@ -1003,12 +1003,12 @@
   </action>
   <action name="actionRunEventOutside">
    <property name="text">
-    <string>Run external program with selected event(s)</string>
+    <string>Run external program with selected action(s)</string>
    </property>
   </action>
   <action name="actionEdit_selected_events">
    <property name="text">
-    <string>Edit selected event(s)</string>
+    <string>Edit selected action(s)</string>
    </property>
   </action>
   <action name="actionShow_spectrogram">
@@ -1046,20 +1046,20 @@
   </action>
   <action name="actionFilterBehaviors">
    <property name="text">
-    <string>Filter behaviors</string>
+    <string>Filter events</string>
    </property>
   </action>
   <action name="actionShowAllBehaviors">
    <property name="text">
-    <string>Show all behaviors</string>
+    <string>Show all events</string>
    </property>
    <property name="toolTip">
-    <string>Show all behaviors</string>
+    <string>Show all events</string>
    </property>
   </action>
   <action name="actionExport_aggregated_events">
    <property name="text">
-    <string>Aggregated events</string>
+    <string>Aggregated actions</string>
    </property>
   </action>
   <action name="actionCoding_pad">
@@ -1069,12 +1069,12 @@
   </action>
   <action name="actionTime_budget_by_behaviors_category">
    <property name="text">
-    <string>Time budget by behavioral category</string>
+    <string>Time budget by event category</string>
    </property>
   </action>
   <action name="actionExport_events_as_SDIS_file">
    <property name="text">
-    <string>Export events as SDIS file</string>
+    <string>Export actions as SDIS file</string>
    </property>
   </action>
   <action name="actionRecode_resize_video">
@@ -1109,17 +1109,17 @@
   </action>
   <action name="actionFrequencies_of_transitions_after_behaviors">
    <property name="text">
-    <string>Frequencies of transitions after behaviors</string>
+    <string>Frequencies of transitions after events</string>
    </property>
   </action>
   <action name="actionFind_replace_events">
    <property name="text">
-    <string>Find/replace in events</string>
+    <string>Find/replace in actions</string>
    </property>
   </action>
   <action name="actionFind_events">
    <property name="text">
-    <string>Find in events</string>
+    <string>Find in actions</string>
    </property>
    <property name="toolTip">
     <string>Find</string>
@@ -1212,18 +1212,18 @@
   </action>
   <action name="actionFilterSubjects">
    <property name="text">
-    <string>Filter subjects</string>
+    <string>Filter players</string>
    </property>
    <property name="toolTip">
-    <string>Filter subjects</string>
+    <string>Filter players</string>
    </property>
   </action>
   <action name="actionShowAllSubjects">
    <property name="text">
-    <string>Show all subjects</string>
+    <string>Show all players</string>
    </property>
    <property name="toolTip">
-    <string>Show all subjects</string>
+    <string>Show all players</string>
    </property>
   </action>
   <action name="actionSend_project">
@@ -1233,35 +1233,35 @@
   </action>
   <action name="actionViewBehavior">
    <property name="text">
-    <string>View behavior</string>
+    <string>View event</string>
    </property>
    <property name="toolTip">
-    <string>View behavior</string>
+    <string>View event</string>
    </property>
   </action>
   <action name="actionBehaviors_coding_map">
    <property name="text">
-    <string>Behaviors coding map</string>
+    <string>Events coding map</string>
    </property>
   </action>
   <action name="action_create_behaviors_coding_map">
    <property name="text">
-    <string>for behaviors</string>
+    <string>for events</string>
    </property>
   </action>
   <action name="action_create_modifiers_coding_map">
    <property name="text">
-    <string>for modifiers</string>
+    <string>for qualifiers</string>
    </property>
   </action>
   <action name="actionPlot_events1">
    <property name="text">
-    <string>Plot events (back compatibility)</string>
+    <string>Plot actions (back compatibility)</string>
    </property>
   </action>
   <action name="actionPlot_events2">
    <property name="text">
-    <string>Plot events</string>
+    <string>Plot actions</string>
    </property>
   </action>
   <action name="actionCohen_s_kappa">
@@ -1281,7 +1281,7 @@
   </action>
   <action name="actionSubjects_pad">
    <property name="text">
-    <string>Subjects pad</string>
+    <string>Players pad</string>
    </property>
   </action>
   <action name="actionShow_data_files">
@@ -1296,7 +1296,7 @@
   </action>
   <action name="actionView_observation">
    <property name="text">
-    <string>View observation</string>
+    <string>View match</string>
    </property>
   </action>
   <action name="actionRemove_path_from_media_files">
@@ -1322,7 +1322,7 @@
     <string>Obs list</string>
    </property>
    <property name="toolTip">
-    <string>Observations list</string>
+    <string>Matches list</string>
    </property>
   </action>
   <action name="actionTest">
@@ -1337,7 +1337,7 @@
   </action>
   <action name="actionClose_unpaired_events">
    <property name="text">
-    <string>Fix unpaired events</string>
+    <string>Fix unpaired actions</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+U</string>
@@ -1350,12 +1350,12 @@
   </action>
   <action name="actionExport_observations_list">
    <property name="text">
-    <string>Export observations list</string>
+    <string>Export matches list</string>
    </property>
   </action>
   <action name="actionExportEvents_2">
    <property name="text">
-    <string>Tabular events</string>
+    <string>Tabular actions</string>
    </property>
   </action>
   <action name="actionJWatcher">
@@ -1368,35 +1368,35 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>Close observation</string>
+    <string>Close match</string>
    </property>
   </action>
   <action name="actionFilter_events">
    <property name="text">
-    <string>Filter events</string>
+    <string>Filter actions</string>
    </property>
   </action>
   <action name="actionShow_all_events">
    <property name="text">
-    <string>Show all events</string>
+    <string>Show all actions</string>
    </property>
    <property name="toolTip">
-    <string>Show all events</string>
+    <string>Show all actions</string>
    </property>
   </action>
   <action name="actionEdit_event_time">
    <property name="text">
-    <string>Shift time of selected event(s)</string>
+    <string>Shift time of selected action(s)</string>
    </property>
   </action>
   <action name="actionCopy_events">
    <property name="text">
-    <string>Copy events</string>
+    <string>Copy actions</string>
    </property>
   </action>
   <action name="actionPaste_events">
    <property name="text">
-    <string>Paste events</string>
+    <string>Paste actions</string>
    </property>
   </action>
   <action name="actionNoldus_Observer_template">
@@ -1432,22 +1432,22 @@
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>as behaviors binary table</string>
+    <string>as events binary table</string>
    </property>
   </action>
   <action name="actionPlot_current_observation">
    <property name="text">
-    <string>Plot current observation</string>
+    <string>Plot current match</string>
    </property>
   </action>
   <action name="actionFind_in_current_obs">
    <property name="text">
-    <string>Find in events</string>
+    <string>Find in actions</string>
    </property>
   </action>
   <action name="action_advanced_event_filtering">
    <property name="text">
-    <string>Advanced event filtering</string>
+    <string>Advanced action filtering</string>
    </property>
   </action>
   <action name="action_block_dockwidgets">
@@ -1460,12 +1460,12 @@
   </action>
   <action name="actionseparated_subjects">
    <property name="text">
-    <string>separated subjects</string>
+    <string>separated players</string>
    </property>
   </action>
   <action name="actiongrouped_subjects">
    <property name="text">
-    <string>grouped subjects</string>
+    <string>grouped players</string>
    </property>
   </action>
   <action name="actionCurrent_Time_Budget">
@@ -1500,7 +1500,7 @@
   </action>
   <action name="actionPlot_events_in_real_time">
    <property name="text">
-    <string>Plot events in real time</string>
+    <string>Plot actions in real time</string>
    </property>
   </action>
   <action name="actionVideo_equalizer">
@@ -1510,7 +1510,7 @@
   </action>
   <action name="actionRemove_observations">
    <property name="text">
-    <string>Remove observations</string>
+    <string>Remove matches</string>
    </property>
   </action>
   <action name="action_latency">
@@ -1588,7 +1588,7 @@
   </action>
   <action name="action_create_observations">
    <property name="text">
-    <string>Create observations from media files</string>
+    <string>Create matches from media files</string>
    </property>
   </action>
   <action name="actionConfigure_tvevents_columns">

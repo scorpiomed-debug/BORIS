@@ -213,15 +213,15 @@ class Ui_Form(object):
     # setupUi
 
     def retranslateUi(self, Form):
-        Form.setWindowTitle(QCoreApplication.translate("Form", u"Edit event", None))
+        Form.setWindowTitle(QCoreApplication.translate("Form", u"Edit action", None))
         self.gb_time.setTitle(QCoreApplication.translate("Form", u"Time", None))
         self.cb_set_time_na.setText(QCoreApplication.translate("Form", u"Set time to NA", None))
         self.lb_time.setText("")
         self.pb_set_to_current_time.setText(QCoreApplication.translate("Form", u"Set to current time", None))
         self.gb_image_index.setTitle(QCoreApplication.translate("Form", u"Image index", None))
         self.pb_set_to_current_image_index.setText(QCoreApplication.translate("Form", u"Set to current image index", None))
-        self.lbSubject.setText(QCoreApplication.translate("Form", u"Subject", None))
-        self.label_2.setText(QCoreApplication.translate("Form", u"Behavior", None))
+        self.lbSubject.setText(QCoreApplication.translate("Form", u"Player", None))
+        self.label_2.setText(QCoreApplication.translate("Form", u"Event", None))
         self.lb_frame_idx.setText(QCoreApplication.translate("Form", u"Frame index", None))
         self.cb_set_frame_idx_na.setText(QCoreApplication.translate("Form", u"Set NA", None))
         self.label_4.setText(QCoreApplication.translate("Form", u"Comment", None))

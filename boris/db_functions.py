@@ -102,7 +102,7 @@ def load_events_in_db(
                             cursor.execute(
                                 (
                                     "INSERT INTO events "
-                                    "(observation, subject, code, type, modifiers, occurence, comment, image_index) "
+                                    "(match, player, code, type, qualifiers, occurence, comment, image_index) "
                                     "VALUES (?,?,?,?,?,?,?,?)"
                                 ),
                                 (
@@ -124,7 +124,7 @@ def load_events_in_db(
                             cursor.execute(
                                 (
                                     "INSERT INTO events "
-                                    "(observation, subject, code, type, modifiers, occurence, comment, image_index, image_path) "
+                                    "(match, player, code, type, qualifiers, occurence, comment, image_index, image_path) "
                                     "VALUES (?,?,?,?,?,?,?,?,?)"
                                 ),
                                 (
@@ -184,7 +184,7 @@ def load_aggregated_events_in_db(
     for obs_id in selected_observations:
         r, msg = project_functions.check_state_events_obs(obs_id, pj[cfg.ETHOGRAM], pj[cfg.OBSERVATIONS][obs_id], cfg.HHMMSS)
         if not r:
-            out += f"Observation: <strong>{obs_id}</strong><br>{msg}<br>"
+            out += f"Match: <strong>{obs_id}</strong><br>{msg}<br>"
     if out:
         return False, out, None
 

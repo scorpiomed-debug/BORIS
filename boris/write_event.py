@@ -57,8 +57,8 @@ def write_event(self, event: dict, mem_time: dec) -> int:
             _ = dialog.MessageDialog(
                 cfg.programName,
                 (
-                    "The live observation is finished.<br>"
-                    "The observation interval is "
+                    "The live match is finished.<br>"
+                    "The match interval is "
                     f"{self.pj[cfg.OBSERVATIONS][self.observationId].get(cfg.OBSERVATION_TIME_INTERVAL, [0, 0])[0]} - "
                     f"{self.pj[cfg.OBSERVATIONS][self.observationId].get(cfg.OBSERVATION_TIME_INTERVAL, [0, 0])[1]}"
                 ),
@@ -70,8 +70,8 @@ def write_event(self, event: dict, mem_time: dec) -> int:
             _ = dialog.MessageDialog(
                 cfg.programName,
                 (
-                    "The live observation has not began.<br>"
-                    "The observation interval is "
+                    "The live match has not began.<br>"
+                    "The match interval is "
                     f"{self.pj[cfg.OBSERVATIONS][self.observationId].get(cfg.OBSERVATION_TIME_INTERVAL, [0, 0])[0]} - "
                     f"{self.pj[cfg.OBSERVATIONS][self.observationId].get(cfg.OBSERVATION_TIME_INTERVAL, [0, 0])[1]}"
                 ),
@@ -138,7 +138,7 @@ def write_event(self, event: dict, mem_time: dec) -> int:
             subject,
             event[cfg.BEHAVIOR_CODE],
         ):
-            _ = dialog.MessageDialog(cfg.programName, "The same event already exists (same time, behavior code and subject).", (cfg.OK,))
+            _ = dialog.MessageDialog(cfg.programName, "The same action already exists (same time, event code and player).", (cfg.OK,))
             return 1
 
         # modifying event and time was changed
@@ -151,7 +151,7 @@ def write_event(self, event: dict, mem_time: dec) -> int:
             ):
                 _ = dialog.MessageDialog(
                     cfg.programName,
-                    "The same event already exists (same time, behavior code and subject).",
+                    "The same action already exists (same time, event code and player).",
                     [cfg.OK],
                 )
                 return 1
@@ -166,7 +166,7 @@ def write_event(self, event: dict, mem_time: dec) -> int:
         ):
             _ = dialog.MessageDialog(
                 cfg.programName,
-                "The same event already exists (same image index, behavior code and subject).",
+                "The same action already exists (same image index, event code and player).",
                 [cfg.OK],
             )
             return 1
@@ -185,7 +185,7 @@ def write_event(self, event: dict, mem_time: dec) -> int:
             ):
                 _ = dialog.MessageDialog(
                     cfg.programName,
-                    "The same event already exists (same image index, behavior code and subject).",
+                    "The same action already exists (same image index, event code and player).",
                     (cfg.OK,),
                 )
                 return 1
@@ -313,7 +313,7 @@ def write_event(self, event: dict, mem_time: dec) -> int:
     # logging.debug(f"current_states {current_states}")
 
     # fill the undo list
-    event_operations.fill_events_undo_list(self, "Undo last event edition" if editing_event else "Undo last event insertion")
+    event_operations.fill_events_undo_list(self, "Undo last action edition" if editing_event else "Undo last action insertion")
 
     logging.debug("save list of events for undo operation")
 
@@ -529,7 +529,7 @@ def write_event(self, event: dict, mem_time: dec) -> int:
         include_modifiers=True,
     )
 
-    self.lbCurrentStates.setText(f"Observed behaviors: {', '.join(self.currentStates[subject_idx])}")
+    self.lbCurrentStates.setText(f"Observed events: {', '.join(self.currentStates[subject_idx])}")
     # show current states in subjects table
     self.show_current_states_in_subjects_table()
 

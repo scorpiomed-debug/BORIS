@@ -40,7 +40,7 @@ def extract_media_snapshots(self):
     """
 
     _, selected_observations = select_observations.select_observations2(
-        self, cfg.MULTIPLE, windows_title="Select observations for snapshots"
+        self, cfg.MULTIPLE, windows_title="Select matches for snapshots"
     )
     if not selected_observations:
         return
@@ -52,7 +52,7 @@ def extract_media_snapshots(self):
             live_images_obs_list.append(obs_id)
 
     if live_images_obs_list:
-        out = "The following observations are live observations or observation from images and will be removed from analysis<br><br>"
+        out = "The following matches are live matches or match from images and will be removed from analysis<br><br>"
         out += "<br>".join(live_images_obs_list)
         results = dialog.Results_dialog()
         results.setWindowTitle(cfg.programName)
@@ -92,7 +92,7 @@ def extract_media_snapshots(self):
     ib = dialog.Input_dialog(
         label_caption="Choose parameters",
         elements_list=[
-            (cfg.DOUBLE_SPINBOX, "Time interval around the events (in seconds)", 0.0, 86400, 1, 0, 3),
+            (cfg.DOUBLE_SPINBOX, "Time interval around the actions (in seconds)", 0.0, 86400, 1, 0, 3),
             (
                 cfg.ITEMS_LIST,
                 "Bitmap format",
@@ -107,7 +107,7 @@ def extract_media_snapshots(self):
     )
     if not ib.exec_():
         return
-    time_interval = util.float2decimal(ib.elements["Time interval around the events (in seconds)"].value())
+    time_interval = util.float2decimal(ib.elements["Time interval around the actions (in seconds)"].value())
     if "JPG" in ib.elements["Bitmap format"].currentText():
         frame_bitmap_format = "jpg"
     elif "PNG" in ib.elements["Bitmap format"].currentText():
@@ -120,7 +120,7 @@ def extract_media_snapshots(self):
     # directory for saving frames
     export_dir = QFileDialog.getExistingDirectory(
         self,
-        "Choose a directory to extract events",
+        "Choose a directory to extract actions",
         os.path.expanduser("~"),
         options=QFileDialog.Option.ShowDirsOnly,
     )
@@ -246,9 +246,9 @@ def extract_media_snapshots(self):
                                     response = dialog.MessageDialog(
                                         cfg.programName,
                                         (
-                                            "The event extends on 2 video. "
+                                            "The action extends on 2 video. "
                                             "At the moment it no possible to extract frames "
-                                            "for this type of event.<br>"
+                                            "for this type of action.<br>"
                                         ),
                                         (cfg.OK, cfg.ABORT),
                                     )
@@ -328,7 +328,7 @@ def extract_media_clips(self):
     #    self.statusbar.showMessage("Media sequences extracted", 0)
 
     _, selected_observations = select_observations.select_observations2(
-        self, cfg.MULTIPLE, windows_title="Select observations for extracting events"
+        self, cfg.MULTIPLE, windows_title="Select matches for extracting actions"
     )
     if not selected_observations:
         return
@@ -340,7 +340,7 @@ def extract_media_clips(self):
             live_images_obs_list.append(obs_id)
 
     if live_images_obs_list:
-        out = "The following observations are live observations or observation from pictures and will be removed<br><br>"
+        out = "The following matches are live matches or match from pictures and will be removed<br><br>"
         out += "<br>".join(live_images_obs_list)
         results = dialog.Results_dialog()
         results.setWindowTitle(cfg.programName)
@@ -378,7 +378,7 @@ def extract_media_clips(self):
     ib = dialog.Input_dialog(
         label_caption="Choose parameters",
         elements_list=[
-            (cfg.DOUBLE_SPINBOX, "Time interval around the events (in seconds)", 0.0, 86400, 1, 0, 3),
+            (cfg.DOUBLE_SPINBOX, "Time interval around the actions (in seconds)", 0.0, 86400, 1, 0, 3),
             (
                 cfg.ITEMS_LIST,
                 "Tracks to extract",
@@ -394,7 +394,7 @@ def extract_media_clips(self):
     if not ib.exec_():
         return
 
-    timeOffset = util.float2decimal(ib.elements["Time interval around the events (in seconds)"].value())
+    timeOffset = util.float2decimal(ib.elements["Time interval around the actions (in seconds)"].value())
     items_to_extract = ib.elements["Tracks to extract"].currentText()
 
     # Ask for time interval around the event
@@ -416,7 +416,7 @@ def extract_media_clips(self):
 
     export_dir = QFileDialog.getExistingDirectory(
         self,
-        "Choose a directory to extract events",
+        "Choose a directory to extract actions",
         os.path.expanduser("~"),
         options=QFileDialog.Option.ShowDirsOnly,
     )
@@ -548,8 +548,8 @@ def extract_media_clips(self):
                                     response = dialog.MessageDialog(
                                         cfg.programName,
                                         (
-                                            "The event extends on 2 successive video. "
-                                            " At the moment it is not possible to extract this type of event.<br>"
+                                            "The action extends on 2 successive video. "
+                                            " At the moment it is not possible to extract this type of action.<br>"
                                         ),
                                         (cfg.OK, cfg.ABORT),
                                     )

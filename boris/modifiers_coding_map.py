@@ -63,7 +63,7 @@ class ModifiersCodingMapWindow(QDialog):
         self.codeSeparator = ","
 
         self.codingMap = modifiers_coding_map
-        self.setWindowTitle(f"Modifiers coding map: {self.codingMap['name']}")
+        self.setWindowTitle(f"Qualifiers coding map: {self.codingMap['name']}")
         Vlayout = QVBoxLayout(self)
 
         self.view = self.View(self)

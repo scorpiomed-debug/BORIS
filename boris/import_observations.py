@@ -65,7 +65,7 @@ def load_observations_from_boris_project(self, project_file_path: str):
     # transform time to decimal
     fromProject = util.convert_time_to_decimal(fromProject)  # function in utilities.py
 
-    dbc = dialog.ChooseObservationsToImport("Choose the observations to import:", sorted(list(fromProject[cfg.OBSERVATIONS].keys())))
+    dbc = dialog.ChooseObservationsToImport("Choose the matches to import:", sorted(list(fromProject[cfg.OBSERVATIONS].keys())))
 
     if not dbc.exec_():
         return
@@ -91,12 +91,12 @@ def load_observations_from_boris_project(self, project_file_path: str):
             if new_behav_set:
                 diag_result = dialog.MessageDialog(
                     cfg.programName,
-                    (f"Some coded behaviors in <b>{obs_id}</b> are not defined in the ethogram:<br><b>{', '.join(new_behav_set)}</b>"),
-                    ["Interrupt import", "Skip observation", "Import observation"],
+                    (f"Some coded events in <b>{obs_id}</b> are not defined in the game model:<br><b>{', '.join(new_behav_set)}</b>"),
+                    ["Interrupt import", "Skip match", "Import match"],
                 )
                 if diag_result == "Interrupt import":
                     return
-                if diag_result == "Skip observation":
+                if diag_result == "Skip match":
                     continue
 
             # check if subjects are in current project
@@ -110,26 +110,26 @@ def load_observations_from_boris_project(self, project_file_path: str):
             if new_subject_set and new_subject_set != {""}:
                 diag_result = dialog.MessageDialog(
                     cfg.programName,
-                    (f"Some coded subjects in <b>{obs_id}</b> are not defined in the project:<br><b>{', '.join(new_subject_set)}</b>"),
-                    ["Interrupt import", "Skip observation", "Import observation"],
+                    (f"Some coded players in <b>{obs_id}</b> are not defined in the project:<br><b>{', '.join(new_subject_set)}</b>"),
+                    ["Interrupt import", "Skip match", "Import match"],
                 )
 
                 if diag_result == "Interrupt import":
                     return
 
-                if diag_result == "Skip observation":
+                if diag_result == "Skip match":
                     continue
 
             if obs_id in self.pj[cfg.OBSERVATIONS].keys():
                 diag_result = dialog.MessageDialog(
                     cfg.programName,
-                    (f"The observation <b>{obs_id}</b>already exists in the current project.<br>"),
-                    ["Interrupt import", "Skip observation", "Rename observation"],
+                    (f"The match <b>{obs_id}</b>already exists in the current project.<br>"),
+                    ["Interrupt import", "Skip match", "Rename match"],
                 )
                 if diag_result == "Interrupt import":
                     return
 
-                if diag_result == "Rename observation":
+                if diag_result == "Rename match":
                     self.pj[cfg.OBSERVATIONS][f"{obs_id} (imported at {util.datetime_iso8601(datetime.datetime.now())})"] = dict(
                         fromProject[cfg.OBSERVATIONS][obs_id]
                     )
@@ -139,7 +139,7 @@ def load_observations_from_boris_project(self, project_file_path: str):
                 flagImported = True
 
         if flagImported:
-            QMessageBox.information(self, cfg.programName, "Observations imported successfully")
+            QMessageBox.information(self, cfg.programName, "Matches imported successfully")
             self.project_changed()
 
 
@@ -200,7 +200,7 @@ def load_observations_from_spreadsheet(self, project_file_path: str):
         self.pj[cfg.OBSERVATIONS][self.observationId]["events"].extend(events)
         self.load_tw_events(self.observationId)
 
-        QMessageBox.information(self, cfg.programName, "Observations imported successfully")
+        QMessageBox.information(self, cfg.programName, "Matches imported successfully")
         self.project_changed()
 
 
@@ -224,7 +224,7 @@ def import_observations(self):
             QMessageBox.warning(
                 None,
                 cfg.programName,
-                ("Please open or create a new observation before importing from a spreadsheet file"),
+                ("Please open or create a new match before importing from a spreadsheet file"),
                 QMessageBox.StandardButton.Ok,
                 QMessageBox.StandardButton.NoButton,
             )
